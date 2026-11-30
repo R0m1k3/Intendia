@@ -35,6 +35,18 @@ export interface ProvidersInfo {
   accounts: ProviderAccount[] | null;
   keys: ProviderKey[] | null;
   keyProviders: { slug: string; name: string }[];
+  /** Every provider Hermes knows, one card each; null when Hermes does not give the list. */
+  catalog: CatalogEntry[] | null;
+}
+/** One card of the Fournisseurs tab (names of variables and states only, never a value). */
+export interface CatalogEntry {
+  id: string; name: string;
+  /** Ids of `ProvidersInfo.accounts` shown on this card. */
+  subscriptions: string[];
+  keyEnv: string | null; acceptsKey: boolean;
+  baseUrlEnv: string | null; baseUrlSet: boolean;
+  setupEnv: string[];
+  docsUrl: string | null; models: number | null; configured: boolean;
 }
 export interface ConnectStart { sessionId: string; userCode: string; verificationUrl: string; pollInterval: number | null; expiresIn: number | null }
 export interface ConnectPoll { status: string; error: string | null; model: string | null }

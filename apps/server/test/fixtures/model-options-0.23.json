@@ -1,0 +1,454 @@
+{
+ "providers": [
+  {
+   "slug": "nous",
+   "name": "Nous Portal",
+   "auth_type": "oauth_device_code",
+   "key_env": "",
+   "authenticated": false,
+   "is_user_defined": false,
+   "total_models": 0
+  },
+  {
+   "slug": "fireworks",
+   "name": "Fireworks AI",
+   "auth_type": "api_key",
+   "key_env": "FIREWORKS_API_KEY",
+   "authenticated": false,
+   "is_user_defined": false,
+   "total_models": 0
+  },
+  {
+   "slug": "openrouter",
+   "name": "OpenRouter",
+   "auth_type": "api_key",
+   "key_env": "",
+   "authenticated": false,
+   "is_user_defined": false,
+   "total_models": 0
+  },
+  {
+   "slug": "novita",
+   "name": "NovitaAI",
+   "auth_type": "api_key",
+   "key_env": "NOVITA_API_KEY",
+   "authenticated": false,
+   "is_user_defined": false,
+   "total_models": 0
+  },
+  {
+   "slug": "lmstudio",
+   "name": "LM Studio",
+   "auth_type": "api_key",
+   "key_env": "LM_API_KEY",
+   "authenticated": false,
+   "is_user_defined": false,
+   "total_models": 0
+  },
+  {
+   "slug": "anthropic",
+   "name": "Anthropic",
+   "auth_type": null,
+   "key_env": null,
+   "authenticated": true,
+   "is_user_defined": false,
+   "total_models": 14
+  },
+  {
+   "slug": "openai-codex",
+   "name": "ChatGPT or Codex Subscription",
+   "auth_type": "oauth_external",
+   "key_env": "",
+   "authenticated": false,
+   "is_user_defined": false,
+   "total_models": 0
+  },
+  {
+   "slug": "openai-api",
+   "name": "OpenAI API",
+   "auth_type": "api_key",
+   "key_env": "OPENAI_API_KEY",
+   "authenticated": false,
+   "is_user_defined": false,
+   "total_models": 0
+  },
+  {
+   "slug": "alibaba",
+   "name": "Qwen Cloud",
+   "auth_type": "api_key",
+   "key_env": "DASHSCOPE_API_KEY",
+   "authenticated": false,
+   "is_user_defined": false,
+   "total_models": 0
+  },
+  {
+   "slug": "xai-oauth",
+   "name": "xAI Grok OAuth (SuperGrok / Premium+)",
+   "auth_type": "oauth_external",
+   "key_env": "",
+   "authenticated": false,
+   "is_user_defined": false,
+   "total_models": 0
+  },
+  {
+   "slug": "xiaomi",
+   "name": "Xiaomi MiMo",
+   "auth_type": "api_key",
+   "key_env": "XIAOMI_API_KEY",
+   "authenticated": false,
+   "is_user_defined": false,
+   "total_models": 0
+  },
+  {
+   "slug": "tencent-tokenhub",
+   "name": "Tencent TokenHub",
+   "auth_type": "api_key",
+   "key_env": "TOKENHUB_API_KEY",
+   "authenticated": false,
+   "is_user_defined": false,
+   "total_models": 0
+  },
+  {
+   "slug": "tencent-tokenplan",
+   "name": "Tencent TokenPlan",
+   "auth_type": "api_key",
+   "key_env": "TOKENPLAN_API_KEY",
+   "authenticated": false,
+   "is_user_defined": false,
+   "total_models": 0
+  },
+  {
+   "slug": "nvidia",
+   "name": "NVIDIA NIM",
+   "auth_type": "api_key",
+   "key_env": "NVIDIA_API_KEY",
+   "authenticated": false,
+   "is_user_defined": false,
+   "total_models": 0
+  },
+  {
+   "slug": "huggingface",
+   "name": "Hugging Face",
+   "auth_type": "api_key",
+   "key_env": "HF_TOKEN",
+   "authenticated": false,
+   "is_user_defined": false,
+   "total_models": 0
+  },
+  {
+   "slug": "gemini",
+   "name": "Google AI Studio",
+   "auth_type": "api_key",
+   "key_env": "GOOGLE_API_KEY",
+   "authenticated": false,
+   "is_user_defined": false,
+   "total_models": 0
+  },
+  {
+   "slug": "vertex",
+   "name": "Google Vertex AI",
+   "auth_type": "vertex",
+   "key_env": "",
+   "authenticated": false,
+   "is_user_defined": false,
+   "total_models": 0
+  },
+  {
+   "slug": "deepseek",
+   "name": "DeepSeek",
+   "auth_type": "api_key",
+   "key_env": "DEEPSEEK_API_KEY",
+   "authenticated": false,
+   "is_user_defined": false,
+   "total_models": 0
+  },
+  {
+   "slug": "xai",
+   "name": "xAI",
+   "auth_type": "api_key",
+   "key_env": "XAI_API_KEY",
+   "authenticated": false,
+   "is_user_defined": false,
+   "total_models": 0
+  },
+  {
+   "slug": "zai",
+   "name": "Z.AI / GLM",
+   "auth_type": "api_key",
+   "key_env": "GLM_API_KEY",
+   "authenticated": false,
+   "is_user_defined": false,
+   "total_models": 0
+  },
+  {
+   "slug": "kimi-coding",
+   "name": "Kimi / Kimi Coding Plan",
+   "auth_type": "api_key",
+   "key_env": "KIMI_API_KEY",
+   "authenticated": false,
+   "is_user_defined": false,
+   "total_models": 0
+  },
+  {
+   "slug": "kimi-coding-cn",
+   "name": "Kimi / Moonshot (China)",
+   "auth_type": "api_key",
+   "key_env": "KIMI_CN_API_KEY",
+   "authenticated": false,
+   "is_user_defined": false,
+   "total_models": 0
+  },
+  {
+   "slug": "stepfun",
+   "name": "StepFun Step Plan",
+   "auth_type": "api_key",
+   "key_env": "STEPFUN_API_KEY",
+   "authenticated": false,
+   "is_user_defined": false,
+   "total_models": 0
+  },
+  {
+   "slug": "minimax",
+   "name": "MiniMax",
+   "auth_type": "api_key",
+   "key_env": "MINIMAX_API_KEY",
+   "authenticated": false,
+   "is_user_defined": false,
+   "total_models": 0
+  },
+  {
+   "slug": "minimax-oauth",
+   "name": "MiniMax (OAuth)",
+   "auth_type": "oauth_minimax",
+   "key_env": "",
+   "authenticated": false,
+   "is_user_defined": false,
+   "total_models": 0
+  },
+  {
+   "slug": "minimax-cn",
+   "name": "MiniMax (China)",
+   "auth_type": "api_key",
+   "key_env": "MINIMAX_CN_API_KEY",
+   "authenticated": false,
+   "is_user_defined": false,
+   "total_models": 0
+  },
+  {
+   "slug": "ollama-cloud",
+   "name": "Ollama Cloud",
+   "auth_type": "api_key",
+   "key_env": "OLLAMA_API_KEY",
+   "authenticated": false,
+   "is_user_defined": false,
+   "total_models": 0
+  },
+  {
+   "slug": "arcee",
+   "name": "Arcee AI",
+   "auth_type": "api_key",
+   "key_env": "ARCEEAI_API_KEY",
+   "authenticated": false,
+   "is_user_defined": false,
+   "total_models": 0
+  },
+  {
+   "slug": "gmi",
+   "name": "GMI Cloud",
+   "auth_type": "api_key",
+   "key_env": "GMI_API_KEY",
+   "authenticated": false,
+   "is_user_defined": false,
+   "total_models": 0
+  },
+  {
+   "slug": "kilocode",
+   "name": "Kilo Code",
+   "auth_type": "api_key",
+   "key_env": "KILOCODE_API_KEY",
+   "authenticated": false,
+   "is_user_defined": false,
+   "total_models": 0
+  },
+  {
+   "slug": "opencode-zen",
+   "name": "OpenCode Zen",
+   "auth_type": "api_key",
+   "key_env": "OPENCODE_ZEN_API_KEY",
+   "authenticated": false,
+   "is_user_defined": false,
+   "total_models": 0
+  },
+  {
+   "slug": "opencode-go",
+   "name": "OpenCode Go",
+   "auth_type": "api_key",
+   "key_env": "OPENCODE_GO_API_KEY",
+   "authenticated": false,
+   "is_user_defined": false,
+   "total_models": 0
+  },
+  {
+   "slug": "bedrock",
+   "name": "AWS Bedrock",
+   "auth_type": "aws_sdk",
+   "key_env": "",
+   "authenticated": false,
+   "is_user_defined": false,
+   "total_models": 0
+  },
+  {
+   "slug": "azure-foundry",
+   "name": "Azure Foundry",
+   "auth_type": "api_key",
+   "key_env": "AZURE_FOUNDRY_API_KEY",
+   "authenticated": false,
+   "is_user_defined": false,
+   "total_models": 0
+  },
+  {
+   "slug": "ai-gateway",
+   "name": "Vercel AI Gateway",
+   "auth_type": "api_key",
+   "key_env": "AI_GATEWAY_API_KEY",
+   "authenticated": false,
+   "is_user_defined": false,
+   "total_models": 0
+  },
+  {
+   "slug": "qwen-oauth",
+   "name": "Qwen OAuth (Portal)",
+   "auth_type": "oauth_external",
+   "key_env": "",
+   "authenticated": false,
+   "is_user_defined": false,
+   "total_models": 0
+  },
+  {
+   "slug": "actual",
+   "name": "Actual Computer",
+   "auth_type": "api_key",
+   "key_env": "ACTUAL_API_KEY",
+   "authenticated": false,
+   "is_user_defined": false,
+   "total_models": 0
+  },
+  {
+   "slug": "alibaba-cn",
+   "name": "Alibaba Cloud DashScope (China)",
+   "auth_type": "api_key",
+   "key_env": "DASHSCOPE_API_KEY",
+   "authenticated": false,
+   "is_user_defined": false,
+   "total_models": 0
+  },
+  {
+   "slug": "alibaba-token-plan",
+   "name": "Alibaba Cloud (Token Plan)",
+   "auth_type": "api_key",
+   "key_env": "ALIBABA_TOKEN_PLAN_API_KEY",
+   "authenticated": false,
+   "is_user_defined": false,
+   "total_models": 0
+  },
+  {
+   "slug": "alibaba-token-plan-cn",
+   "name": "Alibaba Cloud (Token Plan, China)",
+   "auth_type": "api_key",
+   "key_env": "ALIBABA_TOKEN_PLAN_CN_API_KEY",
+   "authenticated": false,
+   "is_user_defined": false,
+   "total_models": 0
+  },
+  {
+   "slug": "alibaba-coding-plan",
+   "name": "Alibaba Cloud (Coding Plan)",
+   "auth_type": "api_key",
+   "key_env": "ALIBABA_CODING_PLAN_API_KEY",
+   "authenticated": false,
+   "is_user_defined": false,
+   "total_models": 0
+  },
+  {
+   "slug": "alibaba-coding-plan-cn",
+   "name": "Alibaba Cloud (Coding Plan, China)",
+   "auth_type": "api_key",
+   "key_env": "ALIBABA_CODING_PLAN_CN_API_KEY",
+   "authenticated": false,
+   "is_user_defined": false,
+   "total_models": 0
+  },
+  {
+   "slug": "commandcode",
+   "name": "CommandCode",
+   "auth_type": "api_key",
+   "key_env": "COMMANDCODE_API_KEY",
+   "authenticated": false,
+   "is_user_defined": false,
+   "total_models": 0
+  },
+  {
+   "slug": "commandcode-anthropic",
+   "name": "CommandCode (Anthropic)",
+   "auth_type": "api_key",
+   "key_env": "COMMANDCODE_API_KEY",
+   "authenticated": false,
+   "is_user_defined": false,
+   "total_models": 0
+  },
+  {
+   "slug": "custom",
+   "name": "custom",
+   "auth_type": "api_key",
+   "key_env": "",
+   "authenticated": false,
+   "is_user_defined": false,
+   "total_models": 0
+  },
+  {
+   "slug": "deepinfra",
+   "name": "DeepInfra",
+   "auth_type": "api_key",
+   "key_env": "DEEPINFRA_API_KEY",
+   "authenticated": false,
+   "is_user_defined": false,
+   "total_models": 0
+  },
+  {
+   "slug": "meta-ai",
+   "name": "Meta Model API",
+   "auth_type": "api_key",
+   "key_env": "MODEL_API_KEY",
+   "authenticated": false,
+   "is_user_defined": false,
+   "total_models": 0
+  },
+  {
+   "slug": "nebius-token-factory",
+   "name": "Nebius Token Factory",
+   "auth_type": "api_key",
+   "key_env": "NEBIUS_API_KEY",
+   "authenticated": false,
+   "is_user_defined": false,
+   "total_models": 0
+  },
+  {
+   "slug": "router",
+   "name": "Ramp Router",
+   "auth_type": "api_key",
+   "key_env": "RAMP_ROUTER_API_KEY",
+   "authenticated": false,
+   "is_user_defined": false,
+   "total_models": 0
+  },
+  {
+   "slug": "upstage",
+   "name": "Upstage Solar",
+   "auth_type": "api_key",
+   "key_env": "UPSTAGE_API_KEY",
+   "authenticated": false,
+   "is_user_defined": false,
+   "total_models": 0
+  }
+ ]
+}

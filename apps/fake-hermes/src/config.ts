@@ -86,6 +86,23 @@ personalities:
 interface EnvEntry { is_set: boolean; redacted_value: string | null; [k: string]: unknown }
 interface Restart { running: boolean; exit_code: number | null; lines: string[]; timer?: ReturnType<typeof setTimeout> }
 
+/**
+ * Providers a real Hermes 0.23 also lists with `include_unconfigured=true` (no key, no model): the catalogue of the
+ * Fournisseurs tab. Subscription rows (`oauth_*`) next to the API rows of the same brand, like Hermes.
+ */
+const UNCONFIGURED: Obj[] = [
+  { slug: 'openai-api', name: 'OpenAI API', auth_type: 'api_key', key_env: 'OPENAI_API_KEY' },
+  { slug: 'openai-codex', name: 'ChatGPT or Codex Subscription', auth_type: 'oauth_external', key_env: '' },
+  { slug: 'gemini', name: 'Google AI Studio', auth_type: 'api_key', key_env: 'GOOGLE_API_KEY' },
+  { slug: 'vertex', name: 'Google Vertex AI', auth_type: 'vertex', key_env: '' },
+  { slug: 'xai', name: 'xAI', auth_type: 'api_key', key_env: 'XAI_API_KEY' },
+  { slug: 'xai-oauth', name: 'xAI Grok OAuth (SuperGrok / Premium+)', auth_type: 'oauth_external', key_env: '' },
+  { slug: 'minimax', name: 'MiniMax', auth_type: 'api_key', key_env: 'MINIMAX_API_KEY' },
+  { slug: 'minimax-oauth', name: 'MiniMax (OAuth)', auth_type: 'oauth_minimax', key_env: '' },
+  { slug: 'lmstudio', name: 'LM Studio', auth_type: 'api_key', key_env: 'LM_API_KEY' },
+  { slug: 'bedrock', name: 'AWS Bedrock', auth_type: 'aws_sdk', key_env: '' },
+];
+
 export class ConfigStore {
   raw: string;
   /** Real values of the env variables set (the fake's .env). */
@@ -284,7 +301,11 @@ export class ConfigStore {
     if (path === '/api/model/options' && method === 'GET') {
       const model = this.file().model as Obj | undefined;
       const prof = via === 'dash' ? query.profile ?? 'default' : profile;
-      return json({ ...this.modelOptionsFor(prof), model: String(model?.default ?? ''), provider: String(model?.provider ?? 'auto') });
+      const opts = this.modelOptionsFor(prof);
+      if (query.include_unconfigured === 'true') {
+        for (const row of UNCONFIGURED) if (!opts.providers.some((p) => p.slug === row.slug)) opts.providers.push({ ...row, authenticated: false, models: [], total_models: 0 });
+      }
+      return json({ ...opts, model: String(model?.default ?? ''), provider: String(model?.provider ?? 'auto') });
     }
     if (via !== 'dash') return null;
     const acc = this.providers.handle(method, path, query.profile ?? 'default', body);

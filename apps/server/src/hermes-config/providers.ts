@@ -9,6 +9,7 @@ import { NotFoundError } from '../workspaces/service.js';
 import { Masker } from './mask.js';
 import { ANTHROPIC_KEY_VAR, ANTHROPIC_TOKEN_VARS, ConfigInputError, toConfigError, type ConfigService } from './service.js';
 import { msg } from '../i18n/index.js';
+import { buildCatalog, type CatalogEntry } from './provider-catalog.js';
 import { KeyedLock } from '../keyed-lock.js';
 
 /**
@@ -46,6 +47,8 @@ export interface ProvidersInfo {
   accounts: PublicAccount[] | null;
   keys: PublicPoolKey[] | null;
   keyProviders: { slug: string; name: string }[];
+  /** Every provider Hermes knows, one card each; null when `model/options` is missing. */
+  catalog: CatalogEntry[] | null;
 }
 export interface ConnectStart { sessionId: string; userCode: string; verificationUrl: string; pollInterval: number | null; expiresIn: number | null }
 export interface ConnectPoll { status: string; error: string | null; model: string | null }
@@ -104,10 +107,9 @@ export class ProvidersService {
       this.part<z.infer<typeof ModelOptionsSchema>>(ctx, 'modelOptions', { query: { include_unconfigured: 'true' } }),
       this.part<unknown>(ctx, 'env').then((e) => (e === null ? null : EnvListSchema.safeParse(e).data ?? null)),
     ]);
-    return {
-      accounts: oauth === null ? null : oauth.providers.map((p) => {
-        const via = p.id === 'anthropic' ? anthropicVia(p.status, env) : undefined;
-        return {
+    const accounts: PublicAccount[] | null = oauth === null ? null : oauth.providers.map((p) => {
+      const via = p.id === 'anthropic' ? anthropicVia(p.status, env) : undefined;
+      return {
         id: p.id,
         name: p.name || p.id,
         flow: p.flow === 'device_code' ? 'device_code' : 'external',
@@ -119,15 +121,19 @@ export class ProvidersService {
         connected: p.status?.logged_in === true && via !== 'api_key',
         expiresAt: expiresText(p.status?.expires_at),
         ...(via !== undefined ? { via } : {}),
-        };
-      }),
-      keys: pool === null ? null : pool.providers.flatMap((p) => p.entries
-        .filter((e) => (e.auth_type ?? 'api_key') === 'api_key')
-        .map((e) => ({ provider: p.provider, id: e.id, label: e.label || e.id, source: e.source || MANUAL, lastStatus: e.last_status ?? null }))),
+      };
+    });
+    const keys: PublicPoolKey[] | null = pool === null ? null : pool.providers.flatMap((p) => p.entries
+      .filter((e) => (e.auth_type ?? 'api_key') === 'api_key')
+      .map((e) => ({ provider: p.provider, id: e.id, label: e.label || e.id, source: e.source || MANUAL, lastStatus: e.last_status ?? null })));
+    return {
+      accounts,
+      keys,
       keyProviders: (options?.providers ?? [])
         .filter((p) => p.is_user_defined !== true && !p.slug.startsWith('custom:'))
         .map((p) => ({ slug: p.slug, name: p.name || p.slug }))
         .sort((a, b) => a.name.localeCompare(b.name)),
+      catalog: options === null ? null : buildCatalog({ options: options.providers, accounts, keys, env }),
     };
   }
 

@@ -22,6 +22,18 @@ const lastLoginCopy = (t: T) => {
 };
 
 describe('provider accounts and API keys', () => {
+  it('lists every provider of Hermes as one card each, subscriptions on the card of their brand', async () => {
+    const t = await testApp();
+    t.fake.config.providers.seedSamples();
+    const info = await providers(t);
+    const ids = info.catalog.map((c: { id: string }) => c.id);
+    expect(ids).toEqual(expect.arrayContaining(['openai-api', 'gemini', 'xai', 'lmstudio', 'bedrock', 'nous', 'anthropic']));
+    expect(ids).not.toContain('openai-codex');
+    const openai = info.catalog.find((c: { id: string }) => c.id === 'openai-api');
+    expect(openai).toMatchObject({ subscriptions: ['openai-codex'], acceptsKey: true, configured: true });
+    expect(JSON.stringify(info.catalog)).not.toMatch(/redacted|sk-/);
+  });
+
   it('lists accounts and API keys without any part of a token or a server path', async () => {
     const t = await testApp();
     t.fake.config.providers.seedSamples();
