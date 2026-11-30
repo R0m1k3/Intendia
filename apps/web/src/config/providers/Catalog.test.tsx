@@ -91,6 +91,29 @@ describe('Fournisseurs catalogue', () => {
     expect(page.querySelector('[data-provider-card="openai-api"]')!.textContent).toContain('ABCD-1234');
   });
 
+  it('keeps the card of a login in progress open and listed, whatever the fold or the filter', async () => {
+    sessionStorage.setItem('intendia:provider-connect:i1:default', JSON.stringify({
+      provider: 'openai-codex', sessionId: 's1', userCode: 'ABCD-1234', verificationUrl: 'https://auth.example', pollInterval: 5, expiresIn: 900, startedAt: Date.now(),
+    }));
+    const page = await render();
+    await settle();
+    await click(header(page, 'openai-api'));
+    expect(header(page, 'openai-api').getAttribute('aria-expanded')).toBe('true');
+    await click([...page.querySelectorAll('button')].find((b) => b.textContent?.startsWith('Configurés'))!);
+    expect(cards(page)).toContain('openai-api');
+    expect(page.textContent).toContain('ABCD-1234');
+  });
+
+  it('still lists the keys of a provider without a card', async () => {
+    state.info = { ...structuredClone(INFO), keys: [...INFO.keys!, { provider: 'custom:together', id: 'k2', label: 'Together', source: 'manual', lastStatus: null }] };
+    const page = await render();
+    await settle();
+    const other = page.querySelector('[data-other-keys]')!;
+    expect(other.textContent).toContain('Autres clés');
+    expect(other.querySelector('[data-key="k2"]')).not.toBeNull();
+    expect(other.querySelector('[data-key="k1"]')).toBeNull();
+  });
+
   it('falls back to the subscription and key panels when Hermes gives no catalogue', async () => {
     state.info = { ...structuredClone(INFO), catalog: null };
     const page = await render();

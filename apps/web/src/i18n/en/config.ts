@@ -461,6 +461,7 @@ export default {
   'Aucun fournisseur ne correspond.': 'No provider matches.',
   'Abonnement': 'Subscription',
   'Serveur local': 'Local server',
+  'Autres clés': 'Other keys',
   'Variables à renseigner': 'Variables to fill in',
   '{n} modèle': '{n} model',
   '{n} modèles': '{n} models',

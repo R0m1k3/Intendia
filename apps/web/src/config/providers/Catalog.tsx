@@ -1,6 +1,6 @@
 import { useMutation } from '@tanstack/react-query';
 import { ChevronRight, ExternalLink, Search } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { api, type CatalogEntry, type CustomProvider, type ProvidersInfo } from '../../api';
 import { Button, cx, ErrorText, Input } from '../../components/ui';
 import { plural, t } from '../../i18n';
@@ -20,13 +20,24 @@ export function Catalog({ inst, profile, info, catalog, can, refresh, onRestart,
   const [only, setOnly] = useState<'all' | 'configured'>('all');
   const [open, setOpen] = useState<ReadonlySet<string>>(new Set());
   const actions = useAccountActions(inst, profile, refresh);
-  const list = viewCatalog(catalog, info.accounts, { query, only });
+  const cardOf = (provider: string | undefined) => (provider === undefined ? undefined : catalog.find((e) => e.subscriptions.includes(provider)));
+  // the card of a login in progress stays open and listed (its code on screen, its polling alive) whatever the filter
+  const busy = cardOf(actions.pending?.provider);
+  const endedOn = cardOf(actions.ended?.provider)?.id;
+  useEffect(() => {
+    if (endedOn) setOpen((s) => new Set(s).add(endedOn));
+  }, [endedOn]);
+  const found = viewCatalog(catalog, info.accounts, { query, only });
+  const list = busy && !found.includes(busy) ? [busy, ...found] : found;
   const configured = catalog.filter((e) => e.configured).length;
   const toggle = (id: string) => setOpen((s) => {
     const next = new Set(s);
     if (!next.delete(id)) next.add(id);
     return next;
   });
+  // keys of a provider without a card (custom:<name>, a slug a newer Hermes no longer lists): still shown, removable
+  const ids = new Set(catalog.map((e) => e.id));
+  const otherKeys = (info.keys ?? []).filter((k) => !ids.has(k.provider));
   return (
     <section className="card" aria-label={t('Fournisseurs')}>
       <div className="flex flex-wrap items-center gap-2 px-4 py-3">
@@ -49,10 +60,21 @@ export function Catalog({ inst, profile, info, catalog, can, refresh, onRestart,
         {list.map((e) => (
           <ProviderCard key={e.id} entry={e} info={info} inst={inst} profile={profile} can={can} refresh={refresh} onRestart={onRestart}
             onVariable={onVariable} endpoints={endpoints} actions={actions}
-            open={open.has(e.id) || (actions.pending !== null && e.subscriptions.includes(actions.pending.provider))}
-            onToggle={() => toggle(e.id)} />
+            open={open.has(e.id) || e === busy}
+            onToggle={() => { if (e !== busy) toggle(e.id); }} />
         ))}
       </div>
+      {otherKeys.length > 0 && (
+        <div className="border-t border-line/70 px-4 py-3" data-other-keys>
+          <h3 className="text-sm font-medium">{t('Autres clés')}</h3>
+          <ul className="mt-1 divide-y divide-line/60">
+            {otherKeys.map((k) => (
+              <KeyRow key={`${k.provider}/${k.id}`} inst={inst} profile={profile} k={k} name={k.provider} canRemove={can('poolRemove')}
+                canDeleteEnv={can('deleteEnv')} endpoints={endpoints} refresh={refresh} onVariable={onVariable} />
+            ))}
+          </ul>
+        </div>
+      )}
     </section>
   );
 }
