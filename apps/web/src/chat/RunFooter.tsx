@@ -44,8 +44,8 @@ const STATUS: Record<string, { icon: React.ReactNode; label: string }> = {
 };
 
 /**
- * What the line under a reply shows. Simple (default): duration · cost, plus what the user must know (a fallback
- * model served, a cost covering several replies). Full (« Détails techniques »): model · duration · cost ·
+ * What the line under a reply shows. Simple (« Détails techniques » off): duration · cost, plus what the user must know (a fallback
+ * model served, a cost covering several replies). Full (default): model · duration · cost ·
  * input → output · rate · cache share. The hover text carries everything in both.
  */
 export function footerItems(r: RunStat, full: boolean): string[] {
