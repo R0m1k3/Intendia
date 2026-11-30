@@ -70,7 +70,8 @@ export function buildCatalog(input: {
     if (brand !== o.slug && bySlug.has(brand)) continue;
     const c = card(o.slug, o.name || o.slug);
     const vars = env.filter(([, v]) => v.provider === o.slug).map(([k]) => k);
-    const keyLike = o.auth_type === 'api_key' || o.slug === 'anthropic';
+    // no way of connecting given (older Hermes, fake) but a key variable: a key provider
+    const keyLike = o.auth_type === 'api_key' || o.slug === 'anthropic' || (!o.auth_type && Boolean(o.key_env));
     c.keyEnv = keyLike ? o.key_env || null : null;
     c.acceptsKey = keyLike;
     if (!keyLike && !isOAuth(o.auth_type)) c.setupEnv = vars;

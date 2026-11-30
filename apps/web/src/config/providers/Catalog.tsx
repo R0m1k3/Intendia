@@ -68,6 +68,7 @@ function ProviderCard({ entry: e, info, inst, profile, can, refresh, onRestart, 
     ...(e.subscriptions.length ? [t('Abonnement')] : []),
     ...(e.acceptsKey ? [t('Clé d’API')] : []),
     ...(e.baseUrlEnv ? [t('Serveur local')] : []),
+    ...(e.setupEnv.length ? [t('Variables à renseigner')] : []),
     ...(e.models ? [plural(e.models, '{n} modèle', '{n} modèles')] : []),
   ];
   const bodyId = `provider-card-${e.id}`;
@@ -89,9 +90,9 @@ function ProviderCard({ entry: e, info, inst, profile, can, refresh, onRestart, 
         <ChevronRight aria-hidden className={cx('size-4 shrink-0 text-ink-faint transition-transform', open && 'rotate-90')} strokeWidth={1.5} />
       </button>
       {open && (
-        <div id={bodyId} className="space-y-3 border-t border-line/50 bg-raised/30 pb-3">
+        <div id={bodyId} className="space-y-3 border-t border-line/50 bg-raised/30 py-3">
           {accounts.length > 0 && (
-            <div className="divide-y divide-line/60">
+            <div className="-mt-3 divide-y divide-line/60">
               {accounts.map((a) => (
                 <AccountRow key={a.id} inst={inst} profile={profile} account={a} actions={actions} can={can} refresh={refresh} onRestart={onRestart} />
               ))}

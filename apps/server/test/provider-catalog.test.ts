@@ -77,6 +77,11 @@ describe('provider catalogue', () => {
     expect(entry(build(), 'bedrock')).toMatchObject({ setupEnv: ['AWS_REGION', 'AWS_PROFILE'], acceptsKey: false, keyEnv: null });
   });
 
+  it('takes a key when Hermes gives a key variable but no way of connecting', () => {
+    const list = build({ options: [...OPTIONS, { slug: 'mistral', name: 'Mistral', key_env: 'MISTRAL_API_KEY' }] });
+    expect(entry(list, 'mistral')).toMatchObject({ acceptsKey: true, keyEnv: 'MISTRAL_API_KEY', setupEnv: [] });
+  });
+
   it('counts the models only when Hermes knows them', () => {
     const list = build();
     expect(entry(list, 'anthropic').models).toBe(14);

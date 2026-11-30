@@ -36,6 +36,7 @@ const INFO: ProvidersInfo = {
     entry('nous', 'Nous Portal', { subscriptions: ['nous'], acceptsKey: false }),
     entry('deepseek', 'DeepSeek', { configured: true, keyEnv: 'DEEPSEEK_API_KEY', models: 2 }),
     entry('lmstudio', 'LM Studio', { baseUrlEnv: 'LM_BASE_URL', keyEnv: 'LM_API_KEY' }),
+    entry('bedrock', 'AWS Bedrock', { acceptsKey: false, setupEnv: ['AWS_REGION', 'AWS_PROFILE'] }),
   ],
 };
 
@@ -54,7 +55,8 @@ describe('Fournisseurs catalogue', () => {
   it('lists every provider, the configured ones first', async () => {
     const page = await render();
     await settle();
-    expect(cards(page)).toEqual(['deepseek', 'gemini', 'lmstudio', 'nous', 'openai-api']);
+    expect(cards(page)).toEqual(['deepseek', 'bedrock', 'gemini', 'lmstudio', 'nous', 'openai-api']);
+    expect(page.querySelector('[data-provider-card="bedrock"]')!.textContent).toContain('Variables à renseigner');
     expect(page.querySelector('[data-provider-card="deepseek"]')!.textContent).toContain('Configuré');
   });
 
