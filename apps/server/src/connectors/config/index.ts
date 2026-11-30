@@ -31,6 +31,7 @@ export const EnvListSchema = z.record(z.string(), z.looseObject({
   advanced: z.boolean().optional(),
   channel_managed: z.boolean().optional(),
   provider: z.string().nullish(),
+  url: z.string().nullish(),
   custom: z.boolean().optional(),
 }));
 
@@ -63,6 +64,8 @@ export const ModelOptionsSchema = z.looseObject({
     authenticated: z.boolean().optional(),
     is_user_defined: z.boolean().optional(),
     key_env: z.string().nullish(),
+    auth_type: z.string().nullish(),
+    total_models: z.number().nullish(),
     models: z.array(z.string()).optional(),
     warning: z.string().nullish(),
   }), 'config.modelOptions'),
