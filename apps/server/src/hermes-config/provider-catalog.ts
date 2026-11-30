@@ -85,6 +85,15 @@ export function buildCatalog(input: {
     if (o.authenticated === true) c.configured = true;
   }
 
+  // a subscription row folded into its brand card: its state and its models stay on that card
+  for (const o of rows) {
+    const brand = brandOf(o.slug);
+    const c = brand !== o.slug ? cards.get(brand) : undefined;
+    if (!c) continue;
+    if (o.authenticated === true) c.configured = true;
+    if (typeof o.total_models === 'number' && o.total_models > (c.models ?? 0)) c.models = o.total_models;
+  }
+
   for (const a of accounts) {
     const brand = brandOf(a.id);
     const c = cards.get(brand) ?? card(a.id, a.name);

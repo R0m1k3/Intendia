@@ -82,6 +82,12 @@ describe('provider catalogue', () => {
     expect(entry(list, 'mistral')).toMatchObject({ acceptsKey: true, keyEnv: 'MISTRAL_API_KEY', setupEnv: [] });
   });
 
+  it('keeps the state and the models of a subscription row merged into its brand', () => {
+    const options = OPTIONS.map((o: { slug: string }) => (o.slug === 'openai-codex' ? { ...o, authenticated: true, total_models: 9 } : o));
+    const card = entry(build({ options, accounts: null }), 'openai-api');
+    expect(card).toMatchObject({ configured: true, models: 9 });
+  });
+
   it('counts the models only when Hermes knows them', () => {
     const list = build();
     expect(entry(list, 'anthropic').models).toBe(14);
