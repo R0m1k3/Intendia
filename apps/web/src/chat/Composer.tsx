@@ -307,7 +307,7 @@ export function Composer({
             disabled={!canSend}
             aria-label={t('Envoyer')}
             title={waiting ? (files.some((a) => a.state === 'failed') ? t('Retirez les pièces jointes en échec') : t('Envoi des pièces jointes…')) : t('Envoyer (Entrée)')}
-            className="flex size-[34px] shrink-0 items-center justify-center rounded-lg border border-accent-strong bg-accent text-on-accent transition-colors hover:bg-accent-strong disabled:opacity-40"
+            className="flex size-[34px] shrink-0 items-center justify-center rounded-lg border border-accent-strong bg-accent text-on-accent transition-colors hover:bg-accent-strong disabled:border-line disabled:bg-raised disabled:text-ink-faint"
           >
             <ArrowUp className="size-4" strokeWidth={1.75} />
           </button>

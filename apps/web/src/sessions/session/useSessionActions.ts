@@ -1,7 +1,6 @@
 // Actions on the session itself (header menu, palette, run options): rename, pin, archive, duplicate, delete,
 // title by the AI, model / effort / agent of the next messages, « Sans confirmation », and the link to copy.
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { useState } from 'react';
 import { api, type Effort } from '../../api';
 import { useOpenSession } from '../../chat/column-context';
 import { ask, askText } from '../../components/Dialog';
@@ -112,19 +111,15 @@ export function useSessionActions({ inst, slug, sessionId, sess, agentProfile, s
     onError: setError,
   });
 
-  const [linkCopied, setLinkCopied] = useState(false);
-  // the same handlers as the header's menu and link button, for the palette too
+  // the same handlers as the header's menu, for the palette too
   const renameSession = async () => {
     const next = await askText({ title: t('Renommer la session'), label: t('Nouveau titre'), value: sess?.session.title ?? '', confirmLabel: t('Renommer') });
     if (next) rename.mutate(next);
   };
-  const copyLink = () => void copyText(window.location.origin + window.location.pathname, t('Lien de la session')).then(() => {
-    setLinkCopied(true);
-    setTimeout(() => setLinkCopied(false), 1500);
-  });
+  const copyLink = () => void copyText(window.location.origin + window.location.pathname, t('Lien de la session'));
 
   return {
     rename, archive, pin, setOptions, titleAi, duplicate, remove, canCopy, canExportJson, canTitleAi,
-    setAutoApprove, changeProfile, renameSession, copyLink, linkCopied,
+    setAutoApprove, changeProfile, renameSession, copyLink,
   };
 }
