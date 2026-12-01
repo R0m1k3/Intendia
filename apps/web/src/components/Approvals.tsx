@@ -28,6 +28,13 @@ export function Approvals() {
   const onCentre = useRouterState({ select: (st) => st.location.pathname === CENTRE_PATH });
   const shown = visibleApprovals(all, { openSession: sessionId, hidden });
   const phone = usePhone();
+  // phones, outside a session: the gilded line takes 3.25 rem above the bottom bar; sticky boxes (home) rise by as much
+  const bar = phone && !sessionId && shown.length > 0 && !onCentre;
+  useEffect(() => {
+    if (!bar) return;
+    document.documentElement.style.setProperty('--approval-bar', '3.25rem');
+    return () => { document.documentElement.style.removeProperty('--approval-bar'); };
+  }, [bar]);
 
   useEffect(() => {
     if (!canNotify() || Notification.permission !== 'granted') return;
@@ -46,6 +53,7 @@ export function Approvals() {
   if (phone) {
     // in a session its message box sits there: the « Sessions » tab of the bottom bar carries the lozenge instead
     if (sessionId) return null;
+    // the home page's message box stands on top of this line (--approval-bar, set by the effect above)
     const first = shown[0]!;
     return createPortal(
       <Link to="/w/$slug/s/$sessionId" params={{ slug: first.workspace, sessionId: first.sessionId }} aria-live="polite" data-approval-bar=""

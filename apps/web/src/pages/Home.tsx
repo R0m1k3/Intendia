@@ -72,7 +72,7 @@ export function HomePage() {
         ) : (
           <div className="flex w-full max-w-[680px] flex-col items-center" data-start>
             <PhonePinned inst={id} />
-            <h1 className="title-engraved text-[26px] leading-tight max-md:mt-7">{t('Que voulez-vous faire ?')}</h1>
+            <h1 className="title-engraved text-balance text-[26px] leading-tight max-md:mt-7">{t('Que voulez-vous faire ?')}</h1>
             <p className="mt-2 text-sm text-ink-soft">
               {instance && list.length > 1 ? t('Nouvelle session sur {label} : écrivez votre demande en bas, ou partez d’un exemple.', { label: instance.label }) : t('Écrivez votre demande en bas, ou partez d’un exemple.')}
             </p>
@@ -87,7 +87,7 @@ export function HomePage() {
         )}
       </div>
       {list.length > 0 && ws.length > 0 && (
-        <div className="sticky bottom-[calc(3.75rem+env(safe-area-inset-bottom))] bg-linear-to-t from-sheet from-70% to-transparent px-4 pt-4 pb-4 md:bottom-0 md:px-8">
+        <div className="sticky bottom-[calc(3.75rem+env(safe-area-inset-bottom))] bg-sheet px-4 pt-3 pb-[calc(1rem+var(--approval-bar,0px))] md:bottom-0 md:bg-transparent md:bg-linear-to-t md:from-sheet md:from-70% md:to-transparent md:px-8 md:pt-4 md:pb-4">
           <div className="mx-auto max-w-[920px]">
             <Ask key={id} workspaces={ws} focus={search.nouvelle === 1} onFocused={focused} onAttachmentsChange={setAttached} example={example} onExampleUsed={() => setExample(null)} />
           </div>
