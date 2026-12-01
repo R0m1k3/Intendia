@@ -23,6 +23,8 @@ import { DirtyBlocker, useAnyDirty } from './dirty';
 import { cx, LogoMark } from './ui';
 import { Popover } from './Menu';
 import { plural, t } from '../i18n';
+import { Lozenge } from './marks';
+import { useApprovals } from './useApprovals';
 
 /** rail: the page rail (OpenBot-like); more and foot: in the « Plus » menu at its bottom (and the palette) */
 type NavGroup = 'rail' | 'foot' | 'more';
@@ -337,6 +339,8 @@ function MobileNav({ current, onSearch, onChat, onLogout, version, inst }: { cur
   // biome-ignore lint/correctness/useExhaustiveDependencies(pathname): the trigger, not read by the effect: it runs again when this changes
   useEffect(() => setMore(false), [pathname]);
   const main = MOBILE_MAIN.map((key) => NAV.find((n) => n.key === key)!);
+  // something waits for the owner: the gold lozenge on « Sessions » (the gilded line above the bar is not shown in a session)
+  const waiting = (useApprovals().data?.approvals.length ?? 0) > 0;
   const rest = NAV.filter((n) => !MOBILE_MAIN.includes(n.key));
   const item = 'flex h-15 flex-1 flex-col items-center justify-center gap-1 text-xs';
   return (
@@ -382,7 +386,10 @@ function MobileNav({ current, onSearch, onChat, onLogout, version, inst }: { cur
       <nav className="fixed inset-x-0 bottom-0 z-50 flex border-t border-line bg-sheet pb-[env(safe-area-inset-bottom)] md:hidden">
         {main.map((n) => (
           <Link key={n.key} {...(navTarget(n, inst) as { to: string })} className={`${item} ${current === n.key ? 'font-medium text-ink' : 'text-ink-faint'}`}>
-            <n.icon className="size-5" strokeWidth={1.5} />
+            <span className="relative">
+              <n.icon className="size-5" strokeWidth={1.5} />
+              {n.key === 'home' && waiting && <span className="absolute -right-2 -top-1" role="img" aria-label={t('Vous attend')}><Lozenge /></span>}
+            </span>
             {n.label}
           </Link>
         ))}

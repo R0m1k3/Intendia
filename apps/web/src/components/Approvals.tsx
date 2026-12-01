@@ -44,6 +44,8 @@ export function Approvals() {
   const hide = (key: string) => setHidden((h) => new Set(h).add(key));
   // phones: one gilded line above the bottom bar, answered in the session (the cards would cover half the screen)
   if (phone) {
+    // in a session its message box sits there: the « Sessions » tab of the bottom bar carries the lozenge instead
+    if (sessionId) return null;
     const first = shown[0]!;
     return createPortal(
       <Link to="/w/$slug/s/$sessionId" params={{ slug: first.workspace, sessionId: first.sessionId }} aria-live="polite" data-approval-bar=""
