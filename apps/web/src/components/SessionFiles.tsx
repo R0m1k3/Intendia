@@ -138,7 +138,7 @@ export function SessionFiles({ inst, slug, sessionId, cited, onOpen, onClose, on
                     <button type="button" onClick={() => onOpen(m.rel!)} className="flex h-11 min-w-0 flex-1 items-center gap-3 px-4 text-left text-sm hover:bg-raised/50" title={m.rel}>
                       <span className="min-w-0 flex-1 truncate">{baseName(m.rel)}</span>
                       <span className="max-w-[40%] shrink-0 truncate font-mono text-[11px] text-ink-faint">{m.rel.slice(0, -baseName(m.rel).length - 1)}</span>
-                      {m.ts !== null && <span className="shrink-0 font-mono text-[11px] text-ink-faint">{clock(m.ts)}</span>}
+                      {m.ts !== null && <span className="shrink-0 meta">{clock(m.ts)}</span>}
                     </button>
                   ) : (
                     <p className="flex h-11 min-w-0 flex-1 items-center gap-3 px-4 text-sm text-ink-faint" title={m.path}>

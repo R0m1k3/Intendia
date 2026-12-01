@@ -70,7 +70,7 @@ function Description({ inst, name, text, editable, canPropose }: { inst: string;
         className="w-full rounded-[10px] border border-line bg-sheet px-3 py-2.5 text-sm transition-colors hover:border-ink-faint/60 focus:border-ink focus:outline-none" />
       <ErrorText error={save.error} />
       <div className="flex items-center justify-end gap-2">
-        <span className="mr-auto font-mono text-[11px] text-ink-faint">{draft.length} / 1000</span>
+        <span className="meta mr-auto">{draft.length} / 1000</span>
         <Button type="button" onClick={() => setDraft(null)}>{t('Annuler')}</Button>
         <Button type="submit" variant="primary" disabled={save.isPending}>{save.isPending ? t('Enregistrement…') : t('Enregistrer')}</Button>
       </div>
@@ -277,7 +277,7 @@ export function AgentDetail({ inst, name, instance, has, available, back }: {
             <section className="card overflow-hidden" aria-labelledby="ag-workers">
               <div className="flex items-center gap-2.5 px-4 py-3">
                 <h3 id="ag-workers" className="text-[15px] font-semibold">{t('Workers en cours')}</h3>
-                <span className="font-mono text-xs text-ink-faint">{x.activeWorkers.length}</span>
+                <span className="meta">{x.activeWorkers.length}</span>
               </div>
               {x.activeWorkers.length ? (
                 <ul>

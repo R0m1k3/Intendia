@@ -306,7 +306,7 @@ export function AgentsPane({ openId, onBeside }: {
                   <ChevronRight className={cx('size-3.5 shrink-0 text-ink-faint transition-transform', othersOpen && 'rotate-90')} strokeWidth={1.75} />
                   <Inbox className="size-3.5 shrink-0" strokeWidth={1.5} />
                   <span className="min-w-0 flex-1 truncate">{t('Autres conversations')}</span>
-                  <span className="shrink-0 font-mono text-[11px] text-ink-faint">{a.others.length}</span>
+                  <span className="shrink-0 meta">{a.others.length}</span>
                 </button>
                 {othersOpen && sessionsOf(othersKey, a.others)}
               </li>
@@ -334,7 +334,7 @@ export function AgentsPane({ openId, onBeside }: {
         <>
           {n > 0 && (
             <Button variant="ghost" className="h-8 px-2" onClick={() => void cleanUp()} title={t('Supprimer les sessions jamais utilisées')} aria-label={t('Ménage ({n})', { n })}>
-              <Brush className="size-4" strokeWidth={1.5} /><span className="font-mono text-[11px]">{n}</span>
+              <Brush className="size-4" strokeWidth={1.5} /><span className="text-xs">{n}</span>
             </Button>
           )}
           <Menu
@@ -429,7 +429,7 @@ export function AgentsPane({ openId, onBeside }: {
                       <span className="min-w-0 flex-1 truncate">{ch.name}</span>
                       {ch.stopped ? <span className="text-xs text-warn">{t('arrêté')}</span>
                         : ch.busy ? <span className="size-1.5 rounded-full bg-accent" role="img" aria-label={t('En cours')} />
-                          : <span className="font-mono text-[11px] text-ink-faint">{ch.members.length}</span>}
+                          : <span className="meta">{ch.members.length}</span>}
                     </Link>
                   </li>
                 ))}

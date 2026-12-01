@@ -68,7 +68,7 @@ export function ChannelPage() {
           </button>
           <div className="min-w-0 flex-1">
             <h2 className="flex items-center gap-1.5 truncate text-lg font-semibold leading-snug"><Hash className="size-4 text-ink-faint" strokeWidth={2} />{d.channel.name}</h2>
-            <p className="mt-0.5 truncate font-mono text-xs text-ink-faint">
+            <p className="meta mt-0.5 truncate">
               {[plural(d.members.length, '{n} agent', '{n} agents'), t('chef @{lead}', { lead: d.channel.lead }),
                 d.cost.usd > 0 ? `${d.cost.usd.toLocaleString(locale(), { style: 'currency', currency: 'USD', maximumFractionDigits: 2 })}` : null].filter(Boolean).join(' · ')}
             </p>
@@ -95,7 +95,7 @@ export function ChannelPage() {
           if (m.author === 'user') {
             return (
               <div key={m.seq} className="flex flex-col items-end" data-channel-user>
-                <p className="mb-1 text-[13px] font-semibold">{t('Vous')} <span className="font-mono text-xs font-normal text-ink-faint">{time(m.at)}</span></p>
+                <p className="mb-1 text-[13px] font-semibold">{t('Vous')} <span className="meta font-normal">{time(m.at)}</span></p>
                 <div className="max-w-[85%] whitespace-pre-wrap rounded-2xl bg-accent-soft px-4 py-2.5 text-[15px]">{m.text}</div>
               </div>
             );
@@ -105,7 +105,7 @@ export function ChannelPage() {
             <div key={m.seq} className="flex gap-3" data-channel-agent={m.author}>
               {mem ? <Face m={mem} /> : <span className="size-7" />}
               <div className="min-w-0 flex-1">
-                <p className="mb-1 text-[13px] font-semibold">@{m.author} <span className="font-normal text-ink-faint">{mem && mem.instanceLabel}</span> <span className="font-mono text-xs font-normal text-ink-faint">{time(m.at)}</span></p>
+                <p className="mb-1 text-[13px] font-semibold">@{m.author} <span className="font-normal text-ink-faint">{mem && mem.instanceLabel}</span> <span className="meta font-normal">{time(m.at)}</span></p>
                 <div className="md text-[15px]"><Markdown remarkPlugins={[remarkGfm]}>{m.text}</Markdown></div>
               </div>
             </div>

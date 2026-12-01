@@ -76,7 +76,7 @@ export function ExternalSessionPage() {
           </Link>
           <div className="min-w-0 flex-1">
             <h2 data-session-title className="truncate text-lg font-semibold leading-snug">{known?.title ?? t('Session externe')}</h2>
-            <p className="mt-0.5 truncate font-mono text-xs text-ink-faint">{meta}</p>
+            <p className="meta mt-0.5 truncate">{meta}</p>
           </div>
           <Button variant="ghost" className="shrink-0" onClick={() => remove.mutate()} disabled={remove.isPending}>
             <Trash2 className="size-4" strokeWidth={1.5} />{t('Supprimer')}

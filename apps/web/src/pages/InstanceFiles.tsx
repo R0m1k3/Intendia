@@ -171,7 +171,7 @@ function SharedLinks({ inst }: { inst: string }) {
           </Empty>
         </div>
       ) : (
-        <Panel bodyClassName="p-0" title={t('Liens actifs')} action={<span className="font-mono text-xs text-ink-faint">{live.length}</span>}>
+        <Panel bodyClassName="p-0" title={t('Liens actifs')} action={<span className="meta">{live.length}</span>}>
           {live.length ? (
             <ul className="divide-y divide-line/70 border-t border-line/70">{live.map((l) => <LinkRow key={l.token} l={l} />)}</ul>
           ) : links.isSuccess ? (
@@ -180,7 +180,7 @@ function SharedLinks({ inst }: { inst: string }) {
         </Panel>
       )}
       {revoked.length > 0 && (
-        <Panel bodyClassName="p-0" title={t('Révoqués')} action={<span className="font-mono text-xs text-ink-faint">{revoked.length}</span>}>
+        <Panel bodyClassName="p-0" title={t('Révoqués')} action={<span className="meta">{revoked.length}</span>}>
           <ul className="divide-y divide-line/70 border-t border-line/70">{revoked.map((l) => <LinkRow key={l.token} l={l} />)}</ul>
         </Panel>
       )}

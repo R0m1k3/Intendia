@@ -34,6 +34,15 @@
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
+/* Secondary information next to a title or a line (time, count, size, place): small, faint, sans-serif. The body's
+   tabular figures keep the numbers aligned. Monospace stays for what is typed or read as code: ids, paths, commands,
+   tool and model names, keys. */
+@utility meta {
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--color-ink-faint);
+}
+
 /* Bordered block (the mockup's `.box`): hairline, 12 px radius, no shadow. */
 @utility card {
   border-radius: 12px;
@@ -138,6 +147,30 @@
     &::after { content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, 44px); height: max(100%, 44px); transform: translate(-50%, -50%); }
   }
 }
+
+/*
+ * Drop-down lists (native `<select>`: the phone keeps its own picker) drawn like the app's pickers: the same chevron
+ * as `Picker`, room for it on the right. Unlayered on purpose: it wins over a caller's `px-*`, which would otherwise
+ * slide the text under the chevron.
+ */
+select:not([multiple]) {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236a6a72' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.55rem center;
+  background-size: 13px 13px;
+  padding-inline-end: 1.9rem;
+  text-overflow: ellipsis;
+}
+:root.dark select:not([multiple]) {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238e8e96' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) select:not([multiple]) {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238e8e96' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  }
+}
+select:disabled { cursor: not-allowed; opacity: 0.6; }
 
 /* One entrance: the page content fades and rises a few pixels. */
 @keyframes enter { from { opacity: 0; transform: translateY(4px); } }

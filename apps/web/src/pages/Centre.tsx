@@ -22,7 +22,7 @@ function useAllInstances(): [boolean, (v: boolean) => void] {
   return [all, (v) => { setAll(v); if (v) localStorage.setItem(ALL_KEY, '1'); else localStorage.removeItem(ALL_KEY); }];
 }
 
-const count = (n: number | undefined) => <span className="font-mono text-xs text-ink-faint">{n ?? ''}</span>;
+const count = (n: number | undefined) => <span className="meta">{n ?? ''}</span>;
 const empty = (loaded: boolean, text: string) => (
   <div className="border-t border-line/70 px-4 py-5 text-sm text-ink-faint">{loaded ? text : <SkeletonLines rows={2} />}</div>
 );

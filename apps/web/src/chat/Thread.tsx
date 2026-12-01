@@ -81,7 +81,7 @@ function useStamp(key: string): string | null {
 
 function StampLine({ k }: { k: string }) {
   const text = useStamp(k);
-  return text ? <p className="font-mono text-[11px] text-ink-faint" data-stamp>{text}</p> : null;
+  return text ? <p className="meta" data-stamp>{text}</p> : null;
 }
 
 /**
@@ -252,12 +252,12 @@ export function Avatar({ name, agent }: { name: string; agent: boolean }) {
   );
 }
 
-/** Name of a turn and its time (mono), beside the avatar. */
+/** Name of a turn and its time, beside the avatar. */
 function Who({ name, ts, extra, seconds = false }: { name: string; ts: number | null; extra?: string; seconds?: boolean }) {
   return (
     <span className="flex min-w-0 items-baseline gap-1.5 text-[13.5px]">
       <span className="truncate font-semibold">{name}</span>
-      {(ts !== null || extra) && <span className="shrink-0 font-mono text-[11.5px] text-ink-faint">{[clock(ts, seconds), extra].filter(Boolean).join(' · ')}</span>}
+      {(ts !== null || extra) && <span className="shrink-0 meta">{[clock(ts, seconds), extra].filter(Boolean).join(' · ')}</span>}
     </span>
   );
 }

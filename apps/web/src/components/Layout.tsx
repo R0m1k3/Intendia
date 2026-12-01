@@ -66,7 +66,7 @@ export function activeKey(pathname: string): string | null {
 }
 
 /** A page of the rail: icon over a short label. */
-const RAIL_ITEM = 'flex w-full flex-col items-center gap-1 rounded-[12px] px-1 pb-1.5 pt-2 text-ink-soft transition-colors hover:bg-raised hover:text-ink';
+const RAIL_ITEM = 'flex w-full flex-col items-center gap-1 rounded-[12px] px-0.5 pb-1.5 pt-2 text-ink-soft transition-colors hover:bg-raised hover:text-ink';
 /** Selected page: a white tile with a hairline ring (the ! classes win over the hover). */
 const RAIL_ON = '!bg-sheet !text-ink font-medium shadow-[0_0_0_1px_var(--color-line)]';
 /** A line of the « Plus » menu. */
@@ -222,9 +222,9 @@ function FullLayout() {
         <span className="relative">
           <n.icon className="size-[19px]" strokeWidth={1.5} />
           {/* the rail only counts what needs a look; plain totals stay in « Plus » and on the pages */}
-          {c.n && c.bad ? <span className="absolute -right-2.5 -top-1.5 min-w-4 rounded-full bg-bad px-1 text-center font-mono text-[10px] leading-4 text-sheet" role="img" aria-label={`(${c.label ?? c.n})`}>{c.n}</span> : null}
+          {c.n && c.bad ? <span className="absolute -right-2.5 -top-1.5 min-w-4 rounded-full bg-bad px-1 text-center text-[11px] font-medium leading-4 text-sheet" role="img" aria-label={`(${c.label ?? c.n})`}>{c.n}</span> : null}
         </span>
-        <span className="max-w-full truncate text-[10.5px] leading-none">{n.short ?? n.label}</span>
+        <span className="max-w-full truncate text-[11px] leading-none">{n.short ?? n.label}</span>
       </Link>
     );
   };
@@ -239,7 +239,7 @@ function FullLayout() {
         {...(current === n.key ? { 'aria-current': 'page' as const } : {})}>
         <n.icon className="size-4 shrink-0 text-ink-faint" strokeWidth={1.5} />
         <span className="min-w-0 flex-1 truncate">{n.label}</span>
-        {c.n ? <span className="font-mono text-[11px] text-ink-faint" title={c.label}>{c.n}</span> : null}
+        {c.n ? <span className="meta" title={c.label}>{c.n}</span> : null}
       </Link>
     );
   };
@@ -262,12 +262,12 @@ function FullLayout() {
             title={t('Rechercher ({key}) ; un fichier : {fileKey}', { key: shortcutLabel(), fileKey: shortcutLabel().replace('K', 'P') })}
             className={RAIL_ITEM}>
             <Search className="size-[19px]" strokeWidth={1.5} />
-            <span className="max-w-full truncate text-[10.5px] leading-none">{t('Rechercher')}</span>
+            <span className="max-w-full truncate text-[11px] leading-none">{t('Rechercher')}</span>
           </button>
           <Popover
             title={t('Plus')} placement="above" align="start" width={248}
             triggerClass={cx(RAIL_ITEM, inMore && RAIL_ON)}
-            trigger={<><Ellipsis className="size-[19px]" strokeWidth={1.5} /><span className="max-w-full truncate text-[10.5px] leading-none">{t('Plus')}</span></>}
+            trigger={<><Ellipsis className="size-[19px]" strokeWidth={1.5} /><span className="max-w-full truncate text-[11px] leading-none">{t('Plus')}</span></>}
           >
             {(close) => (
               <>
@@ -291,7 +291,7 @@ function FullLayout() {
                   <LogOut className="size-4 shrink-0 text-ink-faint" strokeWidth={1.5} />
                   <span className="min-w-0 flex-1 truncate">{t('Se déconnecter')}</span>
                 </button>
-                {version && <p className="px-2.5 pb-0.5 pt-1.5 font-mono text-[11px] text-ink-faint">Intendia v{version}</p>}
+                {version && <p className="meta px-2.5 pb-0.5 pt-1.5">Intendia v{version}</p>}
               </>
             )}
           </Popover>
@@ -374,7 +374,7 @@ function MobileNav({ current, onSearch, onChat, onLogout, version, inst }: { cur
               <LogOut className="size-5" strokeWidth={1.5} />
               {t('Se déconnecter')}
             </button>
-            {version && <p className="col-span-3 pt-2 text-center font-mono text-[11px] text-ink-faint">Intendia v{version}</p>}
+            {version && <p className="meta col-span-3 pt-2 text-center">Intendia v{version}</p>}
           </nav>
         </div>,
         document.body,

@@ -85,7 +85,7 @@ export function SessionHeader({
           )}
           <div className="min-w-0 flex-1">
             <h2 data-session-title className="truncate text-lg font-semibold leading-snug">{title}</h2>
-            <p className="mt-0.5 truncate font-mono text-xs text-ink-faint">
+            <p className="meta mt-0.5 truncate">
               {[instanceLabel, null, sess?.profile ?? 'default', sess?.session.model ? shortModel(sess.session.model) : null, sess ? when(sess.session.createdAt) : null]
                 .map((part, i) => (i === 1
                   ? <span key="ws">{i > 0 && instanceLabel ? ' · ' : ''}<Link to="/w/$slug" params={{ slug }} className="transition-colors hover:text-ink">{workspaceName ?? slug}</Link></span>

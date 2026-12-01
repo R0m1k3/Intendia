@@ -68,7 +68,7 @@ export function SessionRow({ s, open, onBeside, run, subagents, onRemove, busy, 
             <span aria-hidden className={cx('size-1.5 shrink-0 rounded-full', unread ? 'bg-accent' : 'bg-transparent')} />
             <span className={cx('min-w-0 flex-1 truncate text-[13.5px]', unread ? 'font-semibold text-ink' : 'text-ink-soft')}>{s.title}</span>
             {unread && <span className="sr-only">{t('non lu')}</span>}
-            <span className={cx('shrink-0 font-mono text-[11px] text-ink-faint', onRemove && 'md:group-hover:invisible md:group-focus-within:invisible')}>
+            <span className={cx('shrink-0 meta', onRemove && 'md:group-hover:invisible md:group-focus-within:invisible')}>
               {run ? <RunBadge run={run} subagents={subagents} /> : when(s.at)}
             </span>
           </>

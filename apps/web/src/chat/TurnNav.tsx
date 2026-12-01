@@ -24,9 +24,9 @@ export function TurnPlan({ items, onJump, triggerClass }: { items: OutlineItem[]
                 onClick={() => { close(); onJump(it.key); }}
                 className="flex w-full items-baseline gap-2.5 rounded-lg px-2.5 py-1.5 text-left text-sm hover:bg-raised"
               >
-                <span className="w-5 shrink-0 text-right font-mono text-[11px] text-ink-faint">{i + 1}</span>
+                <span className="meta w-5 shrink-0 text-right">{i + 1}</span>
                 <span className="min-w-0 flex-1 truncate">{it.text || t('(sans texte)')}</span>
-                {it.ts !== null && <span className="shrink-0 font-mono text-[11px] text-ink-faint">{clock(it.ts)}</span>}
+                {it.ts !== null && <span className="shrink-0 meta">{clock(it.ts)}</span>}
               </button>
             </li>
           ))}

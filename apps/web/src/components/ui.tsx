@@ -20,7 +20,8 @@ export function Button({ variant = 'secondary', className, ...p }: ComponentProp
       className={cx(
         'inline-flex h-[34px] items-center justify-center gap-2 whitespace-nowrap rounded-lg text-[13.5px] font-medium [&>svg]:shrink-0 transition-[background-color,border-color,color,transform] duration-150 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50',
         pad,
-        variant === 'primary' && 'border border-accent-strong bg-accent text-on-accent hover:bg-accent-strong',
+        // disabled: grey, not a washed-out orange that still reads as the action to take
+        variant === 'primary' && 'border border-accent-strong bg-accent text-on-accent hover:bg-accent-strong disabled:border-line disabled:bg-raised disabled:text-ink-faint disabled:opacity-100',
         variant === 'dark' && 'border border-ink bg-ink text-sheet hover:opacity-90',
         variant === 'secondary' && 'border border-line bg-sheet text-ink hover:bg-paper',
         variant === 'ghost' && 'text-ink-soft hover:bg-raised hover:text-ink',

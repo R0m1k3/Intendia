@@ -75,7 +75,7 @@ export function ListItemBody({ title, meta, sub, tag, mono = false }: {
   return (
     <>
       <span className={cx('truncate font-medium', mono && 'font-mono text-[13.5px]')}>{title}</span>
-      <span className="justify-self-end font-mono text-[11.5px] text-ink-faint">{meta}</span>
+      <span className="justify-self-end meta">{meta}</span>
       <span className={cx('truncate text-[13px] text-ink-soft', !tag && 'col-span-2')}>{sub}</span>
       {tag && <span className="justify-self-end">{tag}</span>}
     </>
@@ -116,7 +116,7 @@ export function DetailHeader({ title, meta, actions, back, sticky = false, mono 
       )}
       <div className="min-w-0 flex-[1_1_260px]">
         <h2 className={cx('truncate text-lg font-semibold leading-snug', mono && 'font-mono text-[17px]')}>{title}</h2>
-        {meta && <p className="mt-0.5 truncate font-mono text-xs text-ink-faint">{meta}</p>}
+        {meta && <p className="mt-0.5 truncate meta">{meta}</p>}
         {sub && <p className="mt-0.5 text-[13px] text-ink-faint">{sub}</p>}
       </div>
       {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}

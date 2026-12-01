@@ -41,7 +41,7 @@ function RunLine({ cron, run, live = false }: { cron: Cron; run: CronRun; live?:
         {live ? `${t('En cours')} · ` : ''}{counts(run)}
         {run.costUsd !== null ? ` · ${run.costUsd.toFixed(3)} $` : ''}{run.endReason ? ` · ${run.endReason}` : ''}
       </span>
-      <span className="font-mono text-xs text-ink-faint">{live ? t('en cours') : d ?? t('fin non enregistrée')}</span>
+      <span className="meta">{live ? t('en cours') : d ?? t('fin non enregistrée')}</span>
       <Link to="/i/$inst/p/$profile/s/$sessionId" params={{ inst: cron.instanceId, profile: cron.profile, sessionId: run.id }}
         className="inline-flex items-center gap-1 text-[13px] text-ink-soft hover:text-ink">
         {t('Ouvrir')}
@@ -112,7 +112,7 @@ export function CronRuns({ cron, follow, result, canRuns, canCancel }: {
     <section className="card overflow-hidden" aria-labelledby={`runs-${cron.id}`}>
       <div className="flex items-center gap-3 px-4 py-3">
         <h3 id={`runs-${cron.id}`} className="text-[15px] font-semibold">{t('Dernières exécutions')}</h3>
-        {runs.data && <span className="font-mono text-[11px] text-ink-faint">{runs.data.length}</span>}
+        {runs.data && <span className="meta">{runs.data.length}</span>}
       </div>
       {following && (
         <div className="flex flex-wrap items-center gap-3 border-t border-line/70 bg-accent-soft/60 px-4 py-3 text-[13px]" aria-live="polite">
