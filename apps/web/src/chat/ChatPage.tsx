@@ -242,7 +242,8 @@ function ChatColumn({ col, active, layout, visible, spanAll, many, solo, width, 
   };
 
   const px = drag ?? width;
-  const style: CSSProperties | undefined = layout === 'cols' && visible ? (px ? { flex: '0 0 auto', width: px } : { flex: '1 1 0' }) : undefined;
+  // a width set by hand only holds beside other chats: alone, the chat takes the whole row (its handle is gone)
+  const style: CSSProperties | undefined = layout === 'cols' && visible ? (px && many ? { flex: '0 0 auto', width: px } : { flex: '1 1 0' }) : undefined;
   return (
     <section ref={ref} aria-label={t('Chat {id}', { id: col.id })} data-chat-column={col.id} data-active={active || undefined}
       inert={!visible} style={style}
