@@ -215,7 +215,6 @@ export function AgentDetail({ inst, name, instance, has, available, back }: {
   return (
     <>
       <DetailHeader
-        mono
         title={name}
         sub={x?.isDefault ? t('Agent principal de l’instance') : t('Agent (profil Hermes)')}
         back={back ? { to: '/i/$inst/agents', params: { inst } } : undefined}

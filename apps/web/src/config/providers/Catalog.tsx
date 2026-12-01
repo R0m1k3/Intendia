@@ -105,7 +105,7 @@ function ProviderCard({ entry: e, info, inst, profile, can, refresh, onRestart, 
           </span>
         </div>
         {e.configured && (
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-ok-soft px-2 py-0.5 text-xs font-medium text-ok">
+          <span className="inline-flex items-center gap-1.5 rounded-md bg-ok-soft px-2 py-0.5 text-xs font-medium text-ok">
             <span aria-hidden className="size-1.5 rounded-full bg-dot-ok" />{t('Configuré')}
           </span>
         )}

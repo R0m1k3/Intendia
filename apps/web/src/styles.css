@@ -31,6 +31,7 @@
   --color-iron-line: #363a40;
   --color-on-iron: #f1efe8;
   --color-on-iron-soft: #b8b5ab;
+  --color-bubble: #17191c;
   --color-gold: #c8a032;
   --color-gold-ink: #7a5c00;
   --color-gold-soft: #fbf6e6;
@@ -85,24 +86,25 @@
     --shadow-card: 0 12px 28px -12px rgb(23 25 28 / 0.28), 0 2px 6px -2px rgb(23 25 28 / 0.1);
   }
   :root.dark {
-    --color-paper: #121416;
-    --color-sheet: #1a1d20;
-    --color-raised: #25292d;
-    --color-line: #30353b;
+    --color-paper: #1f2327;
+    --color-sheet: #16191c;
+    --color-raised: #2b3035;
+    --color-line: #363c43;
     --color-ink: #ecebe6;
     --color-ink-soft: #bfc2c7;
     --color-ink-faint: #a2a7ae;
     --color-accent: #ecebe6;
     --color-accent-strong: #ffffff;
-    --color-accent-soft: #2a2e33;
+    --color-accent-soft: #2f343a;
     --color-on-accent: #17191c;
     --color-accent-ink: #ecebe6;
-    --color-iron: #0b0c0e;
-    --color-iron-raised: #1c1f22;
+    --color-iron: #0a0b0d;
+    --color-iron-raised: #1e2125;
+    --color-bubble: #30353b;
     --color-iron-line: #2a2e33;
     --color-gold: #d4b04a;
     --color-gold-ink: #e3c463;
-    --color-gold-soft: #2a2414;
+    --color-gold-soft: #33291a;
     --color-gold-line: #6b5a26;
     --color-ok: #8fd16a;
     --color-ok-soft: #1b2a14;
@@ -116,24 +118,25 @@
   /* Same values as :root.dark: keep both blocks identical. */
   @media (prefers-color-scheme: dark) {
     :root:not(.light) {
-      --color-paper: #121416;
-      --color-sheet: #1a1d20;
-      --color-raised: #25292d;
-      --color-line: #30353b;
+      --color-paper: #1f2327;
+      --color-sheet: #16191c;
+      --color-raised: #2b3035;
+      --color-line: #363c43;
       --color-ink: #ecebe6;
       --color-ink-soft: #bfc2c7;
       --color-ink-faint: #a2a7ae;
       --color-accent: #ecebe6;
       --color-accent-strong: #ffffff;
-      --color-accent-soft: #2a2e33;
+      --color-accent-soft: #2f343a;
       --color-on-accent: #17191c;
       --color-accent-ink: #ecebe6;
-      --color-iron: #0b0c0e;
-      --color-iron-raised: #1c1f22;
+      --color-iron: #0a0b0d;
+      --color-iron-raised: #1e2125;
+    --color-bubble: #30353b;
       --color-iron-line: #2a2e33;
       --color-gold: #d4b04a;
       --color-gold-ink: #e3c463;
-      --color-gold-soft: #2a2414;
+      --color-gold-soft: #33291a;
       --color-gold-line: #6b5a26;
       --color-ok: #8fd16a;
       --color-ok-soft: #1b2a14;

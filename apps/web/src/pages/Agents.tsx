@@ -67,7 +67,6 @@ export function AgentsPage() {
           <li key={x.name} data-agent={x.name}>
             <ListLink link={{ to: '/i/$inst/agents/$name', params: { inst, name: x.name } }} selected={x.name === shown}>
               <ListItemBody
-                mono
                 title={x.name}
                 meta={x.workers ? <span title={t('Tâches que cet agent exécute en ce moment')}>{plural(x.workers, '{n} worker', '{n} workers', { n: x.workers })}</span> : x.isDefault ? t('par défaut') : undefined}
                 sub={x.description || (x.model ? <span className="font-mono text-xs">{x.model}</span> : t('Pas de description'))}

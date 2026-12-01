@@ -220,11 +220,11 @@ export function ErrorText({ error, onRetry }: { error: unknown; onRetry?: () => 
   );
 }
 
-/** Empty state of a detail or a full page: icon tile on orange-pale, title, text, actions. */
+/** Empty state of a detail or a full page: a plain icon in secondary ink (no tile), title, text, actions. */
 export function Empty({ icon, title, children, actions }: { icon: ReactNode; title: string; children?: ReactNode; actions?: ReactNode }) {
   return (
     <div className="flex flex-col items-center gap-2.5 px-6 py-16 text-center">
-      <span aria-hidden className="grid size-11 place-items-center rounded-xl bg-accent-soft text-ink [&>svg]:size-5">{icon}</span>
+      <span aria-hidden className="text-ink-soft [&>svg]:size-6">{icon}</span>
       <h2 className="text-base font-semibold">{title}</h2>
       {children && <p className="max-w-[46ch] text-ink-faint">{children}</p>}
       {actions && <div className="mt-2 flex flex-wrap justify-center gap-2">{actions}</div>}
@@ -279,10 +279,10 @@ export function Wordmark({ size = 'md' }: { size?: 'md' | 'lg' }) {
   );
 }
 
-/** Small mono label on a grey ground (`cron · H1`, `default`, `ok`). */
+/** Small label on a grey ground (`cron · H1`, `default`, `ok`): sans-serif, monospace stays for code. */
 export function Tag({ children, className, title }: { children: ReactNode; className?: string; title?: string }) {
   return (
-    <span title={title} className={cx('inline-block whitespace-nowrap rounded px-1.5 py-px font-mono text-xs leading-[18px] text-ink-soft bg-raised', className)}>
+    <span title={title} className={cx('inline-block whitespace-nowrap rounded px-1.5 py-px text-xs font-medium leading-[18px] text-ink-soft bg-raised', className)}>
       {children}
     </span>
   );
@@ -313,7 +313,7 @@ export function Chips<K extends string>({ items, value, onChange, label, classNa
 
 export function chipClass(on: boolean): string {
   return cx(
-    'inline-flex h-7 items-center whitespace-nowrap rounded-full border px-2.5 text-sm transition-colors disabled:cursor-not-allowed disabled:opacity-50',
+    'inline-flex h-7 items-center whitespace-nowrap rounded-md border px-2.5 text-sm transition-colors disabled:cursor-not-allowed disabled:opacity-50',
     on ? 'border-ink bg-ink text-sheet' : 'border-line bg-sheet text-ink-soft hover:bg-paper hover:text-ink',
   );
 }

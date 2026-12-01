@@ -39,7 +39,7 @@ const PAIRS: [string, string[]][] = [
   ['warn', ['sheet', 'warn-soft']],
   ['bad', ['sheet', 'bad-soft']],
   ['gold-ink', ['sheet', 'paper', 'gold-soft']],
-  ['on-iron', ['iron', 'iron-raised']],
+  ['on-iron', ['iron', 'iron-raised', 'bubble']],
   ['on-iron-soft', ['iron', 'iron-raised']],
 ];
 

@@ -89,7 +89,7 @@ export function AgentsPane({ openId, onBeside }: {
   const [text, setText] = useState('');
   const q = useDebounced(text.trim(), 300);
   const searching = q.length >= 2;
-  const { id: inst, instance } = useCurrentInstance();
+  const { id: inst } = useCurrentInstance();
   const qc = useQueryClient();
   const navigate = useNavigate();
 
@@ -276,11 +276,11 @@ export function AgentsPane({ openId, onBeside }: {
             className="flex min-w-0 flex-1 items-center gap-2.5 px-2 py-1.5 text-left">
             <span className="relative">
               <AgentAvatar name={a.name} color={looks.color(a.name)} />
-              {a.state && <span className={cx('absolute -bottom-0.5 -right-0.5 size-2.5 rounded-full ring-2 ring-sheet', a.state === 'waiting' ? 'bg-gold' : 'animate-pulse bg-accent')} />}
+              {a.state && <span className={cx('absolute -bottom-0.5 -right-0.5 size-2.5 rounded-full ring-2 ring-sheet', a.state === 'waiting' ? 'bg-ink-soft' : 'animate-pulse bg-accent')} />}
             </span>
             <span className="min-w-0 flex-1">
               <span className="block truncate text-sm font-semibold leading-5">{a.name}</span>
-              <span className={cx('block truncate text-xs leading-4', line.tone === 'gold' ? 'font-medium text-gold-ink' : line.tone === 'accent' ? 'font-medium text-accent-ink' : 'text-ink-faint')}>{line.text}</span>
+              <span className={cx('block truncate text-xs leading-4', line.tone === 'gold' ? 'text-ink-soft' : line.tone === 'accent' ? 'font-medium text-accent-ink' : 'text-ink-faint')}>{line.text}</span>
             </span>
             {/* folded: a dot says something new is inside (the rows show it when open) */}
             {!open && a.unread > 0 && <span className="size-2 shrink-0 rounded-full bg-accent" role="img" aria-label={t('Nouveaux messages')} />}
@@ -334,7 +334,7 @@ export function AgentsPane({ openId, onBeside }: {
 
   return (
     <ListPane
-      title={<span className="flex items-center gap-2"><span className="truncate">{instance?.label ?? t('Agents')}</span></span>}
+      title={t('Sessions')}
       action={(
         <>
           {n > 0 && (

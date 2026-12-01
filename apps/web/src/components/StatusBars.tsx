@@ -50,7 +50,7 @@ export function StatusBars() {
     <div
       role="status" data-status-bar={bar}
       className={cx(
-        'fixed inset-x-0 top-2 z-[65] mx-auto flex w-fit max-w-[calc(100%-6rem)] items-center gap-2 rounded-2xl px-4 py-1.5 text-sm shadow md:rounded-full',
+        'fixed inset-x-0 top-2 z-[65] mx-auto flex w-fit max-w-[calc(100%-6rem)] items-center gap-2 rounded-md px-4 py-1.5 text-sm shadow md:rounded-full',
         hard ? 'bg-bad-soft text-bad' : 'bg-warn-soft text-warn',
       )}
     >

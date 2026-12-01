@@ -1,6 +1,9 @@
 import { useQueryClient } from '@tanstack/react-query';
 import { useParams, useRouterState } from '@tanstack/react-router';
-import { BellRing } from 'lucide-react';
+import { Link } from '@tanstack/react-router';
+import { BellRing, ChevronRight } from 'lucide-react';
+import { Lozenge } from './marks';
+import { usePhone } from './usePhone';
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { toNotify, visibleApprovals } from './approvals';
@@ -24,6 +27,7 @@ export function Approvals() {
   const all = list.data?.approvals ?? [];
   const onCentre = useRouterState({ select: (st) => st.location.pathname === CENTRE_PATH });
   const shown = visibleApprovals(all, { openSession: sessionId, hidden });
+  const phone = usePhone();
 
   useEffect(() => {
     if (!canNotify() || Notification.permission !== 'granted') return;
@@ -38,6 +42,21 @@ export function Approvals() {
   // on the Centre, no window in place (its « Vous attend » group has them), the browser notification above stays
   if (shown.length === 0 || onCentre) return null;
   const hide = (key: string) => setHidden((h) => new Set(h).add(key));
+  // phones: one gilded line above the bottom bar, answered in the session (the cards would cover half the screen)
+  if (phone) {
+    const first = shown[0]!;
+    return createPortal(
+      <Link to="/w/$slug/s/$sessionId" params={{ slug: first.workspace, sessionId: first.sessionId }} aria-live="polite" data-approval-bar=""
+        className="fixed inset-x-2 bottom-[calc(4rem+env(safe-area-inset-bottom))] z-30 flex min-h-11 items-center gap-2.5 rounded-md border border-gold bg-gold-soft px-3 text-sm shadow-[var(--shadow-card)]">
+        <Lozenge />
+        <span className="shrink-0 font-semibold text-gold-ink">{t('Vous attend')}</span>
+        <span className="min-w-0 flex-1 truncate text-ink">{first.title ?? first.workspaceName}</span>
+        {shown.length > 1 && <span className="shrink-0 text-xs text-ink-soft">+{shown.length - 1}</span>}
+        <ChevronRight className="size-4 shrink-0 text-gold-ink" strokeWidth={1.75} />
+      </Link>,
+      document.body,
+    );
+  }
   return createPortal(
     <div aria-live="polite"
       className="fixed inset-x-3 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-30 flex flex-col gap-2 md:inset-x-auto md:bottom-4 md:right-4 md:w-[400px]">

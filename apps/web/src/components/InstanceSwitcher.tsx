@@ -31,7 +31,7 @@ function alertLabel({ failed, approvals }: { failed: number; approvals: number }
 function Alert({ n, label }: { n: number; label: string | null }) {
   if (!n || !label) return null;
   return (
-    <span className="shrink-0 rounded-full bg-bad-soft px-1.5 font-mono text-xs leading-[18px] text-bad" title={label} role="img" aria-label={label}>
+    <span className="shrink-0 rounded-md bg-bad-soft px-1.5 font-mono text-xs leading-[18px] text-bad" title={label} role="img" aria-label={label}>
       {n}
     </span>
   );
@@ -146,7 +146,7 @@ export function InstanceRail() {
         const version = report?.hermesVersion ? ` · v${report.hermesVersion.replace(/^v/, '')}` : '';
         return (
           <div key={i.id} className="relative flex w-full justify-center">
-            <span aria-hidden className={cx('absolute left-0 top-1/2 w-1 -translate-y-1/2 rounded-r-full bg-gold transition-all', on ? 'h-7' : 'h-0')} />
+            <span aria-hidden className={cx('absolute left-0 top-1/2 w-1 -translate-y-1/2 rounded-r-full bg-on-iron transition-all', on ? 'h-7' : 'h-0')} />
             <button type="button" data-instance={i.id} aria-pressed={on} onClick={() => { if (!on) select(i.id); }}
               title={`${i.label}${version}${label ? ` · ${label}` : ''}`} aria-label={label ? `${i.label} (${label})` : i.label}
               className={cx('relative flex size-10 items-center justify-center rounded-md text-sm font-semibold transition-all',

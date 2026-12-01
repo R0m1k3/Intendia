@@ -6,6 +6,7 @@ import { configKey } from '../config/common';
 import { Panel } from '../components/ui';
 import { Ask } from '../home/Ask';
 import { Examples, FirstSteps } from '../home/Start';
+import { PhonePinned } from '../home/PhonePinned';
 import { useCurrentInstance } from '../instance/current';
 import { InstancePick } from '../chat/InstancePick';
 import { t } from '../i18n';
@@ -45,7 +46,7 @@ export function HomePage() {
           </div>
         </div>
       )}
-      <div className="flex flex-1 flex-col items-center justify-center px-4 py-10 text-center">
+      <div className="flex flex-1 flex-col items-center justify-center px-4 py-10 text-center max-md:justify-start max-md:py-5">
         {/* where the first message goes; outside the branches below, so it stays when the instance has no workspace */}
         {workspaces.isSuccess && pickable.length > 1 && (
           <div className="mb-5"><InstancePick value={id} instances={pickable} allowEmpty disabled={attached > 0} onPick={select} /></div>
@@ -69,9 +70,10 @@ export function HomePage() {
             </Link>
           </Panel>
         ) : (
-          <div className="w-full max-w-[680px]" data-start>
-            <h1 className="text-[22px] font-semibold leading-tight">{t('Que voulez-vous faire ?')}</h1>
-            <p className="mt-1.5 text-sm text-ink-faint">
+          <div className="flex w-full max-w-[680px] flex-col items-center" data-start>
+            <PhonePinned inst={id} />
+            <h1 className="title-engraved text-[26px] leading-tight max-md:mt-7">{t('Que voulez-vous faire ?')}</h1>
+            <p className="mt-2 text-sm text-ink-soft">
               {instance && list.length > 1 ? t('Nouvelle session sur {label} : écrivez votre demande en bas, ou partez d’un exemple.', { label: instance.label }) : t('Écrivez votre demande en bas, ou partez d’un exemple.')}
             </p>
             <Examples onPick={(text) => setExample({ text, n: Date.now() })} />
@@ -85,7 +87,7 @@ export function HomePage() {
         )}
       </div>
       {list.length > 0 && ws.length > 0 && (
-        <div className="sticky bottom-0 bg-linear-to-t from-sheet from-70% to-transparent px-4 pt-4 pb-4 md:px-8">
+        <div className="sticky bottom-[calc(3.75rem+env(safe-area-inset-bottom))] bg-linear-to-t from-sheet from-70% to-transparent px-4 pt-4 pb-4 md:bottom-0 md:px-8">
           <div className="mx-auto max-w-[920px]">
             <Ask key={id} workspaces={ws} focus={search.nouvelle === 1} onFocused={focused} onAttachmentsChange={setAttached} example={example} onExampleUsed={() => setExample(null)} />
           </div>

@@ -134,13 +134,13 @@ function Step({ e }: { e: ToolEntry }) {
         type="button"
         onClick={() => hasResult && setOpen(!open)}
         aria-expanded={hasResult ? open : undefined}
-        className={cx('flex w-full min-w-0 items-center gap-2 rounded-md px-1.5 py-[3px] text-left font-mono text-xs', hasResult && 'hover:bg-raised')}
+        className={cx('flex w-full min-w-0 items-center gap-2 rounded-md px-1.5 py-[3px] text-left text-xs', hasResult && 'hover:bg-raised')}
       >
-        {stamp && <span className="shrink-0 font-mono text-xs text-ink-faint" data-stamp>{stamp}</span>}
+        {stamp && <span className="shrink-0 text-xs text-ink-faint" data-stamp>{stamp}</span>}
         <StepIcon state={e.state} />
         <span className="shrink-0 font-mono text-ink">{e.tool}</span>
         <span className="min-w-0 truncate text-ink-faint">{e.preview}</span>
-        <span className="ml-auto shrink-0 font-mono text-ink-faint">
+        <span className="ml-auto shrink-0 text-ink-faint">
           {e.state === 'running' ? t('en cours') : e.duration !== null ? `${e.duration.toLocaleString(locale(), { maximumFractionDigits: 1 })} s` : ''}
         </span>
         {hasResult && <ChevronRight className={cx('size-3.5 shrink-0 text-ink-faint transition-transform duration-150', open && 'rotate-90')} strokeWidth={1.5} />}
@@ -166,7 +166,7 @@ function Steps({ tools }: { tools: ToolEntry[] }) {
     <div className="rounded-lg bg-paper px-1.5 py-1.5 text-ink-soft" data-steps>
       <button
         type="button" onClick={() => setOpen(!open)} aria-expanded={open}
-        className="flex w-full items-center gap-2 rounded-md px-1.5 py-[3px] text-left font-mono text-xs text-ink-faint hover:text-ink"
+        className="flex w-full items-center gap-2 rounded-md px-1.5 py-[3px] text-left text-xs text-ink-faint hover:text-ink"
       >
         <ChevronDown className={cx('size-3.5 shrink-0 transition-transform duration-150', !open && '-rotate-90')} strokeWidth={1.75} />
         <span className={failed ? 'text-bad' : undefined}>{stepsLabel(tools)}</span>
@@ -413,7 +413,7 @@ const TurnView = memo(function TurnView({ turn, agent, rights, acts }: TurnProps
             {turn.entry.steer && <span data-steer className="text-xs font-medium text-accent-ink" title={t('Donné à l’agent pendant son travail, après ses outils en cours')}>{t('Réorientation')}</span>}
             <Who name={USER} ts={turn.entry.ts} seconds={Boolean(times)} />
           </div>
-          <div className="mt-1 min-w-0 max-w-full rounded-md bg-iron px-4 py-2.5 text-on-iron"><UserMessage text={turn.entry.text} /></div>
+          <div className="mt-1 min-w-0 max-w-full rounded-md bg-bubble px-4 py-2.5 text-on-iron"><UserMessage text={turn.entry.text} /></div>
           {turn.footers.length > 0 && <div className="mt-1 flex flex-col items-end">{turn.footers.map((r) => <RunFooter key={r.runId} r={r} />)}</div>}
         </div>
       </div>

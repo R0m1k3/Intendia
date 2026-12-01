@@ -67,8 +67,8 @@ export function activeKey(pathname: string): string | null {
 
 /** A page of the rail: icon over a short label. */
 const RAIL_ITEM = 'flex w-full flex-col items-center gap-1 rounded-md px-0.5 pb-1.5 pt-2 text-on-iron-soft transition-colors hover:bg-iron-raised hover:text-on-iron';
-/** Selected page: a gilded tint on the iron, the icon in gold (the ! classes win over the hover). */
-const RAIL_ON = '!bg-[rgb(200_160_50/0.16)] !text-on-iron font-medium [&_svg]:text-gold';
+/** Selected page: raised iron, ivory text and icon (gold is kept for what waits; the ! classes win over the hover). */
+const RAIL_ON = '!bg-iron-raised !text-on-iron font-medium shadow-[inset_0_0_0_1px_var(--color-iron-line)]';
 /** A line of the « Plus » menu. */
 const MORE_ITEM = 'flex w-full items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-left text-sm text-ink hover:bg-raised focus:bg-raised focus:outline-none';
 
@@ -320,7 +320,7 @@ function UnsavedMark() {
   const dirty = useAnyDirty();
   if (!dirty) return null;
   return createPortal(
-    <p role="status" data-unsaved className="pointer-events-none fixed bottom-[calc(4.5rem+env(safe-area-inset-bottom))] right-3 z-[60] flex items-center gap-2 rounded-full border border-line bg-sheet px-3 py-1.5 text-sm text-ink-soft shadow-[var(--shadow-card)] md:bottom-4 md:right-4">
+    <p role="status" data-unsaved className="pointer-events-none fixed bottom-[calc(4.5rem+env(safe-area-inset-bottom))] right-3 z-[60] flex items-center gap-2 rounded-md border border-line bg-sheet px-3 py-1.5 text-sm text-ink-soft shadow-[var(--shadow-card)] md:bottom-4 md:right-4">
       <span aria-hidden className="size-2 rounded-full bg-accent" />
       {t('Modifications non enregistrées')}
     </p>,
