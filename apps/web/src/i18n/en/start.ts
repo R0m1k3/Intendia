@@ -13,7 +13,6 @@ export default {
   'La passerelle est le programme d’Hermes qui fait vivre l’agent : chat, planifications, messageries. Elle s’arrête quelques secondes et les runs en cours sont interrompus. Si elle sert plusieurs agents, tous sont concernés.': 'The gateway is the Hermes program that keeps the agent alive: chat, schedules, messaging. It stops for a few seconds and running runs are interrupted. If it serves several agents, all of them are affected.',
   'Le fournisseur et le modèle que l’agent utilise': 'The provider and the model the agent uses',
   'Modèle, jetons, débit et part du cache. Sans cela : la durée et le coût, le reste au survol.': 'Model, tokens, rate and cache share. Without it: the duration and the cost, the rest on hover.',
-  'Modèles et fournisseurs': 'Models and providers',
   'Ne plus afficher': 'Do not show again',
   'Ne plus afficher les premiers pas': 'Do not show the first steps again',
   'Nouvelle session sur {label} : écrivez votre demande en bas, ou partez d’un exemple.': 'New session on {label}: write your request below, or start from an example.',

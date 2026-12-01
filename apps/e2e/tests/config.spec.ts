@@ -1,32 +1,40 @@
-// Configuration: tabs in three groups, ?tab= follows the tab, the help sentence under it, the settings search from
-// another tab, a « ? » bubble, the agent picker as a menu, and one harmless setting changed and saved.
+// Configuration: the tabs of every day, the others in « Plus » (two groups), ?tab= follows the tab, the « ? » of the
+// section, the settings search from « Plus », the restart in ⋯, the agent picker as a menu, and one harmless setting
+// changed and saved.
 import { expect, test } from '@playwright/test';
 
 test('configuration tabs, search, bubble, picker', async ({ page }) => {
   await page.goto('/i/fake/config');
   await expect(page.locator('[data-config-tabs]')).toBeVisible();
-  const groups = await page.locator('[data-config-group]').evaluateAll((els) => els.map((e) => `${(e as HTMLElement).dataset.configGroup}=${[...e.querySelectorAll('[role=tab]')].map((x) => x.textContent!.trim()).join(',')}`));
-  expect(groups).toEqual(['ia=Modèles,Fournisseurs', 'comportement=Réglages,Garde-fous,MCP,Plugins,Messageries', 'avance=YAML,Variables,Historique']);
+  const daily = await page.locator('[data-config-tabs] [role=tab]').allTextContents();
+  expect(daily).toEqual(['Modèles', 'Fournisseurs', 'Garde-fous']);
 
-  await page.getByRole('tab', { name: 'YAML' }).click();
+  const more = page.getByRole('button', { name: 'Autres sections' });
+  await more.click();
+  const groups = await page.locator('[data-config-group]').evaluateAll((els) => els.map((e) => `${(e as HTMLElement).dataset.configGroup}=${[...e.querySelectorAll('[role=menuitemradio]')].map((x) => x.textContent!.trim()).join(',')}`));
+  expect(groups).toEqual(['comportement=Réglages,MCP,Plugins,Messageries', 'avance=YAML,Variables,Historique']);
+  await page.getByRole('menuitemradio', { name: 'YAML' }).click();
   await expect(page).toHaveURL(/tab=yaml/);
-  await expect(page.locator('[data-tab-help]')).toContainText('fichier de configuration');
-  await page.getByRole('tab', { name: 'Variables' }).click();
-  await expect(page).toHaveURL(/tab=variables|tab=env/);
-  await expect(page.locator('[data-tab-help]')).toBeVisible();
+  await expect(page.locator('[data-config-more]')).toHaveText('YAML');
 
-  // the settings search works from any tab
+  // « ? » of the section
+  await page.getByRole('button', { name: 'Que veut dire « YAML » ?' }).click();
+  await expect(page.locator('[data-hint="yaml"]')).toContainText('fichier de configuration');
+  await page.keyboard.press('Escape');
+  await expect(page.locator('[data-hint="yaml"]')).toHaveCount(0);
+
+  // the settings search works from « Plus »
+  await more.click();
   await page.getByRole('textbox', { name: 'Chercher un réglage' }).fill('timeout');
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(/tab=reglages/);
   await expect(page.getByText('Résultats pour « timeout »')).toBeVisible();
 
-  // « ? » bubble
-  const hint = page.getByRole('button', { name: 'Que veut dire « Passerelle » ?' });
-  await hint.click();
-  await expect(page.locator('[data-hint="passerelle"]')).toContainText('L’arrêter arrête tout cela');
+  // the restart is in ⋯ and asks first
+  await page.getByRole('button', { name: 'Actions de la configuration' }).click();
+  await page.getByRole('menuitem', { name: 'Redémarrer la passerelle' }).click();
+  await expect(page.getByRole('alertdialog')).toContainText('Redémarrer la passerelle ?');
   await page.keyboard.press('Escape');
-  await expect(page.locator('[data-hint="passerelle"]')).toHaveCount(0);
 
   // the agent picker is Intendia's menu
   await expect(page.locator('[data-profile-select] select')).toHaveCount(0);

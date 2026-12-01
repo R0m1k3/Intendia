@@ -134,6 +134,7 @@ export function MainModel({ data, disabled, onSave, onKey }: {
         </p>
       )}
       {p?.warning && <p className="mt-1 text-xs text-ink-faint">{p.warning}</p>}
+      {changed && provider === 'auto' && model.trim() && <p className="mt-1 text-xs text-ink-faint" data-auto-provider>{t('Fournisseur « auto » : Hermes le déduit du nom du modèle. Choisissez-le si ce n’est pas le bon.')}</p>}
       </div>
     </ConfigBox>
   );

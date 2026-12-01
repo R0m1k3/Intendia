@@ -19,7 +19,7 @@ export function ChatModels({ inst, profile, providers, writable, onYaml, onProvi
 }) {
   const withKey = providers.filter((p) => p.authenticated);
   return (
-    <ConfigBox id="cf-c" title={t('Modèles du chat')} description={t('Les modèles proposés dans le chat, par fournisseur. Sans modèle choisi, le chat propose tout le catalogue du fournisseur. La liste est écrite dans la configuration d’Hermes.')}>
+    <ConfigBox id="cf-c" title={t('Modèles du chat')} description={t('Les modèles proposés dans le chat, par fournisseur. Sans choix, le chat propose tout le catalogue.')}>
       {withKey.length === 0
         ? (
           <p className="text-sm text-ink-soft">
@@ -28,7 +28,7 @@ export function ChatModels({ inst, profile, providers, writable, onYaml, onProvi
             }} />
           </p>
         )
-        : <div className="space-y-3">{withKey.map((p) => <ProviderBlock key={p.slug} inst={inst} profile={profile} p={p} writable={writable} onYaml={onYaml} />)}</div>}
+        : <div className="divide-y divide-line/70">{withKey.map((p) => <ProviderBlock key={p.slug} inst={inst} profile={profile} p={p} writable={writable} onYaml={onYaml} />)}</div>}
     </ConfigBox>
   );
 }
@@ -51,7 +51,7 @@ function ProviderBlock({ inst, profile, p, writable, onYaml }: { inst: string; p
   const found = q.trim() ? addChoices(p.models, p.declared, q) : [];
 
   return (
-    <div className="rounded-[10px] border border-line p-4" data-provider-models={p.slug}>
+    <div className="py-4 first:pt-0 last:pb-0" data-provider-models={p.slug}>
       <div className="flex items-baseline justify-between gap-2">
         <h3 className="text-sm font-medium">{p.name}</h3>
         <span className="font-mono text-xs text-ink-faint">{p.slug}</span>

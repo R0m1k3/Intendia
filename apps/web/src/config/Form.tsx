@@ -11,7 +11,38 @@ import { APPLIES_TEXT, parsePreset, type Preset, type PresetItem } from './guard
 import { plural, t } from '../i18n';
 import { T } from '../i18n/T';
 
-const LABEL: Record<string, string> = {};
+/** Hermes' categories in plain words; an unknown one keeps its name. */
+const LABEL: Record<string, string> = {
+  general: t('Général'), agent: t('Agent'), terminal: t('Terminal'), display: t('Affichage'), delegation: t('Sous-agents'),
+  memory: t('Mémoire'), compression: t('Compression du contexte'), security: t('Sécurité'), browser: t('Navigateur'),
+  voice: t('Voix'), tts: t('Synthèse vocale'), stt: t('Dictée'), logging: t('Journaux'), discord: 'Discord',
+  auxiliary: t('Modèles auxiliaires'), attachments: t('Pièces jointes'), bedrock: 'Bedrock', bot_desktop: t('Bot de bureau'),
+  curator: t('Curateur'), database: t('Base de données'), desktop: t('Bureau'), gateway: t('Passerelle'),
+  hosted_rooms: t('Salons hébergés'), kanban: t('Tâches'), local_runtime: t('Exécution locale'), loops: t('Boucles'),
+  lsp: t('Analyse de code (LSP)'), matrix: 'Matrix', mattermost: 'Mattermost', moa: t('Mélange d’agents'),
+  model_catalog: t('Catalogue de modèles'), monitoring: t('Surveillance'), openrouter: 'OpenRouter', proxy: t('Proxy'),
+  secrets: t('Secrets'), sessions: t('Sessions'), slack: 'Slack', streaming: t('Diffusion des réponses'),
+  tool_loop_guardrails: t('Garde-fous des outils'), tool_output: t('Sortie des outils'), tools: t('Outils'),
+  vault: t('Coffre'), vertex: 'Vertex', vision: t('Vision'), wake_word: t('Mot d’éveil'), web: t('Web'),
+  webapp: t('Application web'), worktrees: t('Copies de travail (worktrees)'), x_search: t('Recherche X'),
+};
+const catLabel = (c: string) => LABEL[c] ?? c;
+
+/** « agent.turn_liveness.timeout_s » in « agent » → « Turn liveness › timeout s »: the key, read as words. */
+export function keyLabel(path: string, category: string | undefined): string {
+  const parts = path.split('.');
+  if (parts.length > 1 && parts[0] === category) parts.shift();
+  const words = parts.map((p) => p.replace(/_/g, ' ').trim()).join(' › ');
+  return words.charAt(0).toUpperCase() + words.slice(1);
+}
+
+/** Hermes' description when it says more than the key (most of them only repeat it: « Agent → Stall Guards »). */
+function realDescription(path: string, description: string | undefined): string | null {
+  if (!description || description.includes('→')) return null;
+  const flat = (x: string) => x.toLowerCase().replace(/[^a-z0-9]/g, '');
+  const d = flat(description);
+  return d === flat(path) || d === flat(path.split('.').pop() ?? '') ? null : description;
+}
 
 /**
  * Schema-generated form: one category at a time, only changed paths are sent. With `preset` (Garde-fous), a fixed
@@ -55,7 +86,7 @@ export function ConfigForm({ inst, profile, can, onSaved, preset, initialQuery }
   const paths = preset ? preset.items.map((i) => i.path).filter((p) => data.schema[p]) : Object.keys(data.values).filter((p) => {
     const f = data.schema[p];
     if (!f) return false;
-    if (needle) return p.toLowerCase().includes(needle) || (f.description ?? '').toLowerCase().includes(needle);
+    if (needle) return p.toLowerCase().includes(needle) || keyLabel(p, f.category).toLowerCase().includes(needle) || (f.description ?? '').toLowerCase().includes(needle);
     return (f.category ?? 'general') === cat;
   }).sort();
   const writable = can('put') && data.version !== null && data.managed !== true;
@@ -106,7 +137,7 @@ export function ConfigForm({ inst, profile, can, onSaved, preset, initialQuery }
             <Input className="pl-8" placeholder={t('Chercher un réglage')} value={q} onChange={(e) => setQ(e.target.value)} aria-label={t('Chercher un réglage')} />
           </div>
           <select className={cx(SELECT, 'w-full md:hidden')} value={cat} onChange={(e) => { setCategory(e.target.value); setQ(''); }} aria-label={t('Catégorie')}>
-            {data.categories.map((c) => <option key={c} value={c}>{LABEL[c] ?? c}</option>)}
+            {data.categories.map((c) => <option key={c} value={c}>{catLabel(c)}</option>)}
           </select>
           <div className="hidden max-h-[70vh] overflow-auto md:block">
             {data.categories.map((c) => {
@@ -115,14 +146,14 @@ export function ConfigForm({ inst, profile, can, onSaved, preset, initialQuery }
                 <button key={c} type="button" onClick={() => { setCategory(c); setQ(''); }}
                   className={cx('flex h-8 w-full items-center justify-between rounded-lg px-2.5 text-left text-sm transition-colors',
                     !needle && c === cat ? 'bg-raised text-ink' : 'text-ink-soft hover:bg-raised hover:text-ink')}>
-                  <span className="truncate font-mono text-[12.5px]">{c}</span>
+                  <span className="truncate">{catLabel(c)}</span>
                   {n > 0 && <span className="text-xs text-accent-ink">{n}</span>}
                 </button>
               );
             })}
           </div>
         </nav>}
-        <Panel title={preset ? t('Garde-fous') : needle ? t('Résultats pour « {q} »', { q: q.trim() }) : <span className="font-mono">{cat}</span>} bodyClassName="divide-y divide-line/70 border-t border-line/70">
+        <Panel title={preset ? t('Garde-fous') : needle ? t('Résultats pour « {q} »', { q: q.trim() }) : catLabel(cat)} bodyClassName="divide-y divide-line/70 border-t border-line/70">
           {paths.length === 0 && <p className="p-5 text-sm text-ink-soft">{t('Aucun réglage.')}</p>}
           {paths.map((path) => (
             <FieldRow key={path} path={path} field={data.schema[path]!} original={data.values[path]} item={presetOf.get(path)}
@@ -185,7 +216,7 @@ function FieldRow({ path, field, original, value, text, error, disabled, onText,
   const kind = item?.numeric && editorKind(field, original) === 'text' ? 'number' : editorKind(field, original);
   const changed = JSON.stringify(value) !== JSON.stringify(original);
   const id = `f-${path}`;
-  const description = field.description && !field.description.includes('→') ? field.description : null;
+  const description = realDescription(path, field.description);
   return (
     <div className="grid gap-2 px-4 py-3 md:grid-cols-[1fr_minmax(0,320px)] md:items-center">
       {item ? (
@@ -196,8 +227,9 @@ function FieldRow({ path, field, original, value, text, error, disabled, onText,
         </label>
       ) : (
         <label htmlFor={id} className="min-w-0">
-          <span className={cx('block break-all font-mono text-[12.5px]', changed ? 'text-accent-ink' : 'text-ink')}>{path}</span>
-          {description && <span className="mt-0.5 block text-xs text-ink-faint">{description}</span>}
+          <span className={cx('block text-sm font-medium', changed ? 'text-accent-ink' : 'text-ink')}>{keyLabel(path, field.category)}</span>
+          {description && <span className="mt-0.5 block text-xs text-ink-soft">{description}</span>}
+          <span className="mt-0.5 block break-all font-mono text-[11.5px] text-ink-faint">{path}</span>
         </label>
       )}
       <div className="min-w-0">

@@ -1,11 +1,12 @@
 import { useQuery } from '@tanstack/react-query';
 import { useNavigate, useParams, useSearch } from '@tanstack/react-router';
-import { RefreshCw, Search } from 'lucide-react';
+import { Check, ChevronDown, Ellipsis, RefreshCw, Search } from 'lucide-react';
 import { useState } from 'react';
 import { api } from '../api';
 import { Narrow, PageHeader } from '../components/Layout';
 import { ModuleNotice, useModuleAvailability, type OpRef, type OptionalOp } from '../components/ModuleNotice';
 import { Button, chipClass, cx, Input } from '../components/ui';
+import { Menu, Popover } from '../components/Menu';
 import { ICON, configKey } from '../config/common';
 import { Hint } from '../components/Hint';
 import { ProfileSelect } from '../components/ProfileSelect';
@@ -22,8 +23,7 @@ import { ConfigYaml } from '../config/Yaml';
 import { RESTART_CONFIRM, RestartStrip, useRestart } from '../config/restart';
 import { ask } from '../components/Dialog';
 import { t } from '../i18n';
-import { T } from '../i18n/T';
-import { term, type TermId } from '../help/glossary';
+import type { TermId } from '../help/glossary';
 import { CONFIG_TABS, type ConfigTab } from '../routes/search';
 
 const REQUIRED: OpRef[] = [['config', 'get']];
@@ -60,17 +60,20 @@ const TAB: Record<Exclude<ConfigTab, 'plugins'>, { label: string; op: string | s
   historique: { label: t('Historique'), op: 'raw' },
 };
 
-/** The tabs in three groups (in this order); a group without any available tab is not shown. */
-const GROUPS: readonly { key: string; label: string; tabs: readonly ConfigTab[] }[] = [
-  { key: 'ia', label: t('Modèles et fournisseurs'), tabs: ['modeles', 'fournisseurs'] },
-  { key: 'comportement', label: t('Comportement'), tabs: ['reglages', 'garde-fous', 'mcp', 'plugins', 'plateformes'] },
+/** The tabs of every day, always shown; the others are in « Plus », in two groups (a group without any available tab is not shown). */
+const DAILY: readonly ConfigTab[] = ['modeles', 'fournisseurs', 'garde-fous'];
+const MORE: readonly { key: string; label: string; tabs: readonly ConfigTab[] }[] = [
+  { key: 'comportement', label: t('Comportement'), tabs: ['reglages', 'mcp', 'plugins', 'plateformes'] },
   { key: 'avance', label: t('Avancé'), tabs: ['yaml', 'variables', 'historique'] },
 ];
+const tabLabel = (k: ConfigTab) => (k === 'plugins' ? t('Plugins') : TAB[k].label);
 
-/** The sentence under the tabs: what this section is, in plain words (help/glossary.ts). */
+/** The « ? » next to the tabs: what this section is, in plain words (help/glossary.ts). */
 const TAB_TERM: Partial<Record<ConfigTab, TermId>> = {
   modeles: 'fournisseur', fournisseurs: 'fournisseur', 'garde-fous': 'garde-fous', yaml: 'yaml', variables: 'variables', mcp: 'mcp', plateformes: 'passerelle',
 };
+
+const ICON_BTN = 'tap-area relative inline-grid size-9 place-items-center rounded-lg text-ink-soft transition-colors hover:bg-raised hover:text-ink aria-expanded:bg-raised';
 
 export function ConfigPage() {
   const { inst } = useParams({ strict: false }) as { inst: string };
@@ -88,7 +91,7 @@ function ConfigView({ inst, profile, search }: { inst: string; profile: string; 
   const tabs = CONFIG_TABS.filter((k) => (k === 'plugins' ? pa.available : [TAB[k].op].flat().some(can)));
   const tab: ConfigTab | undefined = search.tab && tabs.includes(search.tab) ? search.tab : tabs[0];
   const [needRestart, setNeedRestart] = useState(false);
-  // « Chercher un réglage » from another tab: Enter opens Réglages with the text already searched
+  // « Chercher un réglage » from the « Plus » menu: Enter opens Réglages with the text already searched
   const [find, setFind] = useState('');
   const restart = useRestart(inst, profile, () => setNeedRestart(false));
   const platforms = useQuery({
@@ -109,17 +112,23 @@ function ConfigView({ inst, profile, search }: { inst: string; profile: string; 
     <Narrow>
       <PageHeader
         title={t('Configuration')}
-        subtitle={<T k="Agent {profile} sur {instance}" vars={{ profile: <span className="font-mono text-ink-soft">{profile}</span>, instance: current ? current.label : t('l’instance') }} />}
+        subtitle={current?.label}
         action={(
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex items-center gap-1.5">
             <ProfileSelect inst={inst} value={profile}
               onChange={(p) => void navigate({ to: '/i/$inst/config', params: { inst }, search: { profile: p === 'default' ? undefined : p, tab } })} />
             {a.available && can('restartGateway') && (
-              <Button disabled={restart.running} onClick={async () => { if (await ask(RESTART_CONFIRM)) restart.start(); }}>
-                <RefreshCw className={cx(ICON, restart.running && 'animate-spin')} strokeWidth={1.5} />{restart.running ? t('Redémarrage…') : t('Redémarrer la passerelle')}
-              </Button>
+              <Menu
+                title={t('Actions de la configuration')}
+                trigger={<Ellipsis className="size-4" strokeWidth={1.5} />}
+                triggerClass={ICON_BTN}
+                items={[{
+                  label: restart.running ? t('Redémarrage…') : t('Redémarrer la passerelle'), disabled: restart.running,
+                  icon: <RefreshCw className={cx('size-4', restart.running && 'animate-spin')} strokeWidth={1.5} />,
+                  onSelect: async () => { if (await ask(RESTART_CONFIRM)) restart.start(); },
+                }]}
+              />
             )}
-            {a.available && can('restartGateway') && <Hint id="passerelle" />}
           </div>
         )}
       />
@@ -136,31 +145,8 @@ function ConfigView({ inst, profile, search }: { inst: string; profile: string; 
         <RestartStrip state={restart} />
         {a.available && tab && (
           <>
-<div className="flex flex-wrap items-end gap-x-6 gap-y-3" data-config-tabs>
-              {GROUPS.map((g) => {
-                const own = g.tabs.filter((k) => tabs.includes(k));
-                if (!own.length) return null;
-                return (
-                  <div key={g.key} data-config-group={g.key}>
-                    <p className="mb-1.5 text-xs font-medium text-ink-faint" aria-hidden>{g.label}</p>
-                    <div className="flex flex-wrap gap-1.5" role="tablist" aria-label={g.label}>
-                      {own.map((k) => (
-                        <button key={k} type="button" role="tab" aria-selected={tab === k} onClick={() => go({ tab: k, key: undefined })} className={chipClass(tab === k)}>
-                          {k === 'plugins' ? t('Plugins') : TAB[k].label}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                );
-              })}
-              {tab !== 'reglages' && tabs.includes('reglages') && (
-                <form className="relative ml-auto w-full sm:w-56" onSubmit={(e) => { e.preventDefault(); if (find.trim()) go({ tab: 'reglages', key: undefined }); }}>
-                  <Search className="pointer-events-none absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-ink-faint" strokeWidth={1.5} />
-                  <Input className="pl-8" placeholder={t('Chercher un réglage')} aria-label={t('Chercher un réglage')} value={find} onChange={(e) => setFind(e.target.value)} />
-                </form>
-              )}
-            </div>
-            {TAB_TERM[tab] && <p className="-mt-1 max-w-3xl text-sm text-ink-faint" data-tab-help>{term(TAB_TERM[tab]).text}</p>}
+            <ConfigTabs tabs={tabs} tab={tab} onTab={(k) => go({ tab: k, key: undefined })}
+              onFind={tabs.includes('reglages') ? (text) => { setFind(text); go({ tab: 'reglages', key: undefined }); } : undefined} />
             {tab === 'modeles' && <ConfigModelsTab {...props} onKey={(key) => go({ tab: 'variables', key })} onProviders={() => go({ tab: 'fournisseurs', key: undefined })} />}
             {tab === 'fournisseurs' && <ConfigProviders {...props} onVariable={(key) => go({ tab: 'variables', key })} />}
             {tab === 'reglages' && <ConfigForm key={find} {...props} initialQuery={find} />}
@@ -177,5 +163,60 @@ function ConfigView({ inst, profile, search }: { inst: string; profile: string; 
         )}
       </div>
     </Narrow>
+  );
+}
+
+/**
+ * One row: the tabs of every day, then « Plus » (the other sections and the settings search), then the « ? » of
+ * the section shown. A section opened from « Plus » takes the place of its label, filled like a selected tab.
+ */
+function ConfigTabs({ tabs, tab, onTab, onFind }: {
+  tabs: ConfigTab[]; tab: ConfigTab; onTab: (k: ConfigTab) => void; onFind?: (text: string) => void;
+}) {
+  const [text, setText] = useState('');
+  const daily = DAILY.filter((k) => tabs.includes(k));
+  const groups = MORE.map((g) => ({ ...g, tabs: g.tabs.filter((k) => tabs.includes(k)) })).filter((g) => g.tabs.length);
+  const inMore = !daily.includes(tab);
+  const term = TAB_TERM[tab];
+  return (
+    <div className="flex flex-wrap items-center gap-1" data-config-tabs>
+      <div className="flex flex-wrap gap-1" role="tablist" aria-label={t('Sections de la configuration')}>
+        {daily.map((k) => (
+          <button key={k} type="button" role="tab" aria-selected={tab === k} onClick={() => onTab(k)} className={chipClass(tab === k)}>{tabLabel(k)}</button>
+        ))}
+      </div>
+      {groups.length > 0 && (
+        <Popover
+          title={t('Autres sections')} placement="below" align="start" width={260}
+          triggerClass={cx(chipClass(inMore), 'gap-1')}
+          trigger={<span data-config-more>{inMore ? tabLabel(tab) : t('Plus')}<ChevronDown className="ml-1 inline size-3.5 align-[-2px]" strokeWidth={1.75} aria-hidden /></span>}
+        >
+          {(close) => (
+            <div className="space-y-1">
+              {onFind && (
+                <form className="relative p-1" onSubmit={(e) => { e.preventDefault(); if (text.trim()) { onFind(text.trim()); close(); } }}>
+                  <Search className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-ink-faint" strokeWidth={1.5} />
+                  <Input className="pl-8" placeholder={t('Chercher un réglage')} aria-label={t('Chercher un réglage')} value={text} onChange={(e) => setText(e.target.value)} />
+                </form>
+              )}
+              {groups.map((g) => (
+                <div key={g.key} data-config-group={g.key}>
+                  <p className="meta px-2.5 pb-0.5 pt-1.5" aria-hidden>{g.label}</p>
+                  {g.tabs.map((k) => (
+                    <button key={k} type="button" role="menuitemradio" aria-checked={tab === k} onClick={() => { close(); onTab(k); }}
+                      className={cx('flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-left text-sm hover:bg-raised focus:bg-raised focus:outline-none',
+                        tab === k && 'font-medium')}>
+                      {tabLabel(k)}
+                      {tab === k && <Check className="size-4 shrink-0" strokeWidth={1.75} aria-hidden />}
+                    </button>
+                  ))}
+                </div>
+              ))}
+            </div>
+          )}
+        </Popover>
+      )}
+      {term && <Hint id={term} className="ml-1 touch:ml-2" />}
+    </div>
   );
 }

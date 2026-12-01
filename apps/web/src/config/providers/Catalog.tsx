@@ -2,7 +2,7 @@ import { useMutation } from '@tanstack/react-query';
 import { ChevronRight, ExternalLink, Search } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { api, type CatalogEntry, type CustomProvider, type ProvidersInfo } from '../../api';
-import { Button, cx, ErrorText, Input } from '../../components/ui';
+import { Button, chipClass, cx, ErrorText, Input } from '../../components/ui';
 import { plural, t } from '../../i18n';
 import { visibleAccounts } from '../provider-names';
 import { cardName, viewCatalog } from './catalog-view';
@@ -47,12 +47,12 @@ export function Catalog({ inst, profile, info, catalog, can, refresh, onRestart,
             onChange={(e) => setQuery(e.target.value)} aria-label={t('Rechercher un fournisseur')} />
         </div>
         <div className="flex gap-1" role="group" aria-label={t('Afficher')}>
-          <Button variant={only === 'all' ? 'primary' : 'ghost'} className="h-8" aria-pressed={only === 'all'} onClick={() => setOnly('all')}>
+          <button type="button" className={chipClass(only === 'all')} aria-pressed={only === 'all'} onClick={() => setOnly('all')}>
             {t('Tous ({n})', { n: catalog.length })}
-          </Button>
-          <Button variant={only === 'configured' ? 'primary' : 'ghost'} className="h-8" aria-pressed={only === 'configured'} onClick={() => setOnly('configured')}>
+          </button>
+          <button type="button" className={chipClass(only === 'configured')} aria-pressed={only === 'configured'} onClick={() => setOnly('configured')}>
             {t('Configurés ({n})', { n: configured })}
-          </Button>
+          </button>
         </div>
       </div>
       <div className="divide-y divide-line/70 border-t border-line/70">
