@@ -161,7 +161,7 @@ function ChatColumns() {
                 className="flex min-w-0 flex-1 items-center gap-1.5 py-1 pl-2.5 pr-1">
                 <span aria-hidden data-state={waiting ? 'waiting' : r?.running ? 'running' : 'idle'}
                   className={cx('size-[7px] shrink-0 rounded-full', waiting ? 'bg-bad' : r?.running ? 'bg-accent' : 'bg-line')} />
-                {instLabel && <span data-tab-inst className="shrink-0 font-mono text-[11px] text-ink-faint">{instLabel}</span>}
+                {instLabel && <span data-tab-inst className="meta shrink-0">{instLabel}</span>}
                 <span className="truncate">{r?.title ?? '…'}</span>
                 {waiting && <span className="sr-only">{t('(attend votre réponse)')}</span>}
                 {!waiting && r?.running && <span className="sr-only">{t('(en cours)')}</span>}

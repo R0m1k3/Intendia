@@ -100,7 +100,7 @@ function Column({ col, workflow, canWrite, dragging, onOpen, onMove, onAdd }: {
         dragging !== null && !accepts && 'opacity-60')}>
       <header className="flex items-center gap-2 px-1 pt-0.5">
         <h2 className="text-[15px] font-semibold">{statusLabel(col.key, col.label)}</h2>
-        <span className="font-mono text-xs text-ink-faint">{col.tasks.length}</span>
+        <span className="meta">{col.tasks.length}</span>
       </header>
       <ul className="min-h-12 space-y-2" data-status={col.key}>
         {col.tasks.map((k) => (

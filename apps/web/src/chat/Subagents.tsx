@@ -85,7 +85,7 @@ function NodeRow({ node, level, now }: { node: SubagentNode; level: number; now:
         {node.cost !== null && <span className="w-16 shrink-0 whitespace-nowrap text-right text-ink-faint">{t('{n} $', { n: node.cost.toFixed(node.cost < 0.01 ? 4 : 2) })}</span>}
       </button>
       {node.status === 'background' && node.activity && (
-        <p className="ml-[46px] pb-0.5 font-mono text-[11.5px] text-ink-faint" data-activity>{activityText(node.activity, now)}</p>
+        <p className="meta ml-[46px] pb-0.5" data-activity>{activityText(node.activity, now)}</p>
       )}
       {open && (
         <div className="mb-1 ml-[46px] space-y-1 text-[12px]">
