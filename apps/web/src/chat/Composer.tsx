@@ -188,7 +188,7 @@ export function Composer({
   const iconButton = 'flex size-9 shrink-0 items-center justify-center rounded-lg transition-colors disabled:opacity-40';
 
   return (
-    <div className={cx('card p-2 pl-2.5 transition-colors focus-within:border-ink-faint', disabled && 'opacity-60')}>
+    <div className={cx('card p-2 pl-2.5 transition-colors focus-within:border-ink focus-within:shadow-[0_0_0_1px_var(--color-ink)]', disabled && 'opacity-60')}>
       {queue && queue.items.length > 0 && <QueueList queue={queue} running={running} />}
       {files.length > 0 && (
         <ul className="flex flex-wrap gap-2 px-1 pb-1 pt-1" aria-label={t('Pièces jointes')}>
