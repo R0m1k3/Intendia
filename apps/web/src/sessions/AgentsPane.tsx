@@ -342,6 +342,11 @@ export function AgentsPane({ openId, onBeside }: {
               <Brush className="size-4" strokeWidth={1.5} /><span className="text-xs">{n}</span>
             </Button>
           )}
+          {/* phones: the rail's « Nouvelle session » is not there, and the list is the first screen of the tab */}
+          <Link to="/chat/nouvelle" preload={false} data-phone-new
+            className="flex h-8 items-center gap-1.5 rounded-lg bg-accent px-3 text-sm font-medium text-on-accent hover:bg-accent-strong touch:h-11 md:hidden">
+            <PenLine className="size-4" strokeWidth={1.75} />{t('Nouvelle session')}
+          </Link>
           <Menu
             title={t('Créer')} align="end"
             triggerClass="flex size-8 items-center justify-center rounded-lg border border-line text-ink-soft hover:bg-raised hover:text-ink aria-expanded:bg-raised"

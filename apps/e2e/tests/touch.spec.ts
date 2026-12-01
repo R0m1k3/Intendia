@@ -68,8 +68,16 @@ test('controls are at least 44 px on a touch screen', async ({ page }) => {
     expect(await small(page), what).toEqual([]);
   };
 
-  // the home page, then a session with an answer, a step, a cited file and the line of its run
+  // the « Sessions » tab (the list, no message box on a phone), the « Plus » sheet, the page to write a first message,
+  // then a session with an answer, a step, a cited file and the line of its run
   await page.goto('/');
+  await expect(page.locator('[data-phone-new]')).toBeVisible();
+  await expect(page.locator('textarea')).toHaveCount(0);
+  await check('liste des sessions');
+  await page.getByRole('button', { name: 'Plus' }).last().click();
+  await expect(page.locator('nav[aria-label="Plus"]')).toBeVisible();
+  await check('feuille Plus');
+  await page.goto('/?nouvelle=1');
   const box = page.locator('textarea').first();
   await expect(box).toBeVisible();
   await check('accueil');
