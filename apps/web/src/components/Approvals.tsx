@@ -10,6 +10,7 @@ import { toNotify, visibleApprovals } from './approvals';
 import { canNotify, PendingItem } from './PendingItem';
 import { plural, t } from '../i18n';
 import { useApprovals } from './useApprovals';
+import { useCurrentInstance } from '../instance/current';
 import type { PendingApproval } from '../api';
 
 const MAX_SHOWN = 3;
@@ -37,9 +38,12 @@ export function Approvals() {
   const shown = visibleApprovals(all, { openSession: sessionId, hidden });
   const phone = usePhone();
   // phones, outside a session: the gilded line takes 3.25 rem above the bottom bar; sticky boxes (home) rise by as much
-  // the session list (the phone's « Sessions » tab) opens on its own « Vous attend » group: no line there either
+  // the session list (the phone's « Sessions » tab) has its own « Vous attend » group, for the current instance only:
+  // there the line keeps what waits on the other instances
+  const { id: inst } = useCurrentInstance();
   const onList = pathname === '/';
-  const bar = phone && !sessionId && shown.length > 0 && !onCentre && !onList;
+  const lined = onList ? shown.filter((a) => a.instanceId !== inst) : shown;
+  const bar = phone && !sessionId && lined.length > 0 && !onCentre;
   useEffect(() => {
     if (!bar) return;
     document.documentElement.style.setProperty('--approval-bar', '3.25rem');
@@ -62,9 +66,9 @@ export function Approvals() {
   // phones: one gilded line above the bottom bar, answered in the session (the cards would cover half the screen)
   if (phone) {
     // in a session its message box sits there: the « Sessions » tab of the bottom bar carries the lozenge instead
-    if (sessionId || onList) return null;
+    if (sessionId || lined.length === 0) return null;
     // the home page's message box stands on top of this line (--approval-bar, set by the effect above)
-    const first = shown[0]!;
+    const first = lined[0]!;
     return createPortal(
       <Link to="/w/$slug/s/$sessionId" params={{ slug: first.workspace, sessionId: first.sessionId }} aria-live="polite" data-approval-bar=""
         className="fixed inset-x-2 bottom-[calc(4rem+env(safe-area-inset-bottom))] z-30 flex min-h-11 items-center gap-2.5 rounded-md border border-gold bg-gold-soft px-3 text-sm shadow-[var(--shadow-card)]">
@@ -72,7 +76,7 @@ export function Approvals() {
         <span className="shrink-0 font-semibold text-gold-ink">{t('Vous attend')}</span>
         {/* what is asked (the command, the question), not the session's title: it says why to open it */}
         <span className="min-w-0 flex-1 truncate text-ink">{waitingWhat(first)}</span>
-        {shown.length > 1 && <span className="shrink-0 text-xs text-ink-soft">+{shown.length - 1}</span>}
+        {lined.length > 1 && <span className="shrink-0 text-xs text-ink-soft">+{lined.length - 1}</span>}
         <ChevronRight className="size-4 shrink-0 text-gold-ink" strokeWidth={1.75} />
       </Link>,
       document.body,
