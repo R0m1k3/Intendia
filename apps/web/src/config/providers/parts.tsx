@@ -69,7 +69,7 @@ export function AccountRow({ inst, profile, account: a, actions, can, refresh, o
         <Mark state={a.connected ? 'full' : 'unavailable'} />
         <div className="min-w-0 flex-1">
           <span className="block text-sm font-medium">{name}</span>
-          {hermes && <span className="block text-[11.5px] text-ink-faint">{t('Dans Hermes : {name}', { name: hermes })}</span>}
+          {hermes && <span className="block text-xs text-ink-faint">{t('Dans Hermes : {name}', { name: hermes })}</span>}
           <span className="block text-xs text-ink-faint">
             {isAnthropic ? anthropicState(a)
               : a.connected ? t('Connecté') : a.flow === 'external' ? t('Non connecté — à faire sur la machine d’Hermes') : t('Non connecté')}
@@ -101,7 +101,7 @@ export function AccountRow({ inst, profile, account: a, actions, can, refresh, o
       )}
       {!isAnthropic && a.flow === 'external' && !a.connected && a.cliCommand && (
         <div className="mt-2 flex flex-wrap items-center gap-2">
-          <code className="rounded-md bg-raised px-2 py-1 font-mono text-[12.5px]">{a.cliCommand}</code>
+          <code className="rounded-md bg-raised px-2 py-1 font-mono text-sm">{a.cliCommand}</code>
           <Button variant="ghost" className="h-7 px-2" aria-label={t('Copier la commande')} onClick={() => void copyText(a.cliCommand!, t('Commande'))}>
             <Copy className={ICON} strokeWidth={1.5} />
           </Button>
@@ -206,7 +206,7 @@ function AnthropicToken({ inst, profile, account, canWrite, canRemove, refresh, 
             <li>
               {t('Sur votre ordinateur, avec Claude Code installé, lancez :')}
               <span className="ml-2 inline-flex items-center gap-1">
-                <code className="rounded-md bg-sheet px-2 py-0.5 font-mono text-[12.5px]">{SETUP_COMMAND}</code>
+                <code className="rounded-md bg-sheet px-2 py-0.5 font-mono text-sm">{SETUP_COMMAND}</code>
                 <Button type="button" variant="ghost" className="h-7 px-2" aria-label={t('Copier la commande')} onClick={() => void copyText(SETUP_COMMAND, t('Commande'))}>
                   <Copy className={ICON} strokeWidth={1.5} />
                 </Button>
@@ -409,7 +409,7 @@ export function AddKey({ inst, profile, providers, provider: fixed, refresh }: {
           </select>
         )}
         <Input className="w-48" placeholder={t('Libellé (facultatif)')} maxLength={80} value={label} onChange={(e) => setLabel(e.target.value)} aria-label={t('Libellé')} />
-        <Input type="password" autoComplete="off" className="min-w-64 flex-1 font-mono text-[12.5px]" placeholder={t('Clé d’API')} value={key}
+        <Input type="password" autoComplete="off" className="min-w-64 flex-1 font-mono text-sm" placeholder={t('Clé d’API')} value={key}
           onChange={(e) => setKey(e.target.value)} aria-label={t('Clé d’API')} />
       </div>
       <div className="flex gap-2">

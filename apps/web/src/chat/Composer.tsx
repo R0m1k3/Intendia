@@ -188,7 +188,7 @@ export function Composer({
   const iconButton = 'flex size-9 shrink-0 items-center justify-center rounded-lg transition-colors disabled:opacity-40';
 
   return (
-    <div className={cx('card p-2 pl-2.5 transition-colors focus-within:border-ink-faint', disabled && 'opacity-60')}>
+    <div className={cx('card p-2 pl-2.5 transition-colors focus-within:border-ink focus-within:shadow-[0_0_0_1px_var(--color-ink)]', disabled && 'opacity-60')}>
       {queue && queue.items.length > 0 && <QueueList queue={queue} running={running} />}
       {files.length > 0 && (
         <ul className="flex flex-wrap gap-2 px-1 pb-1 pt-1" aria-label={t('Pièces jointes')}>
@@ -196,7 +196,7 @@ export function Composer({
         </ul>
       )}
       {pastedText && files.some((a) => a.id === pastedText.id) && (
-        <p data-long-paste className="px-1.5 pb-1 text-[12px] text-ink-soft">
+        <p data-long-paste className="px-1.5 pb-1 text-xs text-ink-soft">
           {t('Texte collé joint en fichier ({n} caractères)', { n: pastedText.text.length.toLocaleString(locale()) })} ·{' '}
           <button type="button" onClick={unpaste} className="font-medium text-accent-ink hover:underline">{t('Remettre en texte')}</button>
         </p>
@@ -205,12 +205,12 @@ export function Composer({
         <div className="flex flex-wrap gap-1.5 px-1 pb-1 pt-1 touch:gap-x-6 touch:gap-y-6 touch:py-3">
           {autoApprove && (
             <button type="button" data-auto-approve onClick={autoApprove.onOff} title={t('L’agent agit sans demander votre accord. Cliquer pour redemander l’accord.')}
-              className="tap-area relative flex items-center gap-1 rounded-full border border-warn/40 bg-warn-soft px-2.5 py-0.5 text-xs text-warn hover:border-warn">
+              className="tap-area relative flex items-center gap-1 rounded-md border border-warn/40 bg-warn-soft px-2.5 py-0.5 text-xs text-warn hover:border-warn">
               <ShieldOff className="size-3" strokeWidth={2} /> {t('Sans confirmation')} <X className="size-3" strokeWidth={2} />
             </button>
           )}
           {skills.map((name) => (
-            <span key={name} data-skill-pill={name} className="flex items-center gap-1 rounded-full border border-line bg-raised py-0.5 pl-2.5 pr-1 text-xs">
+            <span key={name} data-skill-pill={name} className="flex items-center gap-1 rounded-md border border-line bg-raised py-0.5 pl-2.5 pr-1 text-xs">
               <Sparkles className="size-3 text-ink-faint" strokeWidth={1.75} /> {t('Skill : ')}<span className="font-mono">{name}</span>
               <button type="button" onClick={() => setSkills(skills.filter((x) => x !== name))} aria-label={t('Retirer le skill {name}', { name })}
                 className="tap-area relative flex size-5 items-center justify-center rounded-full text-ink-faint hover:bg-sheet hover:text-ink">
@@ -222,7 +222,7 @@ export function Composer({
       )}
       <SlashMenuLists menus={slash} />
       {failed.length > 0 && (
-        <p role="alert" className="px-1.5 pb-1 text-[12px] text-bad">
+        <p role="alert" className="px-1.5 pb-1 text-xs text-bad">
           {plural(failed.length, 'Pièce jointe non envoyée ({why}). Retirez-la pour envoyer le message.', '{n} pièces jointes non envoyées ({why}). Retirez-les pour envoyer le message.', { why: failed.map((a) => a.error ?? a.name).join(' ; ') })}
         </p>
       )}
@@ -245,9 +245,9 @@ export function Composer({
         placeholder={placeholder ?? t('Écrire à l’agent')}
         aria-label="Message"
         aria-controls={slash.listId} aria-activedescendant={slash.activeId}
-        className="block max-h-60 min-h-9 w-full resize-none touch:min-h-11 bg-transparent px-1.5 py-1.5 text-[15px] placeholder:text-ink-faint focus:outline-none"
+        className="block max-h-60 min-h-9 w-full resize-none touch:min-h-11 bg-transparent px-1.5 py-1.5 text-base placeholder:text-ink-faint focus:outline-none"
       />
-      {commandNote && <p role="status" data-command-note className="px-2 pb-1 text-[12px] text-ink-soft">{commandNote}</p>}
+      {commandNote && <p role="status" data-command-note className="px-2 pb-1 text-xs text-ink-soft">{commandNote}</p>}
       {/* sized by the composer, not the window: a Chat column can be narrow on a wide screen */}
       <div className="@container">
       <div className="flex flex-wrap items-center gap-1 @2xl:flex-nowrap">
@@ -273,7 +273,7 @@ export function Composer({
             filter={promptFilter} text={text} disabled={disabled} onInsert={insertText}
           />
         )}
-        <div className="min-w-0 flex-1 truncate px-1 text-[11px] text-ink-faint">{hint}</div>
+        <div className="min-w-0 flex-1 truncate px-1 text-xs text-ink-faint">{hint}</div>
         {/* narrow: the options get their own line above the buttons, the hint stays on the buttons' line */}
         <div data-composer-options className="order-first flex min-w-0 basis-full overflow-x-auto [scrollbar-width:none] @2xl:order-none @2xl:basis-auto @2xl:flex-none">{options}</div>
         {running && onSteer && (

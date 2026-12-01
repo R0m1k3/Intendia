@@ -91,7 +91,7 @@ export function FileRows({ scope, entries, selected, onOpen, actions = false, on
               className="flex h-11 min-w-0 flex-1 items-center gap-3.5 px-4 text-left transition-colors hover:bg-paper disabled:cursor-not-allowed disabled:opacity-50"
             >
               <Icon className="size-4 shrink-0 text-ink-faint" strokeWidth={1.5} />
-              <span className="min-w-0 flex-1 truncate font-mono text-[13px]">{e.name}</span>
+              <span className="min-w-0 flex-1 truncate font-mono text-sm">{e.name}</span>
               <span className="hidden w-20 shrink-0 text-right text-xs text-ink-faint sm:block">{isDirEntry(e) ? '' : formatSize(e.size)}</span>
               <span className="hidden w-24 shrink-0 text-right text-xs text-ink-faint md:block">{timeAgo(e.mtime)}</span>
             </button>

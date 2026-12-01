@@ -31,7 +31,7 @@ function alertLabel({ failed, approvals }: { failed: number; approvals: number }
 function Alert({ n, label }: { n: number; label: string | null }) {
   if (!n || !label) return null;
   return (
-    <span className="shrink-0 rounded-full bg-bad-soft px-1.5 font-mono text-[11px] leading-[18px] text-bad" title={label} role="img" aria-label={label}>
+    <span className="shrink-0 rounded-md bg-bad-soft px-1.5 font-mono text-xs leading-[18px] text-bad" title={label} role="img" aria-label={label}>
       {n}
     </span>
   );
@@ -44,7 +44,7 @@ function Line({ instance, report }: { instance: PublicInstance; report?: CompatR
         <Mark state={report ? worst(report.modules.map((m) => m.state)) : null} />
       </span>
       <span className="min-w-0 flex-1 truncate text-left">{instance.label}</span>
-      {report?.hermesVersion && <span className="shrink-0 font-mono text-[11px] text-ink-faint">v{report.hermesVersion.replace(/^v/, '')}</span>}
+      {report?.hermesVersion && <span className="shrink-0 font-mono text-xs text-ink-faint">v{report.hermesVersion.replace(/^v/, '')}</span>}
     </>
   );
 }
@@ -146,25 +146,25 @@ export function InstanceRail() {
         const version = report?.hermesVersion ? ` · v${report.hermesVersion.replace(/^v/, '')}` : '';
         return (
           <div key={i.id} className="relative flex w-full justify-center">
-            <span aria-hidden className={cx('absolute left-0 top-1/2 w-1 -translate-y-1/2 rounded-r-full bg-ink transition-all', on ? 'h-7' : 'h-0')} />
+            <span aria-hidden className={cx('absolute left-0 top-1/2 w-1 -translate-y-1/2 rounded-r-full bg-on-iron transition-all', on ? 'h-7' : 'h-0')} />
             <button type="button" data-instance={i.id} aria-pressed={on} onClick={() => { if (!on) select(i.id); }}
               title={`${i.label}${version}${label ? ` · ${label}` : ''}`} aria-label={label ? `${i.label} (${label})` : i.label}
-              className={cx('relative flex size-10 items-center justify-center rounded-[12px] text-[13px] font-semibold transition-all',
-                on ? 'bg-ink text-sheet' : 'bg-sheet text-ink-soft shadow-[0_0_0_1px_var(--color-line)] hover:rounded-[10px] hover:text-ink')}>
+              className={cx('relative flex size-10 items-center justify-center rounded-md text-sm font-semibold transition-all',
+                on ? 'bg-on-iron text-iron' : 'bg-iron-raised text-on-iron-soft shadow-[0_0_0_1px_var(--color-iron-line)] hover:text-on-iron')}>
               {instanceInitials(i.label)}
-              <span className="absolute -bottom-0.5 -right-0.5 flex size-3.5 items-center justify-center rounded-full bg-paper">
+              <span className="absolute -bottom-0.5 -right-0.5 flex size-3.5 items-center justify-center rounded-full bg-iron">
                 <Mark state={report ? worst(report.modules.map((m) => m.state)) : null} />
               </span>
               {/* the current instance already shows them (Planning, « Vous attend »): only the others count here */}
               {n > 0 && !on && (
-                <span className="absolute -right-1.5 -top-1.5 min-w-[18px] rounded-full bg-bad px-1 text-center font-mono text-[10.5px] leading-[18px] text-sheet ring-2 ring-paper">{n}</span>
+                <span className="absolute -right-1.5 -top-1.5 min-w-[18px] rounded-full bg-bad px-1 text-center font-mono text-xs leading-[18px] text-sheet ring-2 ring-iron">{n}</span>
               )}
             </button>
           </div>
         );
       })}
       <Link to="/reglages" title={t('Gérer les instances')} aria-label={t('Gérer les instances')}
-        className="flex size-10 items-center justify-center rounded-[12px] border border-dashed border-line text-ink-faint transition-colors hover:border-ink-faint hover:text-ink">
+        className="flex size-10 items-center justify-center rounded-md border border-dashed border-iron-line text-on-iron-soft transition-colors hover:border-on-iron-soft hover:text-on-iron">
         <Plus className="size-4" strokeWidth={1.75} />
       </Link>
     </nav>

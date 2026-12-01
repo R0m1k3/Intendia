@@ -12,6 +12,7 @@ import { ErrorText, Mark, Panel, SkeletonLines } from '../components/ui';
 import { useCurrentInstance } from '../instance/current';
 import { t } from '../i18n';
 import { useApprovals } from '../components/useApprovals';
+import { Lozenge } from '../components/marks';
 
 const POLL_MS = 5_000;
 const FINISHED_POLL_MS = 30_000;
@@ -83,7 +84,7 @@ export function CentrePage() {
           </p>
         ))}
 
-        <Panel bodyClassName="p-0" title={t('Vous attend')} action={count(approvals.data ? waiting.length : undefined)}>
+        <Panel bodyClassName="p-0" title={<span className="flex items-center gap-2 text-gold-ink"><Lozenge />{t('Vous attend')}</span>} action={count(approvals.data ? waiting.length : undefined)}>
           {waiting.length ? (
             <div className="space-y-2 border-t border-line/70 p-3" data-centre-group="waiting">
               {waiting.map((a) => (
@@ -111,7 +112,7 @@ export function CentrePage() {
         <Panel bodyClassName="p-0" title={t('Terminé')} action={count(finished.data?.runs.length)}>
           {finished.data?.runs.length ? <FinishedList runs={finished.data.runs} instanceLabel={label} />
             : empty(Boolean(finished.data), t('Aucun run terminé'))}
-          <p className="border-t border-line/70 px-4 py-2.5 text-[12px] text-ink-faint">
+          <p className="border-t border-line/70 px-4 py-2.5 text-xs text-ink-faint">
             {t('Dernières 24 h, runs lancés depuis Intendia (pas ceux de Telegram, des planifications ni des tâches).')}
           </p>
         </Panel>

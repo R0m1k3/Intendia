@@ -12,7 +12,7 @@ export function ProfileSelect({ inst, value, onChange, className }: { inst: stri
   const names = profiles.data ?? ['default'];
   const options = names.includes(value) ? names : [...names, value];
   return (
-    <div className="flex items-center gap-2 text-[13px] text-ink-faint" data-profile-select>
+    <div className="flex items-center gap-2 text-sm text-ink-faint" data-profile-select>
       <span aria-hidden>{t('Agent')}</span>
       <Picker
         title={t('Agent')} label={value} value={value} placement="below" triggerClass={cx(TRIGGER, className)}

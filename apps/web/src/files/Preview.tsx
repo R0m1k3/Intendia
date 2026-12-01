@@ -35,7 +35,7 @@ export function ShareButton({ slug, path, compact = false }: { slug: string; pat
   return (
     <Button variant="ghost" className={cx('h-8 px-2.5', compact && 'size-8 px-0')} onClick={() => void share()} title={t('Copier un lien de partage privé')} aria-label={label}>
       <Link2 className="size-4" strokeWidth={1.5} />
-      {!compact && <span className="text-[13px]">{label}</span>}
+      {!compact && <span className="text-sm">{label}</span>}
     </Button>
   );
 }
@@ -116,7 +116,7 @@ export function Preview({ scope, path, onClose, startEditing, onEditingStarted, 
       <header className="flex items-center gap-2 border-b border-line px-4 py-2.5">
         <div className="min-w-0 flex-1">
           <p className="truncate text-sm font-medium">{name}</p>
-          <p className="truncate font-mono text-[11px] text-ink-faint">{path}{entry && entry.kind !== 'dir' ? ` · ${formatSize(entry.size)}` : ''}</p>
+          <p className="truncate font-mono text-xs text-ink-faint">{path}{entry && entry.kind !== 'dir' ? ` · ${formatSize(entry.size)}` : ''}</p>
         </div>
         {slug && isText && entry && !tooBig && (editing ? (
           <Button variant="primary" className="h-8 px-3" onClick={() => void save()} disabled={saving}>
@@ -129,7 +129,7 @@ export function Preview({ scope, path, onClose, startEditing, onEditingStarted, 
             setSource(true);
             setEditing(true);
           }} disabled={text.data === undefined} title={t('Modifier')}>
-            <Pencil className="size-4" strokeWidth={1.5} /><span className="hidden text-[13px] sm:inline">{t('Modifier')}</span>
+            <Pencil className="size-4" strokeWidth={1.5} /><span className="hidden text-sm sm:inline">{t('Modifier')}</span>
           </Button>
         ))}
         {entry && agentPath && onInsert && (

@@ -1,4 +1,5 @@
-import { Columns2, Trash2 } from 'lucide-react';
+import { Columns2, Pin, Trash2 } from 'lucide-react';
+import { Lozenge } from '../components/marks';
 import type { RecentSession } from '../api';
 import type { RunState } from './running';
 import { ListItemBody, ListLink } from '../components/Panes';
@@ -30,8 +31,8 @@ export const subagentsLabel = (n: number | undefined): string => plural(n ?? 0, 
 /** Where the agent stands, in place of the time: working (pulsing), its sub-agents working, or waiting for the user. */
 function RunBadge({ run, subagents }: { run: RunState; subagents?: number }) {
   return (
-    <span className="inline-flex items-center gap-1.5 whitespace-nowrap text-[11.5px] font-medium text-ink">
-      <span className={run === 'waiting' ? 'size-2 rounded-full bg-bad' : 'size-2 animate-pulse rounded-full bg-accent'} />
+    <span className={cx('inline-flex items-center gap-1.5 whitespace-nowrap text-xs font-medium', run === 'waiting' ? 'text-ink-soft' : 'text-ink')}>
+      {run === 'waiting' ? <Lozenge /> : <span className="size-2 animate-pulse rounded-full bg-accent" />}
       {run === 'waiting' ? t('Attend votre réponse') : run === 'subagents' ? subagentsLabel(subagents) : t('En cours')}
     </span>
   );
@@ -60,16 +61,22 @@ export function SessionRow({ s, open, onBeside, run, subagents, onRemove, busy, 
   const ws = s.kind === 'intendia' ? s.workspace : null;
   const beside = onBeside && ws ? () => onBeside(ws, s.id) : null;
   return (
-    <li data-recent={s.source ?? 'hermes'} data-run={run} data-unread={unread ? '' : undefined} className={cx('group relative', run && !open && 'rounded-[10px] bg-accent-soft/40')}>
-      <ListLink link={link} selected={open} className={compact ? '!flex items-center !gap-2 !py-1.5 !pl-3 !pr-2.5' : undefined}
+    <li data-recent={s.source ?? 'hermes'} data-run={run} data-unread={unread ? '' : undefined} className="group relative">
+      <ListLink link={link} selected={open} className={compact ? '!flex items-start !gap-2 !py-2 !pl-3 !pr-2.5' : undefined}
         onClick={beside ? (e) => { if (e.ctrlKey || e.metaKey) { e.preventDefault(); beside(); } } : undefined}>
         {compact ? (
           <>
-            <span aria-hidden className={cx('size-1.5 shrink-0 rounded-full', unread ? 'bg-accent' : 'bg-transparent')} />
-            <span className={cx('min-w-0 flex-1 truncate text-[13.5px]', unread ? 'font-semibold text-ink' : 'text-ink-soft')}>{s.title}</span>
-            {unread && <span className="sr-only">{t('non lu')}</span>}
-            <span className={cx('shrink-0 meta', onRemove && 'md:group-hover:invisible md:group-focus-within:invisible')}>
-              {run ? <RunBadge run={run} subagents={subagents} /> : when(s.at)}
+            <span aria-hidden className={cx('mt-[9px] size-1.5 shrink-0 rounded-full', unread ? 'bg-accent' : 'bg-transparent')} />
+            {/* two lines: the title, then where it stands (or its time) in secondary ink; the gold pin when pinned */}
+            <span className="min-w-0 flex-1">
+              <span className="flex items-center gap-1.5">
+                {s.pinned && <Pin className="size-3.5 shrink-0 fill-current text-gold-ink" strokeWidth={1.75} role="img" aria-label={t('Épinglée')} />}
+                <span className={cx('min-w-0 flex-1 truncate text-sm leading-6', unread ? 'font-semibold text-ink' : 'text-ink')}>{s.title}</span>
+              </span>
+              {unread && <span className="sr-only">{t('non lu')}</span>}
+              <span className={cx('block meta', onRemove && 'md:group-hover:invisible md:group-focus-within:invisible')}>
+                {run ? <RunBadge run={run} subagents={subagents} /> : when(s.at)}
+              </span>
             </span>
           </>
         ) : (
@@ -84,7 +91,7 @@ export function SessionRow({ s, open, onBeside, run, subagents, onRemove, busy, 
       </ListLink>
       {beside && !compact && (
         <button type="button" onClick={beside} aria-label={t('Ouvrir à côté')} title={t('Ouvrir à côté (Ctrl + clic)')}
-          className="absolute bottom-2 right-3 hidden items-center gap-1 rounded-md border border-line bg-sheet px-1.5 py-0.5 text-[11.5px] text-ink-soft shadow-sm hover:text-ink md:group-hover:flex md:group-focus-within:flex">
+          className="absolute bottom-2 right-3 hidden items-center gap-1 rounded-md border border-line bg-sheet px-1.5 py-0.5 text-xs text-ink-soft shadow-sm hover:text-ink md:group-hover:flex md:group-focus-within:flex">
           <Columns2 className="size-3.5" strokeWidth={1.5} />
           {t('À côté')}
         </button>
@@ -92,7 +99,7 @@ export function SessionRow({ s, open, onBeside, run, subagents, onRemove, busy, 
       {onRemove && (
         <button type="button" onClick={onRemove} disabled={Boolean(run) || busy} aria-label={t('Supprimer la session {title}', { title: s.title })}
           title={run ? t('L’agent travaille : attendez la fin pour supprimer') : t('Supprimer')}
-          className={cx('absolute right-3 hidden rounded-md border border-line bg-sheet p-1 text-ink-soft shadow-sm hover:text-bad disabled:opacity-50 disabled:hover:text-ink-soft md:group-hover:flex md:group-focus-within:flex', compact ? 'top-1' : 'top-2')}>
+          className={cx('absolute right-3 hidden rounded-md border border-line bg-sheet p-1 text-ink-soft shadow-sm hover:text-bad disabled:opacity-50 disabled:hover:text-ink-soft md:group-hover:flex md:group-focus-within:flex', compact ? 'bottom-1.5' : 'top-2')}>
           <Trash2 className="size-3.5" strokeWidth={1.5} />
         </button>
       )}

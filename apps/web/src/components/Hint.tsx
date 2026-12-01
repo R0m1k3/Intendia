@@ -19,7 +19,7 @@ export function Hint({ id, className }: { id: TermId; className?: string }) {
         <div className="px-2.5 py-2 text-left text-sm font-normal normal-case tracking-normal text-ink" data-hint={id}>
           <p className="font-semibold">{g.term}</p>
           <p className="mt-1 text-ink-soft">{g.text}</p>
-          <a href={`/aide#${g.id}`} className="mt-2 inline-block text-[13px] font-medium underline underline-offset-2">{t('Tous les mots expliqués')}</a>
+          <a href={`/aide#${g.id}`} className="mt-2 inline-block text-sm font-medium underline underline-offset-2">{t('Tous les mots expliqués')}</a>
         </div>
       )}
     </Popover>

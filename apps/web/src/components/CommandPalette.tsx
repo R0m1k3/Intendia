@@ -126,9 +126,9 @@ export function CommandPalette({ nav, onClose, mode: initialMode = 'all' }: {
             role="combobox" aria-expanded="true" aria-controls={`${id}-list`} aria-autocomplete="list"
             aria-activedescendant={current ? `${id}-${current.id}` : undefined}
             placeholder={mode === 'files' ? t('Nom d’un fichier de l’instance (2 lettres au moins)…') : t('Rechercher un agent, un dossier, une session, une page…')}
-            className="h-13 min-w-0 flex-1 bg-transparent text-[15px] outline-none placeholder:text-ink-faint"
+            className="h-13 min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-ink-faint"
           />
-          <kbd className="shrink-0 rounded border border-line px-1.5 font-mono text-[11px] text-ink-faint">{t('Échap')}</kbd>
+          <kbd className="shrink-0 rounded border border-line px-1.5 font-mono text-xs text-ink-faint">{t('Échap')}</kbd>
         </div>
         <div id={`${id}-list`} role="listbox" aria-label={t('Résultats')} className="min-h-0 flex-1 overflow-y-auto p-2">
           {groups.map((g) => (
@@ -144,7 +144,7 @@ export function CommandPalette({ nav, onClose, mode: initialMode = 'all' }: {
                 >
                   <span className="min-w-0 flex-1 truncate font-medium text-ink">{item.label}</span>
                   {item.hint && <span className="max-w-[45%] shrink-0 truncate text-xs text-ink-faint">{item.hint}</span>}
-                  {item.mode && <kbd className="shrink-0 font-mono text-[11px] text-ink-faint">{shortcutLabel().replace('K', 'P')}</kbd>}
+                  {item.mode && <kbd className="shrink-0 font-mono text-xs text-ink-faint">{shortcutLabel().replace('K', 'P')}</kbd>}
                 </div>
               ))}
             </div>

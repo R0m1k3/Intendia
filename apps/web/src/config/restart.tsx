@@ -63,7 +63,7 @@ export function RestartStrip({ state }: { state: RestartState }) {
       </div>
       <ErrorText error={error} />
       {status && status.lines.length > 0 && (
-        <pre className="max-h-40 overflow-auto rounded-lg bg-raised p-3 font-mono text-[12px] text-ink-soft">{status.lines.join('\n')}</pre>
+        <pre className="max-h-40 overflow-auto rounded-lg bg-raised p-3 font-mono text-xs text-ink-soft">{status.lines.join('\n')}</pre>
       )}
     </div>
   );

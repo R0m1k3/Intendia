@@ -33,7 +33,7 @@ function ShapeSvg({ s }: { s: Shape }) {
     }
     case 'text':
       return (
-        <text transform={transform} x={s.x} y={s.y} fontSize={s.size} fill={s.stroke} fontFamily="Hanken Grotesk, sans-serif">
+        <text transform={transform} x={s.x} y={s.y} fontSize={s.size} fill={s.stroke} fontFamily="Source Sans 3 Variable, sans-serif">
           {s.text.split('\n').map((l, i) => <tspan key={i} x={s.x} dy={i ? s.size * 1.25 : s.size}>{l}</tspan>)}
         </text>
       );

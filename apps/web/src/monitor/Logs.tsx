@@ -84,7 +84,7 @@ export function Logs({ inst, profile, file, onFile }: { inst: string; profile: s
       <ErrorText error={q.error} onRetry={() => void q.refetch()} />
       <pre ref={box} data-log-lines
         onScroll={(e) => { const el = e.currentTarget; atBottom.current = el.scrollHeight - el.scrollTop - el.clientHeight < 24; }}
-        className="max-h-[calc(var(--content-h)-14rem)] min-h-48 overflow-auto rounded-xl border border-line bg-paper p-3 font-mono text-[12px] leading-relaxed text-ink-soft">
+        className="max-h-[calc(var(--content-h)-14rem)] min-h-48 overflow-auto rounded-xl border border-line bg-paper p-3 font-mono text-xs leading-relaxed text-ink-soft">
         {data ? (data.lines.length ? data.lines.join('\n') : t('Journal vide')) : q.isPending ? t('Chargement…') : ''}
       </pre>
     </div>

@@ -18,15 +18,15 @@ const EXAMPLES = (): Example[] => [
 
 export function Examples({ onPick }: { onPick: (text: string) => void }) {
   return (
-    <ul className="mt-5 grid gap-2 text-left sm:grid-cols-2" aria-label={t('Exemples de demandes')} data-examples>
+    <ul className="mt-6 w-full divide-y divide-line border-y border-line text-left" aria-label={t('Exemples de demandes')} data-examples>
       {EXAMPLES().map((e) => (
         <li key={e.key}>
           <button type="button" onClick={() => onPick(e.text)} data-example={e.key}
-            className="flex h-full w-full items-start gap-3 rounded-xl border border-line bg-sheet px-3.5 py-3 text-left transition-colors hover:border-ink/25 hover:bg-paper">
-            <span aria-hidden className="mt-0.5 grid size-8 shrink-0 place-items-center rounded-lg bg-accent-soft text-ink [&>svg]:size-4">{e.icon}</span>
+            className="flex w-full items-start gap-3 px-1 py-3 text-left transition-colors hover:bg-paper">
+            <span aria-hidden className="mt-0.5 shrink-0 text-ink-soft [&>svg]:size-[18px]">{e.icon}</span>
             <span className="min-w-0">
-              <span className="block text-sm font-medium">{e.title}</span>
-              <span className="mt-0.5 line-clamp-2 block text-[13px] text-ink-faint">{e.text}</span>
+              <span className="block text-base font-medium">{e.title}</span>
+              <span className="mt-0.5 line-clamp-2 block text-sm text-ink-soft">{e.text}</span>
             </span>
           </button>
         </li>
@@ -41,13 +41,13 @@ export function FirstSteps({ facts }: { facts: StepFacts }) {
   const steps = firstSteps(facts);
   const left = steps.filter((s) => !s.done).length;
   return (
-    <section className="mt-6 rounded-xl border border-line text-left" aria-labelledby="first-steps" data-first-steps>
+    <section className="mt-6 w-full rounded-md border border-line text-left" aria-labelledby="first-steps" data-first-steps>
       <div className="flex items-center gap-2 px-3.5 py-2.5">
         <h2 id="first-steps" className="min-w-0 flex-1 text-sm font-semibold">
           {t('Premiers pas')}
           <span className="ml-2 font-normal text-ink-faint">{t('{done} sur {total}', { done: steps.length - left, total: steps.length })}</span>
         </h2>
-        <Link to="/aide" className="text-[13px] text-ink-soft underline underline-offset-2 hover:text-ink">{t('Aide')}</Link>
+        <Link to="/aide" className="text-sm text-ink-soft underline underline-offset-2 hover:text-ink">{t('Aide')}</Link>
         <button type="button" onClick={() => { hideSteps(); setHidden(true); }} aria-label={t('Ne plus afficher les premiers pas')} title={t('Ne plus afficher')}
           className="grid size-7 place-items-center rounded-md text-ink-faint hover:bg-raised hover:text-ink">
           <X className="size-4" strokeWidth={1.5} />
@@ -61,10 +61,10 @@ export function FirstSteps({ facts }: { facts: StepFacts }) {
             </span>
             <span className="min-w-0 flex-1">
               <span className={`block text-sm ${s.done ? 'text-ink-faint line-through decoration-ink-faint/50' : 'font-medium'}`}>{s.title}</span>
-              {!s.done && <span className="block text-[13px] text-ink-faint">{s.text}</span>}
+              {!s.done && <span className="block text-sm text-ink-faint">{s.text}</span>}
             </span>
             {!s.done && s.key !== 'request' && (
-              <Link {...({ to: s.to } as { to: string })} preload={false} className="shrink-0 text-[13px] font-medium underline underline-offset-2">{t('Ouvrir')}</Link>
+              <Link {...({ to: s.to } as { to: string })} preload={false} className="shrink-0 text-sm font-medium underline underline-offset-2">{t('Ouvrir')}</Link>
             )}
           </li>
         ))}

@@ -21,7 +21,7 @@ export function untilText(sec: number, now = Date.now()): string {
 export function SubagentsBar({ summary, onStop }: { summary: SubagentsSummary; onStop?: () => void }) {
   return (
     <div className="mb-2" data-subagents-bar>
-      <div className="flex items-center gap-2 rounded-xl border border-line bg-sheet px-3 py-1.5 text-[13px] text-ink-soft">
+      <div className="flex items-center gap-2 rounded-xl border border-line bg-sheet px-3 py-1.5 text-sm text-ink-soft">
         <GitBranch className="size-4 shrink-0 text-accent-ink" strokeWidth={1.75} />
         <span aria-hidden className="size-2 shrink-0 animate-pulse rounded-full bg-accent" />
         <span className="min-w-0 truncate" data-subagents-count={summary.openTasks}>
@@ -30,7 +30,7 @@ export function SubagentsBar({ summary, onStop }: { summary: SubagentsSummary; o
         </span>
         {onStop && (
           <button type="button" onClick={onStop} data-subagents-stop
-            className="ml-auto shrink-0 rounded-md px-2 py-0.5 text-[12px] text-ink-soft hover:bg-raised hover:text-ink focus-visible:outline-2 focus-visible:outline-ink">
+            className="ml-auto shrink-0 rounded-md px-2 py-0.5 text-xs text-ink-soft hover:bg-raised hover:text-ink focus-visible:outline-2 focus-visible:outline-ink">
             {t('Ne plus attendre')}
           </button>
         )}

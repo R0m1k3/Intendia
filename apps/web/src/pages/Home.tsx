@@ -6,6 +6,7 @@ import { configKey } from '../config/common';
 import { Panel } from '../components/ui';
 import { Ask } from '../home/Ask';
 import { Examples, FirstSteps } from '../home/Start';
+import { PhonePinned } from '../home/PhonePinned';
 import { useCurrentInstance } from '../instance/current';
 import { InstancePick } from '../chat/InstancePick';
 import { t } from '../i18n';
@@ -39,13 +40,13 @@ export function HomePage() {
           <div className="mx-auto flex max-w-[920px] flex-wrap items-center gap-3 rounded-xl border border-warn/40 bg-warn-soft/40 px-4 py-3 text-sm">
             <span className="min-w-0 flex-1">{instance && list.length > 1 ? t('L’agent de {label} n’a pas de modèle principal : il ne pourra pas répondre.', { label: instance.label }) : t('L’agent n’a pas de modèle principal : il ne pourra pas répondre.')}</span>
             <Link to="/installation/fournisseur" search={{ inst: id }}
-              className="inline-flex h-[34px] items-center rounded-lg border border-accent-strong bg-accent px-3.5 text-[13.5px] font-medium text-on-accent transition-colors hover:bg-accent-strong">
+              className="inline-flex h-[34px] items-center rounded-lg border border-accent-strong bg-accent px-3.5 text-sm font-medium text-on-accent transition-colors hover:bg-accent-strong">
               {t('Terminer l’installation')}
             </Link>
           </div>
         </div>
       )}
-      <div className="flex flex-1 flex-col items-center justify-center px-4 py-10 text-center">
+      <div className="flex flex-1 flex-col items-center justify-center px-4 py-10 text-center max-md:justify-start max-md:py-5">
         {/* where the first message goes; outside the branches below, so it stays when the instance has no workspace */}
         {workspaces.isSuccess && pickable.length > 1 && (
           <div className="mb-5"><InstancePick value={id} instances={pickable} allowEmpty disabled={attached > 0} onPick={select} /></div>
@@ -55,23 +56,24 @@ export function HomePage() {
             <p className="text-sm text-ink-soft">{t('Intendia n’est relié à aucune instance Hermes pour l’instant')}</p>
             <Link
               to={instances.data.declarative ? '/reglages' : '/installation'}
-              className="mt-4 inline-flex h-[34px] items-center rounded-lg border border-accent-strong bg-accent px-3.5 text-[13.5px] font-medium text-on-accent transition-colors hover:bg-accent-strong"
+              className="mt-4 inline-flex h-[34px] items-center rounded-lg border border-accent-strong bg-accent px-3.5 text-sm font-medium text-on-accent transition-colors hover:bg-accent-strong"
             >
               {t('Ajouter une instance')}
             </Link>
           </Panel>
         ) : workspaces.isSuccess && list.length > 0 && ws.length === 0 ? (
           <Panel>
-            <p className="text-[15px]">{instance && list.length > 1 ? t('Commencez par un dossier sur {label}', { label: instance.label }) : t('Commencez par un dossier')}</p>
+            <p className="text-base">{instance && list.length > 1 ? t('Commencez par un dossier sur {label}', { label: instance.label }) : t('Commencez par un dossier')}</p>
             <p className="mt-1 text-sm text-ink-soft">{t('Un dossier partagé avec l’agent, ses consignes et ses sessions de travail')}</p>
-            <Link to="/w" className="mt-4 inline-flex h-[34px] items-center rounded-lg border border-accent-strong bg-accent px-3.5 text-[13.5px] font-medium text-on-accent transition-colors hover:bg-accent-strong">
+            <Link to="/w" className="mt-4 inline-flex h-[34px] items-center rounded-lg border border-accent-strong bg-accent px-3.5 text-sm font-medium text-on-accent transition-colors hover:bg-accent-strong">
               {t('Créer un dossier')}
             </Link>
           </Panel>
         ) : (
-          <div className="w-full max-w-[680px]" data-start>
-            <h1 className="text-[22px] font-semibold leading-tight">{t('Que voulez-vous faire ?')}</h1>
-            <p className="mt-1.5 text-sm text-ink-faint">
+          <div className="flex w-full max-w-[680px] flex-col items-center" data-start>
+            <PhonePinned inst={id} />
+            <h1 className="title-engraved text-balance text-[26px] leading-tight max-md:mt-7">{t('Que voulez-vous faire ?')}</h1>
+            <p className="mt-2 text-sm text-ink-soft">
               {instance && list.length > 1 ? t('Nouvelle session sur {label} : écrivez votre demande en bas, ou partez d’un exemple.', { label: instance.label }) : t('Écrivez votre demande en bas, ou partez d’un exemple.')}
             </p>
             <Examples onPick={(text) => setExample({ text, n: Date.now() })} />
@@ -85,7 +87,7 @@ export function HomePage() {
         )}
       </div>
       {list.length > 0 && ws.length > 0 && (
-        <div className="sticky bottom-0 bg-linear-to-t from-sheet from-70% to-transparent px-4 pt-4 pb-4 md:px-8">
+        <div className="sticky bottom-0 bg-sheet px-4 pt-3 pb-[calc(1rem+var(--approval-bar,0px))] md:bg-transparent md:bg-linear-to-t md:from-sheet md:from-70% md:to-transparent md:px-8 md:pt-4 md:pb-4">
           <div className="mx-auto max-w-[920px]">
             <Ask key={id} workspaces={ws} focus={search.nouvelle === 1} onFocused={focused} onAttachmentsChange={setAttached} example={example} onExampleUsed={() => setExample(null)} />
           </div>

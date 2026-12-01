@@ -99,7 +99,7 @@ export function SideChat({ inst, workspaces, onClose }: { inst: string; workspac
 
   return (
     <aside aria-label={t('Chat latéral')}
-      className="fixed inset-0 z-[60] flex flex-col bg-sheet md:static md:z-auto md:m-2 md:ml-0 md:h-[var(--card-h)] md:w-[420px] md:shrink-0 md:overflow-hidden md:rounded-[14px] md:border md:border-line md:shadow-[var(--shadow-card)]">
+      className="fixed inset-0 z-[60] flex flex-col bg-sheet md:static md:z-auto md:m-2 md:ml-0 md:h-[var(--card-h)] md:w-[420px] md:shrink-0 md:overflow-hidden md:rounded-md md:border md:border-line md:shadow-[var(--shadow-card)]">
       <div className="flex h-11 shrink-0 items-center gap-1 border-b border-line pl-4 pr-2">
         <p className="flex-1 text-sm font-medium">{t('Chat')}</p>
         <Button variant="ghost" className="size-8 px-0" aria-label={t('Nouvelle session')} title={t('Nouvelle session')} disabled={!ready} onClick={() => void startNew()}>

@@ -20,7 +20,7 @@ function mcpBlock(url: string, token: string): string {
 }
 
 function SmallBtn(p: React.ComponentProps<typeof Button>) {
-  return <Button {...p} className={cx('h-8 px-3 text-[13px]', p.className)} />;
+  return <Button {...p} className={cx('h-8 px-3 text-sm', p.className)} />;
 }
 
 /** Restart of the instance's gateway, offered only when the compatibility check says the instance can. */
@@ -106,7 +106,7 @@ function ShareFileTool({ instanceId, label, many }: { instanceId: string; label:
     <div data-share={instanceId} data-mcp-state={d.state} className="space-y-3.5">
       {many && <p className="text-sm font-semibold">{label}</p>}
       {!d.publicUrlSet && (
-        <p className="rounded-[10px] bg-warn-soft px-3.5 py-2.5 text-[13.5px] text-warn">
+        <p className="rounded-md bg-warn-soft px-3.5 py-2.5 text-sm text-warn">
           <strong className="font-semibold">{t('Adresse publique manquante.')}</strong>{' '}
           <T k="Sans {var}, les liens donnés par l’agent ne s’ouvrent que dans Intendia, pas dans Telegram." vars={{ var: <code className="font-mono text-xs">INTENDIA_PUBLIC_URL</code> }} />
         </p>
@@ -115,7 +115,7 @@ function ShareFileTool({ instanceId, label, many }: { instanceId: string; label:
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="min-w-0">
             <p className="flex items-center gap-2 text-sm font-medium"><Mark state={st.mark} />{st.label}</p>
-            <p className="mt-0.5 text-[13px] text-ink-faint">{st.help}</p>
+            <p className="mt-0.5 text-sm text-ink-faint">{st.help}</p>
           </div>
           {canConnect && (
             <SmallBtn variant={d.state === 'connected' ? 'secondary' : 'dark'} disabled={busy} onClick={() => void start()}>
@@ -127,7 +127,7 @@ function ShareFileTool({ instanceId, label, many }: { instanceId: string; label:
       )}
       <ErrorText error={connect.error ?? rotate.error ?? revoke.error} />
       {result && (
-        <div className="space-y-1 rounded-[10px] bg-paper px-3.5 py-3 text-[13px]" data-mcp-result={result.test?.ok ? 'ok' : 'error'}>
+        <div className="space-y-1 rounded-md bg-paper px-3.5 py-3 text-sm" data-mcp-result={result.test?.ok ? 'ok' : 'error'}>
           {result.error && <p className="text-bad">{t('Hermes n’a pas reçu le nouveau jeton : rien n’a changé ({error})', { error: result.error })}</p>}
           {typeof result.previousUntil === 'number' && (
             <div className="flex flex-wrap items-center justify-between gap-2" data-mcp-grace>
@@ -161,15 +161,15 @@ function ShareFileTool({ instanceId, label, many }: { instanceId: string; label:
           {rotate.isPending ? t('Régénération…') : t('Régénérer le jeton')}
         </SmallBtn>
       )}
-      <details open={!auto} className="group text-[13px]">
+      <details open={!auto} className="group text-sm">
         <summary className="cursor-pointer select-none text-ink-soft hover:text-ink">{t('Configuration manuelle')}</summary>
         <div className="mt-3 space-y-4">
           {!auto && <p className="text-ink-soft">{t('Cette instance ne permet pas à Intendia de brancher l’outil lui-même : ajoutez ce bloc à la configuration d’Hermes, puis redémarrez-le.')}</p>}
           <div className="relative">
-            <pre className="overflow-x-auto rounded-[10px] bg-paper px-4 py-3.5 pr-24 font-mono text-[12.5px] leading-[1.65]">
+            <pre className="overflow-x-auto rounded-md bg-paper px-4 py-3.5 pr-24 font-mono text-sm leading-[1.65]">
               {shown ? block : mcpBlock(d.url, '•'.repeat(12))}
             </pre>
-            <Button className="absolute right-2 top-2 h-8 px-3 text-[13px]" onClick={() => void copy()} aria-label={t('Copier le bloc mcp_servers')}>
+            <Button className="absolute right-2 top-2 h-8 px-3 text-sm" onClick={() => void copy()} aria-label={t('Copier le bloc mcp_servers')}>
               <Copy className="size-3.5" strokeWidth={1.5} />{copied ? t('Copié') : t('Copier')}
             </Button>
           </div>
@@ -212,8 +212,8 @@ function SecurityCard({ head }: { head: string }) {
     <section className="card overflow-hidden" aria-labelledby="rg-sec">
       <div className={head}>
         <div className="min-w-0">
-          <h2 id="rg-sec" className="text-[15px] font-semibold">{t('Sécurité')}</h2>
-          <p className="mt-0.5 text-[13px] text-ink-faint">{t('Sessions de connexion à Intendia')}</p>
+          <h2 id="rg-sec" className="text-base font-semibold">{t('Sécurité')}</h2>
+          <p className="mt-0.5 text-sm text-ink-faint">{t('Sessions de connexion à Intendia')}</p>
         </div>
       </div>
       <div className="border-t border-line/70 px-4 py-3" data-setting="sessions">
@@ -221,7 +221,7 @@ function SecurityCard({ head }: { head: string }) {
           <span className="min-w-0 flex-1 text-sm">{t('Une session dure 30 jours sans usage, 90 jours au plus.')}</span>
           <SmallBtn disabled={revoke.isPending} onClick={() => void start()}>{t('Déconnecter toutes les sessions')}</SmallBtn>
         </div>
-        {revoke.isSuccess && <p className="mt-2 flex items-center gap-1.5 text-[13px] text-ok" role="status"><Check className="size-3.5" strokeWidth={1.5} />{t('Toutes les autres sessions sont déconnectées.')}</p>}
+        {revoke.isSuccess && <p className="mt-2 flex items-center gap-1.5 text-sm text-ok" role="status"><Check className="size-3.5" strokeWidth={1.5} />{t('Toutes les autres sessions sont déconnectées.')}</p>}
         {revoke.error && <div className="mt-2"><ErrorText error={revoke.error} /></div>}
       </div>
     </section>
@@ -268,8 +268,8 @@ export function SettingsPage() {
         <section className="card overflow-hidden" aria-labelledby="rg-i">
           <div className={BOX_HEAD}>
             <div className="min-w-0 flex-1">
-              <h2 id="rg-i" className="text-[15px] font-semibold">{t('Instances')}</h2>
-              <p className="mt-0.5 text-[13px] text-ink-faint">
+              <h2 id="rg-i" className="text-base font-semibold">{t('Instances')}</h2>
+              <p className="mt-0.5 text-sm text-ink-faint">
                 {declarative
                   ? <T k="Déclarées par {var} : modifiez la configuration du conteneur pour les changer." vars={{ var: <code className="font-mono text-xs">INTENDIA_INSTANCES</code> }} />
                   : t('Les instances Hermes que pilote Intendia. Retirer une instance ne modifie pas Hermes.')}
@@ -340,8 +340,8 @@ export function SettingsPage() {
           <section className="card overflow-hidden" aria-labelledby="rg-s">
             <div className={BOX_HEAD}>
               <div className="min-w-0">
-                <h2 id="rg-s" className="text-[15px] font-semibold">{t('Partage de fichiers')}</h2>
-                <p className="mt-0.5 text-[13px] text-ink-faint"><T k="L’outil {tool} donne un lien privé vers chaque fichier livré, y compris depuis Telegram et les planifications" vars={{ tool: <code className="font-mono text-xs">share_file</code> }} /></p>
+                <h2 id="rg-s" className="text-base font-semibold">{t('Partage de fichiers')}</h2>
+                <p className="mt-0.5 text-sm text-ink-faint"><T k="L’outil {tool} donne un lien privé vers chaque fichier livré, y compris depuis Telegram et les planifications" vars={{ tool: <code className="font-mono text-xs">share_file</code> }} /></p>
               </div>
             </div>
             {list.map((i) => (
@@ -355,8 +355,8 @@ export function SettingsPage() {
         <section className="card overflow-hidden" aria-labelledby="rg-t">
           <div className={BOX_HEAD}>
             <div className="min-w-0">
-              <h2 id="rg-t" className="text-[15px] font-semibold">{t('Affichage')}</h2>
-              <p className="mt-0.5 text-[13px] text-ink-faint">{t('Sur ce navigateur')}</p>
+              <h2 id="rg-t" className="text-base font-semibold">{t('Affichage')}</h2>
+              <p className="mt-0.5 text-sm text-ink-faint">{t('Sur ce navigateur')}</p>
             </div>
           </div>
           <div className="flex flex-wrap items-center gap-3 border-t border-line/70 px-4 py-3" data-setting="theme">
@@ -378,7 +378,7 @@ export function SettingsPage() {
           <label className="flex cursor-pointer flex-wrap items-center gap-3 border-t border-line/70 px-4 py-3" data-setting="run-details">
             <span className="min-w-0 flex-1">
               <span className="block text-sm font-medium">{t('Détails techniques sous les réponses')}</span>
-              <span className="mt-0.5 block text-[13px] text-ink-faint">{t('Modèle, jetons, débit et part du cache. Sans cela : la durée et le coût, le reste au survol.')}</span>
+              <span className="mt-0.5 block text-sm text-ink-faint">{t('Modèle, jetons, débit et part du cache. Sans cela : la durée et le coût, le reste au survol.')}</span>
             </span>
             <input type="checkbox" className="size-4 accent-[var(--color-ink)]" checked={runDetails} onChange={(e) => setRunDetails(e.target.checked)} />
           </label>

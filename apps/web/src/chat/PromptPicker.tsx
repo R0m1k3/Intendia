@@ -74,7 +74,7 @@ export function PromptPicker({ open, onOpenChange, filter, text, onInsert, disab
                   onClick={() => { onInsert(p.body); close(); }}
                   className="block w-full rounded-lg px-2.5 py-1.5 text-left hover:bg-raised focus:bg-raised focus:outline-none">
                   <span className="block truncate text-sm">{p.title}</span>
-                  <span className="block truncate text-[12px] text-ink-faint">{p.body.slice(0, 120)}</span>
+                  <span className="block truncate text-xs text-ink-faint">{p.body.slice(0, 120)}</span>
                 </button>
               ))}
             </div>

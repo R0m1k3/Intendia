@@ -41,10 +41,10 @@ function BlueprintForm({ instanceId, profile, bp, onBack, onCreated }: {
     <form onSubmit={(e) => { e.preventDefault(); if (!missing.length) create.mutate(); }} aria-label={t('Modèle {title}', { title: bp.title })} data-blueprint-form={bp.key}>
       <div className="max-w-[720px] space-y-5 px-4 py-6 md:px-6">
         <div>
-          <button type="button" onClick={onBack} className="mb-3 inline-flex items-center gap-1 text-[13px] text-ink-soft hover:text-ink">
+          <button type="button" onClick={onBack} className="mb-3 inline-flex items-center gap-1 text-sm text-ink-soft hover:text-ink">
             <ChevronLeft className="size-3.5" strokeWidth={1.5} />{t('Tous les modèles')}
           </button>
-          <h3 className="text-[15px] font-semibold">{bp.title}</h3>
+          <h3 className="text-base font-semibold">{bp.title}</h3>
           {bp.description && <p className="mt-1 text-sm text-ink-soft">{bp.description}</p>}
           {when && <p className="mt-1 text-xs text-ink-faint">{t('{when} · agent {profile}', { when, profile })}</p>}
         </div>
@@ -79,7 +79,7 @@ function BlueprintForm({ instanceId, profile, bp, onBack, onCreated }: {
           </select>
         </Field>
         <ErrorText error={create.error} />
-        {hermesSays && <p className="-mt-3 whitespace-pre-wrap font-mono text-[12px] text-bad">{hermesSays}</p>}
+        {hermesSays && <p className="-mt-3 whitespace-pre-wrap font-mono text-xs text-bad">{hermesSays}</p>}
       </div>
       <footer className="flex max-w-[720px] justify-end gap-2 px-4 pb-8 md:px-6">
         <Button type="button" onClick={onBack}>{t('Retour')}</Button>
@@ -105,7 +105,7 @@ export function Blueprints({ instanceId, onClose, onCreated }: {
         <h2 className="min-w-0 flex-1 truncate text-lg font-semibold">{t('Depuis un modèle')}</h2>
         {names.length > 1 && (
           <select value={profile} onChange={(e) => { setProfile(e.target.value); setPicked(null); }} aria-label={t('Agent')}
-            className="h-[34px] rounded-lg border border-line bg-sheet px-2 font-mono text-[13px] focus:border-ink focus:outline-none">
+            className="h-[34px] rounded-lg border border-line bg-sheet px-2 font-mono text-sm focus:border-ink focus:outline-none">
             {names.map((p) => <option key={p} value={p}>{p}</option>)}
           </select>
         )}
@@ -128,7 +128,7 @@ export function Blueprints({ instanceId, onClose, onCreated }: {
                     <span className="min-w-0 flex-1 truncate text-sm font-medium">{b.title}</span>
                     {b.category && <Tag>{b.category}</Tag>}
                   </span>
-                  {b.description && <span className="line-clamp-2 text-[13px] text-ink-soft">{b.description}</span>}
+                  {b.description && <span className="line-clamp-2 text-sm text-ink-soft">{b.description}</span>}
                   <span className="text-xs text-ink-faint">
                     {scheduleText(b.schedule) ?? t('planning à choisir')}{b.source === 'plugin' ? ` · ${t('plugin {name}', { name: b.plugin ?? '?' })}` : ''}
                   </span>

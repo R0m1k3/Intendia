@@ -54,7 +54,7 @@ export function CommitBox({ slug, repo, status, canCommit, canPush, canMessage, 
         <>
           <textarea value={message} onChange={(e) => setMessage(e.target.value)} rows={3} maxLength={5000} aria-label={t('Message de commit')}
             placeholder={staged ? t('Message de commit') : t('Indexez des fichiers pour valider')} disabled={!staged || busy !== null}
-            className="w-full resize-y rounded-[10px] border border-line bg-sheet px-3 py-2.5 font-mono text-[13px] transition-colors hover:border-ink-faint/60 focus:border-ink focus:outline-none disabled:opacity-60" />
+            className="w-full resize-y rounded-md border border-line bg-sheet px-3 py-2.5 font-mono text-sm transition-colors hover:border-ink-faint/60 focus:border-ink focus:outline-none disabled:opacity-60" />
           <div className="flex flex-wrap items-center gap-2">
             {canMessage && (
               <Button onClick={() => void propose()} disabled={!staged || busy !== null} title={t('Message proposé par le modèle auxiliaire d’Hermes, d’après le diff indexé')}>
@@ -63,7 +63,7 @@ export function CommitBox({ slug, repo, status, canCommit, canPush, canMessage, 
             )}
             <span className="flex-1" />
             {canPush && (
-              <label className="flex items-center gap-1.5 text-[13px] text-ink-soft">
+              <label className="flex items-center gap-1.5 text-sm text-ink-soft">
                 <input type="checkbox" checked={push} onChange={(e) => setPush(e.target.checked)} className="size-3.5 accent-[var(--color-ink)]" />{t('puis pousser')}
               </label>
             )}
@@ -75,7 +75,7 @@ export function CommitBox({ slug, repo, status, canCommit, canPush, canMessage, 
       )}
       {canPush && !status.detached && (
         <div className="flex items-center justify-between gap-2">
-          <span className="text-[12.5px] text-ink-faint">
+          <span className="text-sm text-ink-faint">
             {status.ahead > 0 ? plural(status.ahead, '{n} commit à envoyer', '{n} commits à envoyer') : t('Envoyer la branche vers le dépôt distant')}
           </span>
           <Button onClick={() => void doPush()} disabled={busy !== null}>

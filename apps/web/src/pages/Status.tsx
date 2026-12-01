@@ -83,7 +83,7 @@ function InstanceCard({ instance, report, current, onPick }: { instance: PublicI
     >
       <span className="flex items-center gap-2.5">
         <span aria-hidden className={cx('size-2.5 shrink-0 rounded-full', online ? 'bg-dot-ok' : 'border-2 border-ink-faint')} />
-        <span className="min-w-0 flex-1 truncate text-[15px] font-semibold">{instance.label}</span>
+        <span className="min-w-0 flex-1 truncate text-base font-semibold">{instance.label}</span>
         <Tag className={online ? 'bg-ok-soft text-ok' : online === false ? 'bg-bad-soft text-bad' : undefined}>
           {online === null ? t('non vérifiée') : online ? t('en ligne') : t('hors ligne')}
         </Tag>
@@ -108,12 +108,12 @@ function InstanceStatus({ report, label }: { report: CompatReport; label: string
   return (
     <section className="card overflow-hidden" aria-labelledby={`mods-${report.instanceId}`}>
       <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1 px-4 py-3">
-        <h2 id={`mods-${report.instanceId}`} className="text-[15px] font-semibold">
+        <h2 id={`mods-${report.instanceId}`} className="text-base font-semibold">
           <span id={report.instanceId} className="scroll-mt-6">{t('Modules de {label}', { label })}</span>
         </h2>
-        <span className="text-[13px] text-ink-faint">{t('{full} sur {total} complets · vérifié {ago}', { full, total: report.modules.length, ago: timeAgo(report.checkedAt) })}</span>
+        <span className="text-sm text-ink-faint">{t('{full} sur {total} complets · vérifié {ago}', { full, total: report.modules.length, ago: timeAgo(report.checkedAt) })}</span>
       </div>
-      <div className="flex flex-wrap gap-x-6 gap-y-1 border-t border-line/70 px-4 py-2.5 text-[13px]">
+      <div className="flex flex-wrap gap-x-6 gap-y-1 border-t border-line/70 px-4 py-2.5 text-sm">
         <span><span className="text-ink-faint">API server</span> {report.api.auth === 'refused'
           ? <span className="text-bad" data-key-refused>{t('clé refusée ({error})', { error: report.api.error ?? '?' })}</span>
           : report.api.reachable ? t('joignable') : <span className="text-bad">{t('injoignable ({error})', { error: report.api.error ?? '?' })}</span>}</span>
@@ -137,7 +137,7 @@ function InstanceStatus({ report, label }: { report: CompatReport; label: string
             : null}
       </div>
       {report.outage && (
-        <div className="flex flex-col gap-0.5 border-t border-line/70 bg-bad-soft px-4 py-2.5 text-[13px] text-bad" data-outage>
+        <div className="flex flex-col gap-0.5 border-t border-line/70 bg-bad-soft px-4 py-2.5 text-sm text-bad" data-outage>
           {report.outage.api && <span>{t('API server injoignable depuis {time} : nouvelle vérification automatique', { time: since })}</span>}
           {report.outage.dash && <span>{t('Dashboard injoignable depuis {time} : nouvelle vérification automatique', { time: since })}</span>}
         </div>
@@ -163,12 +163,12 @@ function StoppedGateways({ report }: { report: CompatReport }) {
   if (!ok || stopped.length === 0) return null;
   return (
     <section className="card overflow-hidden" aria-labelledby={`gw-${inst}`}>
-      <h2 id={`gw-${inst}`} className="px-4 py-3 text-[15px] font-semibold">{t('Passerelles arrêtées')}</h2>
+      <h2 id={`gw-${inst}`} className="px-4 py-3 text-base font-semibold">{t('Passerelles arrêtées')}</h2>
       <ul>
         {stopped.map((a) => (
           <li key={a.name} className="flex flex-wrap items-start gap-3 border-t border-line/70 px-4 py-3">
-            <Link to="/i/$inst/agents/$name" params={{ inst, name: a.name }} className="pt-2 font-mono text-[13.5px] hover:underline">{a.name}</Link>
-            <span className="pt-2 text-[13px] text-ink-faint">{t('chat, runs et planifications de cet agent arrêtés')}</span>
+            <Link to="/i/$inst/agents/$name" params={{ inst, name: a.name }} className="pt-2 font-mono text-sm hover:underline">{a.name}</Link>
+            <span className="pt-2 text-sm text-ink-faint">{t('chat, runs et planifications de cet agent arrêtés')}</span>
             <div className="ml-auto min-w-[12rem] flex-1">
               <Gateway inst={inst} profile={a.name} running={false} compact can={{ start: true, stop: false, restart: false }} />
             </div>
@@ -199,7 +199,7 @@ export function StatusPage() {
               <RotateCw className={cx('size-4', recheck.isPending && 'animate-spin')} strokeWidth={1.5} />
               {recheck.isPending ? t('Vérification…') : t('Revérifier')}
             </Button>
-            <Link to="/reglages" className="inline-flex h-[34px] items-center rounded-lg border border-ink bg-ink px-3.5 text-[13.5px] font-medium text-sheet hover:opacity-90">
+            <Link to="/reglages" className="inline-flex h-[34px] items-center rounded-lg border border-ink bg-ink px-3.5 text-sm font-medium text-sheet hover:opacity-90">
               {t('Ajouter une instance')}
             </Link>
           </div>

@@ -22,7 +22,7 @@ export function SplitView({ list, children, selected, listHidden = false, label,
         aria-label={label}
         data-list-pane=""
         className={cx(
-          'w-full min-w-0 shrink-0 border-line md:sticky md:top-0 md:h-[var(--content-h)] md:w-[clamp(300px,28vw,400px)] md:overflow-y-auto md:border-r',
+          'w-full min-w-0 shrink-0 border-line bg-paper md:sticky md:top-0 md:h-[var(--content-h)] md:w-[clamp(300px,28vw,400px)] md:overflow-y-auto md:border-r',
           selected && !phoneBoth && 'max-md:hidden',
           listHidden === true && 'md:hidden',
           listHidden === 'narrow' && 'md:max-xl:hidden',
@@ -42,9 +42,9 @@ export function ListPane({ title, action, head, children, footer }: {
 }) {
   return (
     <div className="flex min-h-full flex-col">
-      <div className="flex flex-col gap-2.5 border-b border-line/70 px-4 pb-2.5 pt-3.5">
+      <div className="flex flex-col gap-2.5 border-b border-line px-4 pb-3 pt-4">
         <div className="flex min-h-[34px] items-center gap-2">
-          <h1 className="min-w-0 flex-1 truncate text-lg font-semibold">{title}</h1>
+          <h1 className="title-engraved min-w-0 flex-1 truncate text-xl leading-tight">{title}</h1>
           {action}
         </div>
         {head}
@@ -56,14 +56,14 @@ export function ListPane({ title, action, head, children, footer }: {
 }
 
 /** Day or section label inside a list column. */
-export function ListLabel({ children }: { children: ReactNode }) {
-  return <p className="px-3.5 pb-1 pt-3.5 text-xs text-ink-faint">{children}</p>;
+export function ListLabel({ children, icon }: { children: ReactNode; icon?: ReactNode }) {
+  return <p className="flex items-center gap-2 px-3.5 pb-1.5 pt-4 text-sm font-semibold text-ink-soft">{icon}{children}</p>;
 }
 
 export function listItemClass(selected: boolean, className?: string): string {
   return cx(
-    'grid w-full grid-cols-[minmax(0,1fr)_auto] gap-x-3 gap-y-0.5 rounded-[10px] px-3.5 py-3 text-left transition-colors',
-    selected ? 'bg-accent-soft' : 'hover:bg-paper',
+    'grid w-full grid-cols-[minmax(0,1fr)_auto] gap-x-3 gap-y-0.5 rounded-md px-3.5 py-3 text-left transition-colors',
+    selected ? 'bg-sheet shadow-[0_0_0_1px_var(--color-line)]' : 'hover:bg-raised',
     className,
   );
 }
@@ -74,9 +74,9 @@ export function ListItemBody({ title, meta, sub, tag, mono = false }: {
 }) {
   return (
     <>
-      <span className={cx('truncate font-medium', mono && 'font-mono text-[13.5px]')}>{title}</span>
+      <span className={cx('truncate font-medium', mono && 'font-mono text-sm')}>{title}</span>
       <span className="justify-self-end meta">{meta}</span>
-      <span className={cx('truncate text-[13px] text-ink-soft', !tag && 'col-span-2')}>{sub}</span>
+      <span className={cx('truncate text-sm text-ink-soft', !tag && 'col-span-2')}>{sub}</span>
       {tag && <span className="justify-self-end">{tag}</span>}
     </>
   );
@@ -115,9 +115,9 @@ export function DetailHeader({ title, meta, actions, back, sticky = false, mono 
         </Link>
       )}
       <div className="min-w-0 flex-[1_1_260px]">
-        <h2 className={cx('truncate text-lg font-semibold leading-snug', mono && 'font-mono text-[17px]')}>{title}</h2>
+        <h2 className={cx('truncate text-lg font-semibold leading-snug', mono && 'font-mono text-base')}>{title}</h2>
         {meta && <p className="mt-0.5 truncate meta">{meta}</p>}
-        {sub && <p className="mt-0.5 text-[13px] text-ink-faint">{sub}</p>}
+        {sub && <p className="mt-0.5 text-sm text-ink-faint">{sub}</p>}
       </div>
       {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
     </header>
@@ -136,7 +136,7 @@ export function Facts({ items }: { items: { label: string; value: ReactNode; mon
       {items.map((it) => (
         <div key={it.label} className="min-w-0">
           <dt className="text-xs text-ink-faint">{it.label}</dt>
-          <dd className={cx('mt-0.5 break-words', it.mono && 'font-mono text-[13px]', it.className)}>{it.value}</dd>
+          <dd className={cx('mt-0.5 break-words', it.mono && 'font-mono text-sm', it.className)}>{it.value}</dd>
         </div>
       ))}
     </dl>

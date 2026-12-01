@@ -86,7 +86,7 @@ export function ConfigForm({ inst, profile, can, onSaved, preset, initialQuery }
   return (
     <div className="space-y-4">
       {conflict && (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-[10px] bg-warn-soft px-3.5 py-2.5 text-[13.5px] text-warn">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-md bg-warn-soft px-3.5 py-2.5 text-sm text-warn">
           <span>{CHANGED_TEXT}</span>
           <Button onClick={() => void reload()}><RefreshCw className={ICON} strokeWidth={1.5} />{t('Recharger en gardant mes changements')}</Button>
         </div>
@@ -98,7 +98,7 @@ export function ConfigForm({ inst, profile, can, onSaved, preset, initialQuery }
           {data.version === null ? t('Écriture impossible : Hermes ne donne pas le fichier de configuration.') : t('Enregistrement indisponible sur cette instance.')}
         </p>
       )}
-      {preset && <p className="max-w-[760px] text-[13.5px] text-ink-soft" data-preset-intro>{preset.intro}</p>}
+      {preset && <p className="max-w-[760px] text-sm text-ink-soft" data-preset-intro>{preset.intro}</p>}
       <div className={cx('grid gap-4', !preset && 'md:grid-cols-[220px_1fr]')}>
         {!preset && <nav className="space-y-0.5 md:sticky md:top-4 md:self-start" aria-label={t('Catégories')}>
           <div className="relative mb-2">
@@ -115,7 +115,7 @@ export function ConfigForm({ inst, profile, can, onSaved, preset, initialQuery }
                 <button key={c} type="button" onClick={() => { setCategory(c); setQ(''); }}
                   className={cx('flex h-8 w-full items-center justify-between rounded-lg px-2.5 text-left text-sm transition-colors',
                     !needle && c === cat ? 'bg-raised text-ink' : 'text-ink-soft hover:bg-raised hover:text-ink')}>
-                  <span className="truncate font-mono text-[12.5px]">{c}</span>
+                  <span className="truncate font-mono text-sm">{c}</span>
                   {n > 0 && <span className="text-xs text-accent-ink">{n}</span>}
                 </button>
               );
@@ -143,7 +143,7 @@ export function ConfigForm({ inst, profile, can, onSaved, preset, initialQuery }
           {review ? (
             <div className="space-y-3">
               <h3 className="text-sm font-medium">{plural(changes.length, '{n} changement à enregistrer', '{n} changements à enregistrer')}</h3>
-              <ul className="max-h-60 space-y-1 overflow-auto font-mono text-[12.5px]">
+              <ul className="max-h-60 space-y-1 overflow-auto font-mono text-sm">
                 {changes.map((c) => (
                   <li key={c.path}><span className="text-ink">{c.path}</span> : <span className="text-ink-faint line-through">{display(c.before)}</span> → <span className="text-accent-ink">{display(c.after)}</span></li>
                 ))}
@@ -196,7 +196,7 @@ function FieldRow({ path, field, original, value, text, error, disabled, onText,
         </label>
       ) : (
         <label htmlFor={id} className="min-w-0">
-          <span className={cx('block break-all font-mono text-[12.5px]', changed ? 'text-accent-ink' : 'text-ink')}>{path}</span>
+          <span className={cx('block break-all font-mono text-sm', changed ? 'text-accent-ink' : 'text-ink')}>{path}</span>
           {description && <span className="mt-0.5 block text-xs text-ink-faint">{description}</span>}
         </label>
       )}
@@ -214,17 +214,17 @@ function FieldRow({ path, field, original, value, text, error, disabled, onText,
         )}
         {(kind === 'number' || kind === 'text') && (
           <Input id={id} type={kind === 'number' ? 'text' : 'text'} inputMode={kind === 'number' ? 'decimal' : undefined} disabled={disabled}
-            className="font-mono text-[12.5px]" value={text ?? toText(kind, value)} placeholder={item?.nullable ? t('pas de limite') : original == null ? t('(non défini)') : undefined}
+            className="font-mono text-sm" value={text ?? toText(kind, value)} placeholder={item?.nullable ? t('pas de limite') : original == null ? t('(non défini)') : undefined}
             onChange={(e) => onText(path, kind, e.target.value, original)} />
         )}
         {kind === 'lines' && (
           <textarea id={id} rows={Math.min(6, Math.max(2, (text ?? toText(kind, value)).split('\n').length))} disabled={disabled}
-            className="w-full rounded-lg border border-line bg-sheet px-3 py-2 font-mono text-[12.5px] focus:border-ink focus:outline-none"
+            className="w-full rounded-lg border border-line bg-sheet px-3 py-2 font-mono text-sm focus:border-ink focus:outline-none"
             value={text ?? toText(kind, value)} placeholder={t('une valeur par ligne')} onChange={(e) => onText(path, kind, e.target.value, original)} />
         )}
         {kind === 'readonly' && (
           <div>
-            <code className="block truncate text-[12.5px] text-ink-soft" title={toText(kind, value)}>{toText(kind, value) || t('(vide)')}</code>
+            <code className="block truncate text-sm text-ink-soft" title={toText(kind, value)}>{toText(kind, value) || t('(vide)')}</code>
             <span className="text-xs text-ink-faint">{isMasked(value) ? t('Valeur masquée : à changer dans l’onglet YAML ou Variables') : t('Modifier dans l’onglet YAML')}</span>
           </div>
         )}

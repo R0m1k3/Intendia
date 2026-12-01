@@ -121,7 +121,7 @@ export function Gateway({ inst, profile, running, can, compact = false }: {
           </>
         )}
       </div>
-      {notice && <p role="alert" className="rounded-[10px] bg-warn-soft px-3.5 py-2.5 text-[13px] text-warn">{notice}</p>}
+      {notice && <p role="alert" className="rounded-md bg-warn-soft px-3.5 py-2.5 text-sm text-warn">{notice}</p>}
       <ErrorText error={run.error} />
       {l && (busy || done || timedOut) && (
         <div className={cx('space-y-2 rounded-xl border p-3 text-sm', failed ? 'border-bad/40' : 'border-line')} role="status">
@@ -134,7 +134,7 @@ export function Gateway({ inst, profile, running, can, compact = false }: {
             {!busy && <Button variant="ghost" className="h-7" onClick={() => { setDone(false); setTimedOut(false); setStatus(null); setAction(null); }}>{t('Fermer')}</Button>}
           </div>
           {status && status.lines.length > 0 && (
-            <pre className="max-h-40 overflow-auto rounded-lg bg-raised p-3 font-mono text-[12px] text-ink-soft">{status.lines.join('\n')}</pre>
+            <pre className="max-h-40 overflow-auto rounded-lg bg-raised p-3 font-mono text-xs text-ink-soft">{status.lines.join('\n')}</pre>
           )}
         </div>
       )}

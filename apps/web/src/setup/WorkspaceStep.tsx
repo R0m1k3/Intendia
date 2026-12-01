@@ -2,7 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 import { useNavigate } from '@tanstack/react-router';
 import { useState } from 'react';
 import { api } from '../api';
-import { AgentAvatar, ColorChoice, useAgentLooks } from '../agents/look';
+import { AgentAvatar, useAgentLooks } from '../agents/look';
 import { ask } from '../components/Dialog';
 import { NewWorkspace } from '../components/NewWorkspace';
 import { Button } from '../components/ui';
@@ -23,17 +23,16 @@ export function WorkspaceStep() {
   const [creating, setCreating] = useState(false);
   return (
     <StepFrame step={2} title={t('Votre premier agent')} next={null}
-      intro={t('Hermes a déjà un agent principal. Donnez-lui une couleur et un premier dossier : ses sessions y rangent leurs fichiers.')}>
+      intro={t('Hermes a déjà un agent principal. Donnez-lui un premier dossier : ses sessions y rangent leurs fichiers.')}>
       {!inst ? <p className="text-sm text-ink-soft">{t('Aucune instance : ajoutez-en une d’abord.')}</p> : (
         <div className="card p-5 md:p-6" data-first-agent>
-          <div className="mb-5 flex items-center gap-3">
+          <div className="mb-6 flex items-center gap-3">
             <AgentAvatar name={main} color={looks.color(main)} size={44} />
             <div className="min-w-0 flex-1">
-              <p className="text-[17px] font-semibold leading-6">{main}</p>
-              <p className="text-[12.5px] text-ink-soft">{t('L’agent principal de l’instance')}</p>
+              <p className="text-base font-semibold leading-6">{main}</p>
+              <p className="text-sm text-ink-soft">{t('L’agent principal de l’instance')}</p>
             </div>
           </div>
-          <div className="mb-6"><ColorChoice value={looks.index(main)} onPick={(i) => void looks.set(main, i)} /></div>
           <NewWorkspace instanceId={inst} onCreated={() => finishSetup(navigate, inst)} />
           <div className="mt-5 border-t border-line/70 pt-4">
             <Button variant="ghost" onClick={() => setCreating(true)}>{t('Créer un autre agent…')}</Button>

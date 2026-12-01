@@ -128,7 +128,7 @@ function ConfigView({ inst, profile, search }: { inst: string; profile: string; 
           <ModuleNotice instanceId={inst} module="config" title={t('La configuration')} required={REQUIRED} optional={OPTIONAL} explainMissing />
         </div>
         {(needRestart || pendingPlatform) && !restart.running && !restart.done && can('restartGateway') && (
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-[10px] bg-warn-soft px-3.5 py-2.5 text-[13.5px] text-warn">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-md bg-warn-soft px-3.5 py-2.5 text-sm text-warn">
             <span>{pendingPlatform && !needRestart ? t('Une plateforme attend un redémarrage de la passerelle.') : t('Certains changements ne comptent qu’après un redémarrage de la passerelle.')}</span>
             <Button onClick={async () => { if (await ask(RESTART_CONFIRM)) restart.start(); }}><RefreshCw className={ICON} strokeWidth={1.5} />{t('Redémarrer')}</Button>
           </div>

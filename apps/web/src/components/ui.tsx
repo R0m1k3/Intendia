@@ -1,4 +1,4 @@
-import { useId, useState, type ComponentProps, type ReactNode } from 'react';
+import { useState, type ComponentProps, type ReactNode } from 'react';
 import { Bot, Brain, CalendarClock, GitBranch, HeartPulse, KanbanSquare, LineChart, type LucideIcon, MessagesSquare, Puzzle, RotateCw, ScrollText, SlidersHorizontal, TriangleAlert } from 'lucide-react';
 import type { ModuleId, ModuleState } from '../api';
 import { showCopy } from './Dialog';
@@ -18,7 +18,7 @@ export function Button({ variant = 'secondary', className, ...p }: ComponentProp
     <button
       {...p}
       className={cx(
-        'inline-flex h-[34px] items-center justify-center gap-2 whitespace-nowrap rounded-lg text-[13.5px] font-medium [&>svg]:shrink-0 transition-[background-color,border-color,color,transform] duration-150 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50',
+        'inline-flex h-[34px] items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-medium [&>svg]:shrink-0 transition-[background-color,border-color,color,transform] duration-150 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50',
         pad,
         // disabled: grey, not a washed-out orange that still reads as the action to take
         variant === 'primary' && 'border border-accent-strong bg-accent text-on-accent hover:bg-accent-strong disabled:border-line disabled:bg-raised disabled:text-ink-faint disabled:opacity-100',
@@ -65,7 +65,7 @@ export function SkeletonThread() {
   return (
     <div role="status" aria-label={t('Chargement…')} data-skeleton-thread className="flex flex-col gap-7">
       <div className="flex justify-end">
-        <span className="skeleton block h-11 w-[min(60%,340px)] rounded-2xl rounded-br-md bg-accent-soft" />
+        <span className="skeleton block h-11 w-[min(60%,340px)] rounded-md bg-raised" />
       </div>
       <div className="flex gap-3">
         <span className={cx(BAR, 'size-7 shrink-0 rounded-full')} />
@@ -94,7 +94,7 @@ export function Field({ label, hint, children }: { label: string; hint?: ReactNo
   return (
     // biome-ignore lint/a11y/noLabelWithoutControl: the control is passed as children, inside this label
     <label className="block">
-      <span className="mb-1.5 block text-[13px] font-medium">{label}</span>
+      <span className="mb-1.5 block text-sm font-medium">{label}</span>
       {children}
       {hint && <span className="mt-1 block text-xs text-ink-faint">{hint}</span>}
     </label>
@@ -108,7 +108,7 @@ export function Panel({ title, action, children, className, bodyClassName }: {
     <section className={cx('card', className)}>
       {(title || action) && (
         <header className="flex min-h-12 items-center justify-between gap-4 px-4 py-3">
-          <h2 className="text-[15px] font-semibold">{title}</h2>
+          <h2 className="text-base font-semibold">{title}</h2>
           {action}
         </header>
       )}
@@ -204,7 +204,7 @@ export function ErrorText({ error, onRetry }: { error: unknown; onRetry?: () => 
       <div className={cx('min-w-0 flex-1', onRetry && 'py-1')}>
         <p>{e.text}</p>
         {(e.todo || e.link || e.detail) && (
-          <p className="mt-0.5 flex flex-wrap items-baseline gap-x-3 gap-y-0.5 text-[13px]">
+          <p className="mt-0.5 flex flex-wrap items-baseline gap-x-3 gap-y-0.5 text-sm">
             {e.todo && <span className="opacity-90">{e.todo}</span>}
             {e.link && <a href={e.link.to} className="font-medium underline underline-offset-2">{e.link.label}</a>}
             <ErrorDetail detail={e.detail} />
@@ -220,11 +220,11 @@ export function ErrorText({ error, onRetry }: { error: unknown; onRetry?: () => 
   );
 }
 
-/** Empty state of a detail or a full page: icon tile on orange-pale, title, text, actions. */
+/** Empty state of a detail or a full page: a plain icon in secondary ink (no tile), title, text, actions. */
 export function Empty({ icon, title, children, actions }: { icon: ReactNode; title: string; children?: ReactNode; actions?: ReactNode }) {
   return (
     <div className="flex flex-col items-center gap-2.5 px-6 py-16 text-center">
-      <span aria-hidden className="grid size-11 place-items-center rounded-xl bg-accent-soft text-ink [&>svg]:size-5">{icon}</span>
+      <span aria-hidden className="text-ink-soft [&>svg]:size-6">{icon}</span>
       <h2 className="text-base font-semibold">{title}</h2>
       {children && <p className="max-w-[46ch] text-ink-faint">{children}</p>}
       {actions && <div className="mt-2 flex flex-wrap justify-center gap-2">{actions}</div>}
@@ -245,30 +245,26 @@ export function ErrorState({ error, onRetry }: { error: unknown; onRetry?: () =>
         {onRetry && <Button type="button" onClick={onRetry}><RotateCw className="size-4" strokeWidth={1.5} />{t('Réessayer')}</Button>}
         {e.link && <a href={e.link.to} className="inline-flex h-9 items-center rounded-lg border border-line px-3 text-sm font-medium hover:bg-raised">{e.link.label}</a>}
       </div>
-      {e.detail && <p className="flex max-w-[64ch] flex-col items-center gap-1 text-[13px] text-ink-faint"><ErrorDetail detail={e.detail} /></p>}
+      {e.detail && <p className="flex max-w-[64ch] flex-col items-center gap-1 text-sm text-ink-faint"><ErrorDetail detail={e.detail} /></p>}
     </div>
   );
 }
 
 /**
- * The mark: a black chat bubble carrying an orange wing (Hermes, the messenger) on an orange squircle
- * (accent → accent-strong). Same drawing as `public/favicon.svg`; the gradient id is per instance (several marks on one page).
+ * The mark: a gilded finial of a wrought-iron gate (lozenge, two scrolls, a bar) on an iron square. Same drawing as
+ * `public/favicon.svg`. Gold here is the brand, the one gold outside "waiting for you" and "pinned".
  */
 export function LogoMark({ className }: { className?: string }) {
-  const id = `logo${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`;
   return (
     <svg viewBox="0 0 32 32" aria-hidden className={className}>
-      <defs>
-        <linearGradient id={id} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#ff9445" />
-          <stop offset="1" stopColor="#f26d0d" />
-        </linearGradient>
-      </defs>
-      <path d="M16 0C27.4 0 32 4.6 32 16S27.4 32 16 32 0 27.4 0 16 4.6 0 16 0z" fill={`url(#${id})`} />
-      <g transform="translate(-1 -.5)">
-        <path d="M12.5 7.5h9A5.5 5.5 0 0 1 27 13v3.5a5.5 5.5 0 0 1-5.5 5.5h-4.3l-4.2 3.5c-.5.4-1.2.1-1.2-.6V22A5.5 5.5 0 0 1 7 16.5V13a5.5 5.5 0 0 1 5.5-5.5z" fill="#0e0e10" />
-        <path d="M7 24.5C7 15 13.5 8.2 25.5 6.8c.5 0 .8.4.7.9-.7 3-2.6 4.6-5.6 5 1 .4 1.1 1.6.2 2.4-1.5 1.5-3.3 2.2-5.4 2.3.9.5.8 1.7-.1 2.4-1.8 1.5-3.8 2.2-6 2.2-.6 1.6-1.5 2.4-2.3 2.5z" transform="translate(7.04 5.36) scale(.6)" fill="#ff8a33" />
+      <rect width="32" height="32" rx="6" fill="#17191c" />
+      <g fill="none" stroke="#c8a032" strokeWidth="1.6" strokeLinecap="round">
+        <path d="M16 18.5v6.2" />
+        <path d="M10 25.5h12" />
+        <path d="M15.2 21.6c-2.6.2-5-1-5.4-3.2-.3-1.6.8-2.8 2.2-2.8 1.1 0 1.9.8 1.8 1.8" />
+        <path d="M16.8 21.6c2.6.2 5-1 5.4-3.2.3-1.6-.8-2.8-2.2-2.8-1.1 0-1.9.8-1.8 1.8" />
       </g>
+      <path d="M16 4.6l4.6 6.4-4.6 6.4-4.6-6.4z" fill="#c8a032" />
     </svg>
   );
 }
@@ -278,15 +274,15 @@ export function Wordmark({ size = 'md' }: { size?: 'md' | 'lg' }) {
   return (
     <span className="flex items-center gap-2.5">
       <LogoMark className={cx('shrink-0', size === 'lg' ? 'size-8' : 'size-6')} />
-      <span className={cx('font-semibold', size === 'lg' ? 'text-lg' : 'text-base')}>Intendia</span>
+      <span className={cx('title-engraved', size === 'lg' ? 'text-xl' : 'text-lg')}>Intendia</span>
     </span>
   );
 }
 
-/** Small mono label on a grey ground (`cron · H1`, `default`, `ok`). */
+/** Small label on a grey ground (`cron · H1`, `default`, `ok`): sans-serif, monospace stays for code. */
 export function Tag({ children, className, title }: { children: ReactNode; className?: string; title?: string }) {
   return (
-    <span title={title} className={cx('inline-block whitespace-nowrap rounded px-1.5 py-px font-mono text-[11px] leading-[18px] text-ink-soft bg-raised', className)}>
+    <span title={title} className={cx('inline-block whitespace-nowrap rounded px-1.5 py-px text-xs font-medium leading-[18px] text-ink-soft bg-raised', className)}>
       {children}
     </span>
   );
@@ -308,7 +304,7 @@ export function Chips<K extends string>({ items, value, onChange, label, classNa
           className={chipClass(value === it.key)}
         >
           {it.label}
-          {it.count !== undefined && <span className="ml-1.5 font-mono text-[11px] opacity-70">{it.count}</span>}
+          {it.count !== undefined && <span className="ml-1.5 font-mono text-xs opacity-70">{it.count}</span>}
         </button>
       ))}
     </div>
@@ -317,7 +313,7 @@ export function Chips<K extends string>({ items, value, onChange, label, classNa
 
 export function chipClass(on: boolean): string {
   return cx(
-    'inline-flex h-7 items-center whitespace-nowrap rounded-full border px-2.5 text-[12.5px] transition-colors disabled:cursor-not-allowed disabled:opacity-50',
+    'inline-flex h-7 items-center whitespace-nowrap rounded-md border px-2.5 text-sm transition-colors disabled:cursor-not-allowed disabled:opacity-50',
     on ? 'border-ink bg-ink text-sheet' : 'border-line bg-sheet text-ink-soft hover:bg-paper hover:text-ink',
   );
 }
@@ -355,8 +351,8 @@ export function Section({ title, description, children }: { title: string; descr
   return (
     <section className="grid gap-4 border-t border-line py-7 first:border-t-0 first:pt-2 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-8">
       <div>
-        <h2 className="text-[15px] font-semibold">{title}</h2>
-        {description && <p className="mt-1 text-[13px] leading-relaxed text-ink-faint">{description}</p>}
+        <h2 className="text-base font-semibold">{title}</h2>
+        {description && <p className="mt-1 text-sm leading-relaxed text-ink-faint">{description}</p>}
       </div>
       <div className="min-w-0">{children}</div>
     </section>

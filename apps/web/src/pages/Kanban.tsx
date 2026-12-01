@@ -99,7 +99,7 @@ function Column({ col, workflow, canWrite, dragging, onOpen, onMove, onAdd }: {
       className={cx('flex w-full shrink-0 flex-col gap-2 rounded-xl border p-1 md:w-[264px]', over ? 'border-ink bg-paper' : accepts ? 'border-ink/40 border-dashed' : 'border-transparent',
         dragging !== null && !accepts && 'opacity-60')}>
       <header className="flex items-center gap-2 px-1 pt-0.5">
-        <h2 className="text-[15px] font-semibold">{statusLabel(col.key, col.label)}</h2>
+        <h2 className="text-base font-semibold">{statusLabel(col.key, col.label)}</h2>
         <span className="meta">{col.tasks.length}</span>
       </header>
       <ul className="min-h-12 space-y-2" data-status={col.key}>
@@ -242,7 +242,7 @@ function Dispatch({ inst, board, onClose }: { inst: string; board: string; onClo
             return run.data ? <T k="Lancées : {count} (8 au plus)." vars={{ count }} /> : <T k="Hermes lancerait : {count} (8 au plus)." vars={{ count }} />;
           })()}</p>
           <ul className="space-y-1 text-sm">
-            {p.spawned.map((s) => <li key={s.taskId} className="flex gap-2"><span className="font-mono text-[12px] text-ink-faint">{s.taskId}</span>{s.assignee}</li>)}
+            {p.spawned.map((s) => <li key={s.taskId} className="flex gap-2"><span className="font-mono text-xs text-ink-faint">{s.taskId}</span>{s.assignee}</li>)}
           </ul>
           {p.skippedUnassigned.length > 0 && <p className="text-sm text-ink-soft">{plural(p.skippedUnassigned.length, '{n} tâche prête sans agent, laissée de côté.', '{n} tâches prêtes sans agent, laissées de côté.')}</p>}
           {!run.data && <p className="text-xs text-ink-faint">{t('Hermes répartit aussi tout seul chaque minute : d’ici votre confirmation, il peut en avoir lancé d’autres.')}</p>}
@@ -393,7 +393,7 @@ export function KanbanPage() {
               {missions.data!.map((m) => (
                 <button key={m.id} type="button" onClick={() => setMissionId(m.id)} data-mission={m.id}
                   className={cx(chipClass(false), 'max-w-72 gap-1.5', m.state === 'held' && 'border-accent/50', m.state === 'failed' && 'text-bad')}>
-                  <span className="truncate">{m.goal}</span><span className="shrink-0 text-[11px] opacity-70">{MISSION_STATE[m.state]}</span>
+                  <span className="truncate">{m.goal}</span><span className="shrink-0 text-xs opacity-70">{MISSION_STATE[m.state]}</span>
                 </button>
               ))}
             </div>
@@ -418,7 +418,7 @@ export function KanbanPage() {
                   {columns.map((c) => (
                     <button key={c.key} type="button" role="tab" aria-selected={c.key === shownCol?.key} onClick={() => setMobileCol(c.key)}
                       className={cx(chipClass(c.key === shownCol?.key), 'shrink-0 gap-1.5')}>
-                      {statusLabel(c.key, c.label)} <span className="font-mono text-[11px] opacity-70">{c.tasks.length}</span>
+                      {statusLabel(c.key, c.label)} <span className="font-mono text-xs opacity-70">{c.tasks.length}</span>
                     </button>
                   ))}
                 </div>

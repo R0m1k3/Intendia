@@ -77,7 +77,7 @@ export function AsideQuestion({ inst, slug, parentId, profile }: { inst: string;
   return (
     <div data-aside-question className="flex h-full flex-col">
       <div className="flex h-10 shrink-0 items-center gap-1 pl-4 pr-2">
-        <p className="flex-1 text-[12.5px] text-ink-faint">{t('À côté du fil, avec le même agent')}</p>
+        <p className="flex-1 text-sm text-ink-faint">{t('À côté du fil, avec le même agent')}</p>
         <Button variant="ghost" className="size-8 px-0" aria-label={t('Nouvelle question')} title={t('Nouvelle question')} onClick={() => void startNew()}>
           <Plus className="size-4" strokeWidth={1.5} />
         </Button>

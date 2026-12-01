@@ -62,7 +62,7 @@ function CatalogEntry({ e, inst, profile, can, onSaved }: { e: McpCatalogEntry; 
   return (
     <li className="space-y-2 px-4 py-3" data-mcp-catalog={e.name}>
       <div className="flex flex-wrap items-center gap-2">
-        <span className="font-mono text-[13px] font-medium">{e.name}</span>
+        <span className="font-mono text-sm font-medium">{e.name}</span>
         <Tag>{e.auth === 'oauth' ? 'OAuth' : e.auth === 'none' ? t('sans compte') : e.auth}</Tag>
         {e.installed && <Tag className="bg-ok-soft text-ok">{e.enabled ? t('installé') : t('installé, désactivé')}</Tag>}
         <span className="flex-1" />
@@ -77,15 +77,15 @@ function CatalogEntry({ e, inst, profile, can, onSaved }: { e: McpCatalogEntry; 
           </Button>
         )}
       </div>
-      {e.description && <p className="text-[13px] text-ink-soft">{e.description}</p>}
-      {where && <p className="break-all font-mono text-[11.5px] text-ink-faint">{where}{e.needsInstall ? ` · ${t('dépôt cloné et construit par Hermes')}` : ''}</p>}
+      {e.description && <p className="text-sm text-ink-soft">{e.description}</p>}
+      {where && <p className="break-all font-mono text-xs text-ink-faint">{where}{e.needsInstall ? ` · ${t('dépôt cloné et construit par Hermes')}` : ''}</p>}
       {open && (
         <form className="space-y-2.5 rounded-xl border border-line p-3" onSubmit={(ev) => { ev.preventDefault(); if (!missing.length) install.mutate(); }}>
           {e.requiredEnv.map((r) => (
             // biome-ignore lint/a11y/noLabelWithoutControl: the control is rendered by Input inside this label
             <label key={r.name} className="block space-y-1">
               <span className="block text-xs text-ink-soft"><span className="font-mono">{r.name}</span>{r.required ? '' : ` ${t('(facultatif)')}`}{r.prompt ? ` : ${r.prompt}` : ''}</span>
-              <Input type="password" autoComplete="off" className="font-mono text-[12.5px]" value={env[r.name] ?? ''} aria-label={r.name}
+              <Input type="password" autoComplete="off" className="font-mono text-sm" value={env[r.name] ?? ''} aria-label={r.name}
                 onChange={(ev) => setEnv((o) => ({ ...o, [r.name]: ev.target.value }))} />
             </label>
           ))}

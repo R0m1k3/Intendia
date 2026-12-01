@@ -65,7 +65,7 @@ export function LearnedDetail({ inst, profile, skill, overview, skillLink, entry
           ...(skill.pinned ? [{ label: t('Épinglé'), value: t('oui : le curateur ne l’archive pas') }] : []),
         ]} />
         <section aria-label={t('Lié à')}>
-          <h3 className="text-[15px] font-semibold">{t('Lié à')}</h3>
+          <h3 className="text-base font-semibold">{t('Lié à')}</h3>
           {skill.related.length ? (
             <p className="mt-2 flex flex-wrap gap-1.5">
               {skill.related.map((r) => <Link key={r} {...skillLink(r)} className={linkClass}><Tag className="font-mono">{r}</Tag></Link>)}
@@ -73,12 +73,12 @@ export function LearnedDetail({ inst, profile, skill, overview, skillLink, entry
           ) : <p className="mt-1 text-sm text-ink-faint">{t('Aucun autre skill appris')}</p>}
         </section>
         <section aria-label={t('Souvenirs proches')}>
-          <h3 className="text-[15px] font-semibold">{t('Souvenirs proches')}</h3>
+          <h3 className="text-base font-semibold">{t('Souvenirs proches')}</h3>
           {near.length ? (
             <ul className="mt-2 space-y-1.5">
               {near.map((e) => (
                 <li key={e.id}>
-                  <Link {...entryLink(e.id)} className="block rounded-[10px] bg-paper px-3.5 py-2.5 text-sm transition-colors hover:bg-raised">{e.title || t('(sans titre)')}</Link>
+                  <Link {...entryLink(e.id)} className="block rounded-md bg-paper px-3.5 py-2.5 text-sm transition-colors hover:bg-raised">{e.title || t('(sans titre)')}</Link>
                 </li>
               ))}
             </ul>

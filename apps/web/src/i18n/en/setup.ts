@@ -112,7 +112,7 @@ export default {
   'L’agent a besoin d’un abonnement ou d’une clé d’API pour répondre. Les clés restent dans Hermes.': 'The agent needs a subscription or an API key to answer. Keys stay in Hermes.',
   'Ce changement compte après un redémarrage de la passerelle (Configuration de l’instance).': 'This change applies after a gateway restart (instance Configuration).',
   'Votre premier agent': 'Your first agent',
-  'Hermes a déjà un agent principal. Donnez-lui une couleur et un premier dossier : ses sessions y rangent leurs fichiers.': 'Hermes already has a main agent. Give it a colour and a first folder: its sessions keep their files there.',
+  'Hermes a déjà un agent principal. Donnez-lui un premier dossier : ses sessions y rangent leurs fichiers.': 'Hermes already has a main agent. Give it a first folder: its sessions keep their files there.',
   'Créer un autre agent…': 'Create another agent…',
   // Setup page
   'Les deux mots de passe diffèrent': 'The two passwords differ',

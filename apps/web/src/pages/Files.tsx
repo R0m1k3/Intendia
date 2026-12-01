@@ -105,7 +105,7 @@ export function FilesPage() {
           <div className="flex items-center gap-2">
             {repo !== null && (
               <Link to="/w/$slug/git" params={{ slug }} search={{ repo }}
-                className="inline-flex h-[34px] items-center gap-2 rounded-lg border border-line bg-sheet px-3.5 text-[13.5px] font-medium text-ink transition-colors hover:bg-paper"
+                className="inline-flex h-[34px] items-center gap-2 rounded-lg border border-line bg-sheet px-3.5 text-sm font-medium text-ink transition-colors hover:bg-paper"
                 title={t('Dépôt git {repo}', { repo: repo || slug })}>
                 <GitBranch className="size-4" strokeWidth={1.5} />Git
               </Link>
@@ -114,7 +114,7 @@ export function FilesPage() {
             <Menu
               title={t('Nouveau')} align="end"
               trigger={<><Plus className="size-4" strokeWidth={1.5} />{t('Nouveau')}</>}
-              triggerClass="inline-flex h-[34px] items-center gap-2 rounded-lg border border-line bg-sheet px-3.5 text-[13.5px] font-medium text-ink transition-colors hover:bg-paper"
+              triggerClass="inline-flex h-[34px] items-center gap-2 rounded-lg border border-line bg-sheet px-3.5 text-sm font-medium text-ink transition-colors hover:bg-paper"
               items={[
                 { label: t('Fichier'), icon: <File className="size-4" strokeWidth={1.5} />, onSelect: () => void create('file') },
                 { label: t('Dossier'), icon: <Folder className="size-4" strokeWidth={1.5} />, onSelect: () => void create('dir') },
@@ -132,7 +132,7 @@ export function FilesPage() {
             className="overflow-hidden"
             bodyClassName="border-t border-line/70"
             title={
-              <nav aria-label={t('Dossier')} className="flex min-w-0 flex-wrap items-center gap-1 font-mono text-[13px] font-normal">
+              <nav aria-label={t('Dossier')} className="flex min-w-0 flex-wrap items-center gap-1 font-mono text-sm font-normal">
                 <Link to="/w/$slug" params={{ slug }} className="text-ink-faint hover:text-ink">{slug}</Link>
                 <ChevronRight className="size-3.5 text-ink-faint" strokeWidth={1.5} />
                 <button type="button" onClick={() => void go({})} className={cx(crumbs.length ? 'text-ink-faint hover:text-ink' : 'text-ink')}>{t('fichiers')}</button>

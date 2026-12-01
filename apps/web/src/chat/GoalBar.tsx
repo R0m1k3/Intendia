@@ -74,11 +74,11 @@ export function GoalBar({ inst, sessionId, sessionLastRunId, goal, onEdit }: {
     : goal.spent.pending ? t('coût en cours de comptage') : null;
   return (
     <div className="mb-2" data-goal-bar data-goal-status={goal.status}>
-      <div className={cx('flex items-center gap-2 rounded-xl border px-3 py-1.5 text-[13px]', done ? 'border-line bg-sheet' : 'border-accent/40 bg-accent-soft/40')}>
+      <div className={cx('flex items-center gap-2 rounded-xl border px-3 py-1.5 text-sm', done ? 'border-line bg-sheet' : 'border-accent/40 bg-accent-soft/40')}>
         <Target className={cx('size-4 shrink-0', done ? 'text-ink-faint' : 'text-accent-ink')} strokeWidth={1.75} />
         <div className="min-w-0 flex-1">
           <div className="truncate font-medium" title={goal.text}>{goal.text}</div>
-          <div className="flex flex-wrap gap-x-2 text-[12px] text-ink-soft">
+          <div className="flex flex-wrap gap-x-2 text-xs text-ink-soft">
             <span data-goal-line>{goalLine(goal)}</span>
             <span data-goal-count>{t('relance {n}/{max}', { n: goal.relaunches, max: goal.maxRelaunches })}</span>
             <span data-goal-cost title={t('Contrôlé entre les tours, avec un tour de retard possible')}>{costLine(goal)}</span>
@@ -90,7 +90,7 @@ export function GoalBar({ inst, sessionId, sessionLastRunId, goal, onEdit }: {
         {goal.status === 'paused' && (
           <button
             type="button" disabled={busy} onClick={() => void act(() => api.resumeGoal(inst, sessionId))}
-            className="flex h-7 items-center gap-1 rounded-md px-2 text-[12.5px] font-medium text-accent-ink hover:bg-raised disabled:opacity-40"
+            className="flex h-7 items-center gap-1 rounded-md px-2 text-sm font-medium text-accent-ink hover:bg-raised disabled:opacity-40"
           >
             <Play className="size-3.5" strokeWidth={1.75} />{goal.reason === 'click' ? t('Continuer') : t('Reprendre')}
           </button>

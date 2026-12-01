@@ -21,7 +21,7 @@ export function FinishedList({ runs, instanceLabel }: { runs: FinishedRun[]; ins
               <Link to="/w/$slug/s/$sessionId" params={{ slug: r.workspace, sessionId: r.sessionId }} className="font-medium hover:text-accent-ink">
                 {r.title || t('Session sans titre')}
               </Link>
-              <p className="text-[13px] text-ink-faint">
+              <p className="text-sm text-ink-faint">
                 {r.workspaceName}{label ? ` · ${label}` : ''} · {timeAgo(r.endedAt)}
                 {length ? ` · ${length}` : ''}{r.costUsd !== null && r.costUsd > 0 ? ` · ${formatCost(r.costUsd)}` : ''}
               </p>

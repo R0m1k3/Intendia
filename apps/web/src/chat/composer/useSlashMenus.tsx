@@ -117,7 +117,7 @@ export function SlashMenuLists({ menus }: { menus: Pick<SlashMenus, 'uid' | 'men
             <li key={name} id={`${uid}-skill-${i}`} role="option" aria-selected={name === pickedSkill}
               onMouseDown={(e) => { e.preventDefault(); addSkill(name); }}
               onMouseEnter={() => setPick(skillMenu.indexOf(name))}
-              className={cx('flex cursor-pointer items-baseline gap-2 rounded-md px-2 py-1.5 font-mono text-[13px]', name === pickedSkill && 'bg-raised')}>
+              className={cx('flex cursor-pointer items-baseline gap-2 rounded-md px-2 py-1.5 font-mono text-sm', name === pickedSkill && 'bg-raised')}>
               {name}
             </li>
           ))}
@@ -134,9 +134,9 @@ export function SlashMenuLists({ menus }: { menus: Pick<SlashMenus, 'uid' | 'men
               onMouseEnter={() => setPick(menu.indexOf(c))}
               title={c.disabled}
               className={cx('flex cursor-pointer items-baseline gap-2 rounded-md px-2 py-1.5 text-sm', c === picked && 'bg-raised', c.disabled && 'opacity-50')}>
-              <span className="font-mono text-[13px]">/{c.name}{c.args ? <span className="text-ink-faint"> {c.args}</span> : null}</span>
+              <span className="font-mono text-sm">/{c.name}{c.args ? <span className="text-ink-faint"> {c.args}</span> : null}</span>
               <span className="truncate text-ink-soft">{c.label}</span>
-              {c.disabled && <span className="ml-auto shrink-0 text-[11px] text-ink-faint">{c.disabled}</span>}
+              {c.disabled && <span className="ml-auto shrink-0 text-xs text-ink-faint">{c.disabled}</span>}
             </li>
           ))}
         </ul>

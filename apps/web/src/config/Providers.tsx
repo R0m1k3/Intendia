@@ -184,13 +184,13 @@ function AddEndpoint({ inst, profile, refresh }: { inst: string; profile: string
     <form className="space-y-2" onSubmit={(e) => { e.preventDefault(); if (ready) add.mutate(); }}>
       <div className="flex flex-wrap gap-2">
         <Input className="w-48" placeholder={t('Nom (ex. Ollama maison)')} maxLength={64} value={name} onChange={(e) => setName(e.target.value)} aria-label={t('Nom de l’endpoint')} />
-        <Input className="min-w-64 flex-1 font-mono text-[12.5px]" placeholder="http://127.0.0.1:11434/v1" maxLength={2048} value={baseUrl}
+        <Input className="min-w-64 flex-1 font-mono text-sm" placeholder="http://127.0.0.1:11434/v1" maxLength={2048} value={baseUrl}
           onChange={(e) => setBaseUrl(e.target.value)} aria-label={t('Adresse de l’endpoint')} />
       </div>
       <div className="flex flex-wrap gap-2">
-        <Input type="password" autoComplete="off" className="min-w-64 flex-1 font-mono text-[12.5px]" placeholder={t('Clé d’API (facultative)')} value={key}
+        <Input type="password" autoComplete="off" className="min-w-64 flex-1 font-mono text-sm" placeholder={t('Clé d’API (facultative)')} value={key}
           onChange={(e) => setKey(e.target.value)} aria-label={t('Clé d’API de l’endpoint')} />
-        <Input className="w-56 font-mono text-[12.5px]" placeholder={t('Modèle (facultatif)')} maxLength={200} value={model} onChange={(e) => setModel(e.target.value)} aria-label={t('Modèle')} />
+        <Input className="w-56 font-mono text-sm" placeholder={t('Modèle (facultatif)')} maxLength={200} value={model} onChange={(e) => setModel(e.target.value)} aria-label={t('Modèle')} />
       </div>
       <p className="text-xs text-ink-faint">{t('La clé est gardée dans une variable d’Hermes, jamais dans le fichier de configuration.')}</p>
       <div className="flex gap-2">

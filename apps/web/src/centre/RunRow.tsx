@@ -10,6 +10,7 @@ import { Button, ErrorText, Input, Mark, Tag, timeAgo } from '../components/ui';
 import { STEER_REFUSED } from './format';
 import { t } from '../i18n';
 import { T } from '../i18n/T';
+import { Lozenge } from '../components/marks';
 
 const ICON = 'size-4';
 
@@ -29,19 +30,19 @@ export function RunRow({ run, instanceLabel }: { run: ActiveRun; instanceLabel: 
   const canSteer = has('chat', 'steer') && run.status === 'running';
   return (
     <li className="flex flex-wrap items-center gap-x-3.5 gap-y-1 px-4 py-3 text-sm">
-      <Mark state="readonly" className={waiting ? undefined : 'animate-pulse'} />
+      {waiting ? <Lozenge /> : <Mark state="readonly" className="animate-pulse" />}
       <div className="min-w-0 flex-1">
         <Link to="/w/$slug/s/$sessionId" params={{ slug: run.workspace, sessionId: run.sessionId }} className="font-medium hover:text-accent-ink">
           {run.title || t('Session sans titre')}
         </Link>
-        <p className="text-[13px] text-ink-faint">
+        <p className="text-sm text-ink-faint">
           {run.workspaceName}{instanceLabel ? ` · ${instanceLabel}` : ''}{run.profile !== 'default' ? ` · ${run.profile}` : ''} · {timeAgo(run.lastActiveAt)}
         </p>
       </div>
-      <Tag className={waiting ? 'bg-warn-soft text-warn' : undefined}>{RUN_STATUS[run.status] ?? run.status}</Tag>
+      <Tag className={waiting ? 'bg-gold-soft text-gold-ink' : undefined}>{RUN_STATUS[run.status] ?? run.status}</Tag>
       {waiting ? (
         <Link to="/w/$slug/s/$sessionId" params={{ slug: run.workspace, sessionId: run.sessionId }}
-          className="inline-flex h-8 items-center gap-2 rounded-lg border border-accent-strong bg-accent px-3 text-[13px] font-medium text-on-accent transition-colors hover:bg-accent-strong">
+          className="inline-flex h-8 items-center gap-2 rounded-lg border border-accent-strong bg-accent px-3 text-sm font-medium text-on-accent transition-colors hover:bg-accent-strong">
           <MessageSquareReply className={ICON} strokeWidth={1.5} />{t('Répondre')}
         </Link>
       ) : (
@@ -79,8 +80,8 @@ function Steer({ run, onDone }: { run: ActiveRun; onDone: () => void }) {
           placeholder={t('Nouvelle consigne pour l’agent')} className="h-8 flex-1" disabled={send.isPending} />
         <Button type="submit" variant="primary" className="h-8" disabled={!text.trim() || send.isPending}>{t('Envoyer')}</Button>
       </div>
-      {note && <p role="status" className="text-[13px] text-ink-soft">{note}</p>}
-      {refused ? <p role="alert" className="text-[13px] text-bad">{STEER_REFUSED}</p> : <ErrorText error={send.error} />}
+      {note && <p role="status" className="text-sm text-ink-soft">{note}</p>}
+      {refused ? <p role="alert" className="text-sm text-bad">{STEER_REFUSED}</p> : <ErrorText error={send.error} />}
     </form>
   );
 }
@@ -103,7 +104,7 @@ export function WorkerRow({ worker, instanceLabel, onStopped }: { worker: Kanban
         <Link to="/i/$inst/kanban" params={{ inst: worker.instance }} search={{ board: worker.board, task: worker.taskId }} className="block truncate font-medium hover:text-accent-ink">
           {title}
         </Link>
-        <p className="text-[13px] text-ink-faint">
+        <p className="text-sm text-ink-faint">
           <T k="{agent} · tableau {board}" vars={{ agent: worker.assignee ?? t('agent inconnu'), board: <span className="font-mono">{worker.board}</span> }} />{instanceLabel ? ` · ${instanceLabel}` : ''}
           {worker.startedAt ? ` · ${timeAgo(worker.startedAt * 1000)}` : ''}
         </p>
@@ -126,7 +127,7 @@ export function SubagentsRow({ item, instanceLabel }: { item: WorkingSubagents; 
         <Link to="/w/$slug/s/$sessionId" params={{ slug: item.workspace, sessionId: item.sessionId }} className="font-medium hover:text-accent-ink">
           {item.title || t('Session sans titre')}
         </Link>
-        <p className="text-[13px] text-ink-faint">
+        <p className="text-sm text-ink-faint">
           {item.workspaceName}{instanceLabel ? ` · ${instanceLabel}` : ''}{item.profile !== 'default' ? ` · ${item.profile}` : ''}
           {item.since !== null ? ` · ${t('lancés {when}', { when: timeAgo(item.since * 1000) })}` : ''} · {t('l’agent reprendra à leur fin')}
         </p>

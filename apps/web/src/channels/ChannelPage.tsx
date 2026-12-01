@@ -73,7 +73,7 @@ export function ChannelPage() {
                 d.cost.usd > 0 ? `${d.cost.usd.toLocaleString(locale(), { style: 'currency', currency: 'USD', maximumFractionDigits: 2 })}` : null].filter(Boolean).join(' · ')}
             </p>
           </div>
-          <div className="flex -space-x-1.5">{d.members.map((m) => <span key={m.handle} title={`@${m.handle} · ${m.instanceLabel}`} className="rounded-[9px] ring-2 ring-sheet"><Face m={m} size={26} /></span>)}</div>
+          <div className="flex -space-x-1.5">{d.members.map((m) => <span key={m.handle} title={`@${m.handle} · ${m.instanceLabel}`} className="rounded-md ring-2 ring-sheet"><Face m={m} size={26} /></span>)}</div>
           <Menu title={t('Actions du canal')} align="end"
             triggerClass="flex size-8 items-center justify-center rounded-lg border border-line text-ink-soft hover:bg-raised"
             trigger={<><Ellipsis className="size-4" strokeWidth={1.5} /><span className="sr-only">{t('Actions du canal')}</span></>}
@@ -86,7 +86,7 @@ export function ChannelPage() {
       </header>
 
       <div className="mx-auto flex w-full max-w-[748px] flex-1 flex-col gap-5 px-4 py-7 md:px-6">
-        {d.channel.instructions && <p className="rounded-lg bg-paper px-3.5 py-2.5 text-[13px] text-ink-soft"><span className="font-medium text-ink">{t('Consignes')} · </span>{d.channel.instructions}</p>}
+        {d.channel.instructions && <p className="rounded-lg bg-paper px-3.5 py-2.5 text-sm text-ink-soft"><span className="font-medium text-ink">{t('Consignes')} · </span>{d.channel.instructions}</p>}
         {d.messages.length === 0 && (
           <p className="text-sm text-ink-faint">{t('Écrivez au canal : nommez un membre avec @nom, ou laissez le chef @{lead} répondre et répartir le travail.', { lead: d.channel.lead })}</p>
         )}
@@ -95,8 +95,8 @@ export function ChannelPage() {
           if (m.author === 'user') {
             return (
               <div key={m.seq} className="flex flex-col items-end" data-channel-user>
-                <p className="mb-1 text-[13px] font-semibold">{t('Vous')} <span className="meta font-normal">{time(m.at)}</span></p>
-                <div className="max-w-[85%] whitespace-pre-wrap rounded-2xl bg-accent-soft px-4 py-2.5 text-[15px]">{m.text}</div>
+                <p className="mb-1 text-sm font-semibold">{t('Vous')} <span className="meta font-normal">{time(m.at)}</span></p>
+                <div className="max-w-[85%] whitespace-pre-wrap rounded-md bg-bubble px-4 py-2.5 text-base text-on-iron">{m.text}</div>
               </div>
             );
           }
@@ -105,14 +105,14 @@ export function ChannelPage() {
             <div key={m.seq} className="flex gap-3" data-channel-agent={m.author}>
               {mem ? <Face m={mem} /> : <span className="size-7" />}
               <div className="min-w-0 flex-1">
-                <p className="mb-1 text-[13px] font-semibold">@{m.author} <span className="font-normal text-ink-faint">{mem && mem.instanceLabel}</span> <span className="meta font-normal">{time(m.at)}</span></p>
-                <div className="md text-[15px]"><Markdown remarkPlugins={[remarkGfm]}>{m.text}</Markdown></div>
+                <p className="mb-1 text-sm font-semibold">@{m.author} <span className="font-normal text-ink-faint">{mem && mem.instanceLabel}</span> <span className="meta font-normal">{time(m.at)}</span></p>
+                <div className="md text-base"><Markdown remarkPlugins={[remarkGfm]}>{m.text}</Markdown></div>
               </div>
             </div>
           );
         })}
         {running && (
-          <p className="flex items-center gap-2 text-[13px] text-ink-soft" data-channel-running>
+          <p className="flex items-center gap-2 text-sm text-ink-soft" data-channel-running>
             <Loader2 className="size-3.5 animate-spin" strokeWidth={2} />{t('@{handle} travaille…', { handle: running.handle })}
           </p>
         )}
@@ -134,7 +134,7 @@ export function ChannelPage() {
             <textarea ref={box} value={text} onChange={(e) => setText(e.target.value)} rows={1} aria-label={t('Message')}
               onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); submit(); } }}
               placeholder={t('Message au canal ; sans @nom, @{lead} répond', { lead: d.channel.lead })}
-              className="block max-h-60 min-h-9 w-full resize-none touch:min-h-11 bg-transparent px-1.5 py-1.5 text-[15px] placeholder:text-ink-faint focus:outline-none" />
+              className="block max-h-60 min-h-9 w-full resize-none touch:min-h-11 bg-transparent px-1.5 py-1.5 text-base placeholder:text-ink-faint focus:outline-none" />
             <button type="button" onClick={submit} disabled={!text.trim() || send.isPending} aria-label={t('Envoyer')}
               className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-accent text-on-accent transition-colors disabled:opacity-40">
               <ArrowUp className="size-4" strokeWidth={2} />
@@ -156,7 +156,7 @@ function Stopped({ turn, members, pending, onDecide }: {
   return (
     <div className="card border-warn/40 px-4 py-3" data-channel-stopped>
       <p className="text-sm font-medium">{t('Le tour de @{handle} s’est arrêté', { handle: turn.handle })}</p>
-      {turn.detail && <p className="mt-0.5 text-[13px] text-ink-soft">{turn.detail}</p>}
+      {turn.detail && <p className="mt-0.5 text-sm text-ink-soft">{turn.detail}</p>}
       <div className="mt-2.5 flex flex-wrap items-center gap-2">
         <Button variant="primary" disabled={pending} onClick={() => onDecide({ action: 'continue' })}>{t('Continuer')}</Button>
         {others.length > 0 && (

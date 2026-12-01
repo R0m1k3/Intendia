@@ -27,7 +27,7 @@ const OPTIONAL: OptionalOp[] = [
 /** Hermes' provenance of the skills written by the user or by the agent: the only ones edited and archived here. */
 const OWN = 'agent';
 const ICON = 'size-4';
-const SELECT = 'h-8 min-w-0 flex-1 rounded-lg border border-line bg-sheet px-2 text-[13px] transition-colors hover:border-ink-faint/60 focus:border-ink focus:outline-none';
+const SELECT = 'h-8 min-w-0 flex-1 rounded-lg border border-line bg-sheet px-2 text-sm transition-colors hover:border-ink-faint/60 focus:border-ink focus:outline-none';
 
 export interface SkillsSearch { profile?: string; skill?: string }
 
@@ -95,14 +95,14 @@ function ActionsStrip({ actions }: { actions: Actions }) {
   const done = Object.entries(actions.outcomes);
   if (!actions.pending.length && !done.length) return null;
   return (
-    <ul className="space-y-1.5 rounded-[10px] bg-paper px-4 py-3" aria-label={t('Actions')} role="status">
+    <ul className="space-y-1.5 rounded-md bg-paper px-4 py-3" aria-label={t('Actions')} role="status">
       {actions.pending.map((p) => (
-        <li key={p.action} className="flex items-center gap-2 font-mono text-[12px] text-ink-soft">
+        <li key={p.action} className="flex items-center gap-2 font-mono text-xs text-ink-soft">
           <Mark state="readonly" className="animate-pulse" />{t('{label} : en cours…', { label: p.label })}
         </li>
       ))}
       {done.map(([target, o]) => (
-        <li key={target} className={cx('flex items-center gap-2 font-mono text-[12px]', o.state === 'failed' ? 'text-bad' : 'text-ink-soft')}>
+        <li key={target} className={cx('flex items-center gap-2 font-mono text-xs', o.state === 'failed' ? 'text-bad' : 'text-ink-soft')}>
           <Mark state={o.state === 'done' ? 'full' : o.state === 'failed' ? 'unavailable' : 'readonly'} />
           <span className="min-w-0 flex-1">{o.text}</span>
           <button type="button" className="text-ink-faint hover:text-ink" aria-label={t('Masquer')} onClick={() => actions.dismiss(target)}>
@@ -143,14 +143,14 @@ function InstallPanel({ result, inst, profile, actions, onClose }: {
       {scan.isPending && !s ? <p className="text-ink-faint">{t('Scan de sécurité en cours…')}</p> : scan.error && !s ? <ErrorText error={scan.error} /> : s && v && (
         <div className="space-y-3">
           <p className={cx('flex items-center gap-2 font-medium', v.cls)}><v.icon className={ICON} strokeWidth={1.5} />{v.text}</p>
-          <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-[13px]">
+          <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm">
             <dt className="text-ink-faint">{t('Source')}</dt><dd>{result.source ?? '-'}{result.repo ? ` · ${result.repo}` : ''}</dd>
             <dt className="text-ink-faint">{t('Confiance')}</dt><dd>{s.trust ?? result.trust ?? '-'}</dd>
             <dt className="text-ink-faint">{t('Verdict')}</dt><dd>{s.verdict}{counts.length ? ` (${counts.map(([k, n]) => `${n} ${k}`).join(', ')})` : ''}</dd>
             {s.reason && <><dt className="text-ink-faint">{t('Raison')}</dt><dd>{s.reason}</dd></>}
           </dl>
           {s.findings.length > 0 && (
-            <ul className="max-h-40 space-y-1 overflow-auto font-mono text-[12px] text-ink-soft">
+            <ul className="max-h-40 space-y-1 overflow-auto font-mono text-xs text-ink-soft">
               {s.findings.map((f, i) => <li key={i}>{String(f.severity ?? '')} {String(f.message ?? f.description ?? f.rule ?? JSON.stringify(f))}</li>)}
             </ul>
           )}
@@ -252,7 +252,7 @@ function SkillDetail({ skill, inst, profile, can, actions }: {
       />
       <DetailBody className="gap-4">
         <div className="empty:hidden"><ErrorText error={toggle.error ?? uninstall.error ?? lock.error ?? archive.error} /></div>
-        {skill.description && <p className="text-[15px]">{skill.description}</p>}
+        {skill.description && <p className="text-base">{skill.description}</p>}
         {can('content') ? (
           <SkillContent inst={inst} profile={profile} name={skill.name} editable={own && can('putContent')} />
         ) : <p className="text-sm text-ink-faint">{t('Lecture du SKILL.md indisponible sur cette instance')}</p>}
@@ -279,8 +279,8 @@ function Toolsets({ inst, profile, onClose }: { inst: string; profile: string; o
                 <Mark state={ts.enabled ? 'full' : null} className="mt-1.5" />
                 <div className="min-w-0">
                   <p className="text-sm"><span className={ts.enabled ? 'font-medium text-ink' : 'text-ink-soft'}>{ts.label}</span>
-                    <span className="ml-2 font-mono text-[11px] text-ink-faint">{ts.name}{ts.configured === false ? ` · ${t('non configuré')}` : ''}</span></p>
-                  {ts.tools.length > 0 && <p className="mt-0.5 font-mono text-[11px] text-ink-faint">{ts.tools.join(' · ')}</p>}
+                    <span className="ml-2 font-mono text-xs text-ink-faint">{ts.name}{ts.configured === false ? ` · ${t('non configuré')}` : ''}</span></p>
+                  {ts.tools.length > 0 && <p className="mt-0.5 font-mono text-xs text-ink-faint">{ts.tools.join(' · ')}</p>}
                 </div>
               </li>
             ))}
@@ -313,7 +313,7 @@ function HubDetail({ result, inst, profile, canInstall, actions, onClose }: {
         )}
       />
       <DetailBody>
-        {result.description && <p className="text-[15px]">{result.description}</p>}
+        {result.description && <p className="text-base">{result.description}</p>}
         <Facts items={[
           { label: t('Source'), value: result.source ?? '-' },
           { label: t('Confiance'), value: result.trust ?? '-' },
@@ -477,7 +477,7 @@ function SkillsView({ inst, profile, picked }: { inst: string; profile: string; 
           {q && <ListLabel><T k="Résultats pour {q} · {official}" vars={{ q: <span className="font-mono">{q}</span>, official: <button type="button" className="underline underline-offset-2 hover:text-ink" onClick={() => { setQ(''); setHubText(''); setHubSel(null); }}>{t('catalogue officiel')}</button> }} /></ListLabel>}
           {!q && can('hubOfficial') && <ListLabel>{t('Catalogue officiel')}</ListLabel>}
           <ErrorText error={hub.error} />
-          {hub.data?.timedOut.length ? <p className="px-3.5 py-2 text-[13px] text-warn">{t('Sources sans réponse : {list}', { list: hub.data.timedOut.join(', ') })}</p> : null}
+          {hub.data?.timedOut.length ? <p className="px-3.5 py-2 text-sm text-warn">{t('Sources sans réponse : {list}', { list: hub.data.timedOut.join(', ') })}</p> : null}
           {hub.isFetching && !hub.data && (q ? <p className={note}>{t('Recherche dans le hub… (environ 10 secondes)')}</p> : <SkeletonList rows={4} />)}
           {hub.isSuccess && results.length === 0 && <p className={note}>{t('Aucun résultat')}</p>}
           <ul className="flex flex-col gap-0.5" aria-label={t('Hub')}>

@@ -76,7 +76,7 @@ function NodeRow({ node, level, now }: { node: SubagentNode; level: number; now:
   return (
     <li style={{ paddingLeft: `${level * 20}px` }}>
       <button type="button" disabled={!canOpen} onClick={() => setOpen((o) => !o)} aria-expanded={canOpen ? open : undefined}
-        className={cx('flex w-full items-center gap-2 rounded-md px-1.5 py-1 text-left font-mono text-[12px]', canOpen && 'hover:bg-raised')}>
+        className={cx('flex w-full items-center gap-2 rounded-md px-1.5 py-1 text-left text-xs', canOpen && 'hover:bg-raised')}>
         <ChevronRight className={cx('size-3.5 shrink-0 text-ink-faint transition-transform', open && 'rotate-90', !canOpen && 'invisible')} strokeWidth={1.5} />
         <Mark state={markOf(node.status)} className={running ? 'animate-pulse' : undefined} />
         <span className="min-w-0 flex-1 truncate text-ink-soft" title={node.goal}>{node.goal || t('Sous-agent')}</span>
@@ -88,8 +88,8 @@ function NodeRow({ node, level, now }: { node: SubagentNode; level: number; now:
         <p className="meta ml-[46px] pb-0.5" data-activity>{activityText(node.activity, now)}</p>
       )}
       {open && (
-        <div className="mb-1 ml-[46px] space-y-1 text-[12px]">
-          {details && <p className="font-mono text-ink-faint">{details}</p>}
+        <div className="mb-1 ml-[46px] space-y-1 text-xs">
+          {details && <p className="text-ink-faint">{details}</p>}
           {node.summary && <p className="whitespace-pre-wrap text-ink-soft">{node.summary}</p>}
         </div>
       )}

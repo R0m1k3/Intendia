@@ -47,7 +47,7 @@ export function Sheet({ title, onClose, children, footer, width = 'md:w-[520px]'
         role="dialog" aria-label={typeof title === 'string' ? title : undefined}
       >
         <header className="flex min-h-16 shrink-0 items-center justify-between gap-3 border-b border-line px-4 py-3">
-          <h2 className="min-w-0 text-[15px] font-medium">{title}</h2>
+          <h2 className="min-w-0 text-base font-medium">{title}</h2>
           <Button type="button" variant="ghost" className="size-8 shrink-0 px-0" onClick={requestClose} aria-label={t('Fermer')}>
             <X className="size-4" strokeWidth={1.5} />
           </Button>

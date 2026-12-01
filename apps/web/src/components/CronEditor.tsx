@@ -176,7 +176,7 @@ export function CronEditor({ instanceId, cron, offset, onClose, onSaved }: {
           </Field>
 
           <Row>
-            <span className="block text-[13px] font-medium">{t('Planning')}</span>
+            <span className="block text-sm font-medium">{t('Planning')}</span>
             <div className="flex flex-wrap items-center gap-2">
               <select value={form.kind} onChange={(e) => setForm(defaultForm(e.target.value as ScheduleForm['kind']))} className={SELECT} aria-label={t('Type de planning')}>
                 {FORM_KINDS.map((k) => <option key={k.kind} value={k.kind}>{k.label}</option>)}
@@ -189,7 +189,7 @@ export function CronEditor({ instanceId, cron, offset, onClose, onSaved }: {
                 <span className="text-ink-faint"> · {offset ? t('heure d’Hermes ({offset})', { offset }) : t('heure d’Hermes')}</span>
               )}
             </p>
-            {fieldError && <pre className="whitespace-pre-wrap rounded-lg bg-bad-soft/50 p-3 font-mono text-[11px] text-bad">{fieldError}</pre>}
+            {fieldError && <pre className="whitespace-pre-wrap rounded-lg bg-bad-soft/50 p-3 font-mono text-xs text-bad">{fieldError}</pre>}
             {form.kind === 'monthly' && form.day > 28 && <p className="text-xs text-ink-faint">{t('Les mois sans ce jour sont sautés')}</p>}
           </Row>
 

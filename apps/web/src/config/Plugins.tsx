@@ -52,7 +52,7 @@ export function ConfigPlugins({ inst, can, onVariable, onRestart }: {
   const bundled = list.filter((p) => p.source === 'bundled');
   return (
     <div className="space-y-4">
-      <p className="text-[13px] text-ink-soft">
+      <p className="text-sm text-ink-soft">
         {t('Les plugins sont communs à tous les agents de l’instance : chacun est du code Python chargé dans Hermes.')}
       </p>
       {jobId && <JobStrip job={job.data ?? null} error={job.error} onVariable={onVariable} onClose={running ? undefined : () => { setJobId(null); qc.setQueryData(['plugin-jobs', inst], null); }} />}
@@ -63,7 +63,7 @@ export function ConfigPlugins({ inst, can, onVariable, onRestart }: {
         {own.map((p) => <PluginRow key={p.name} p={p} inst={inst} can={can} update={updates.has(p.name)} onRestart={onRestart} />)}
         {bundled.length > 0 && (
           <details className="group" data-bundled>
-            <summary className="cursor-pointer px-5 py-3 text-[13px] text-ink-soft hover:text-ink">
+            <summary className="cursor-pointer px-5 py-3 text-sm text-ink-soft hover:text-ink">
               {plural(bundled.filter(isOn).length, 'Fournis avec Hermes ({total}, {n} activé)', 'Fournis avec Hermes ({total}, {n} activés)', { total: bundled.length })}
             </summary>
             <div className="divide-y divide-line/70 border-t border-line/70">
@@ -81,12 +81,12 @@ export function ConfigPlugins({ inst, can, onVariable, onRestart }: {
 }
 
 function JobStrip({ job, error, onVariable, onClose }: { job: PluginJob | null; error: unknown; onVariable: (k: string) => void; onClose?: () => void }) {
-  if (error) return <div className="rounded-[10px] bg-paper px-3.5 py-2.5"><ErrorText error={error} /></div>;
+  if (error) return <div className="rounded-md bg-paper px-3.5 py-2.5"><ErrorText error={error} /></div>;
   if (!job) return null;
   const r = job.result;
   const tone = job.state === 'failed' || r?.state === 'consent' ? 'bg-warn-soft text-warn' : job.state === 'running' ? 'bg-paper text-ink-soft' : 'bg-ok-soft text-ok';
   return (
-    <div role="status" data-plugin-job={job.state} className={cx('space-y-1.5 rounded-[10px] px-3.5 py-2.5 text-[13.5px]', tone)}>
+    <div role="status" data-plugin-job={job.state} className={cx('space-y-1.5 rounded-md px-3.5 py-2.5 text-sm', tone)}>
       <div className="flex items-start gap-3">
         <p className="min-w-0 flex-1">
           {job.state === 'running' && <T k="Installation de {name}… Hermes clone le dépôt et installe ses dépendances : cela peut durer plusieurs minutes." vars={{ name: <span className="font-mono">{job.name}</span> }} />}
@@ -113,7 +113,7 @@ function JobStrip({ job, error, onVariable, onClose }: { job: PluginJob | null; 
           )),
         }} /></p>
       )}
-      {r && [...r.warnings, ...r.knownIssues].map((w) => <p key={w} className="text-[12.5px] opacity-90">{w}</p>)}
+      {r && [...r.warnings, ...r.knownIssues].map((w) => <p key={w} className="text-sm opacity-90">{w}</p>)}
     </div>
   );
 }
@@ -131,7 +131,7 @@ function PluginRow({ p, inst, can, update, onRestart }: { p: Plugin; inst: strin
   return (
     <div className="space-y-1.5 px-5 py-3.5" data-plugin={p.name}>
       <div className="flex flex-wrap items-center gap-2">
-        <span className="font-mono text-[13.5px] font-medium">{p.name}</span>
+        <span className="font-mono text-sm font-medium">{p.name}</span>
         {p.version && <span className="font-mono text-xs text-ink-faint">{p.version}</span>}
         {p.source && <Tag>{p.source === 'bundled' ? t('fourni') : p.source}</Tag>}
         <span className={cx('text-xs', isOn(p) ? 'text-ok' : 'text-ink-faint')} data-status>{STATUS_LABEL[p.status ?? ''] ?? p.status ?? '?'}</span>
@@ -154,7 +154,7 @@ function PluginRow({ p, inst, can, update, onRestart }: { p: Plugin; inst: strin
           </Button>
         )}
       </div>
-      {p.description && <p className="text-[13px] text-ink-soft">{p.description}</p>}
+      {p.description && <p className="text-sm text-ink-soft">{p.description}</p>}
       {update && <p className="text-xs text-ink-faint">{t('Une version plus récente est dans le catalogue : désinstallez puis réinstallez-le depuis le catalogue.')}</p>}
       {p.authRequired && p.authCommand && (
         <p className="text-xs text-ink-faint"><T k="Connexion à faire sur le serveur : {command}" vars={{ command: <code className="font-mono text-ink-soft">{p.authCommand}</code> }} /></p>
@@ -195,7 +195,7 @@ function Catalog({ data, error, pending, canInstall, busy, installError, onInsta
       </ul>
       {found.length > SHOWN && <p className="border-t border-line/70 px-5 py-3 text-xs text-ink-faint">{t('{n} autres : affinez la recherche.', { n: found.length - SHOWN })}</p>}
       {data && data.removed.length > 0 && (
-        <details className="border-t border-line/70 px-5 py-3 text-[13px] text-ink-soft" data-removed>
+        <details className="border-t border-line/70 px-5 py-3 text-sm text-ink-soft" data-removed>
           <summary className="cursor-pointer text-xs text-ink-faint">{t('Retirés du catalogue ({n})', { n: data.removed.length })}</summary>
           <ul className="mt-2 space-y-1">{data.removed.map((r) => <li key={r.name}><span className="font-mono">{r.name}</span>{r.reason ? ` : ${r.reason}` : ''}</li>)}</ul>
         </details>
@@ -209,7 +209,7 @@ function CatalogRow({ e, canInstall, busy, onInstall }: { e: PluginCatalogEntry;
   return (
     <li className="space-y-1.5 px-5 py-3.5" data-catalog={e.name}>
       <div className="flex flex-wrap items-center gap-2">
-        <span className="text-[13.5px] font-medium">{e.title}</span>
+        <span className="text-sm font-medium">{e.title}</span>
         {e.title !== e.name && <span className="font-mono text-xs text-ink-faint">{e.name}</span>}
         {e.tier && <Tag className={e.tier === 'official' ? 'bg-accent-soft text-accent-ink' : undefined}>{TIER_LABEL[e.tier] ?? e.tier}</Tag>}
         {e.maintainer && <span className="text-xs text-ink-faint">{t('par {name}', { name: e.maintainer })}</span>}
@@ -242,7 +242,7 @@ function CatalogRow({ e, canInstall, busy, onInstall }: { e: PluginCatalogEntry;
           </Button>
         )}
       </div>
-      {e.description && <p className="text-[13px] text-ink-soft">{e.description}</p>}
+      {e.description && <p className="text-sm text-ink-soft">{e.description}</p>}
       {(caps.length > 0 || e.requiresHermes) && (
         <p className="text-xs text-ink-faint">{[...caps, e.requiresHermes ? `Hermes ${e.requiresHermes}` : null].filter(Boolean).join(' · ')}</p>
       )}

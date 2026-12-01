@@ -82,7 +82,7 @@ function Browser({ inst, search, go }: { inst: string; search: InstanceFilesSear
         className="min-w-0 overflow-hidden"
         bodyClassName="border-t border-line/70"
         title={
-          <nav aria-label={t('Dossier')} className="flex min-w-0 flex-wrap items-center gap-1 font-mono text-[13px] font-normal">
+          <nav aria-label={t('Dossier')} className="flex min-w-0 flex-wrap items-center gap-1 font-mono text-sm font-normal">
             <button type="button" onClick={() => void go({})} className={cx(crumbs.length ? 'text-ink-faint hover:text-ink' : 'text-ink')}>{t('racine')}</button>
             {crumbs.map((c, i) => (
               <span key={i} className="flex items-center gap-1">
@@ -109,7 +109,7 @@ function Browser({ inst, search, go }: { inst: string; search: InstanceFilesSear
       >
         <div className="px-4 pt-3 empty:hidden"><ErrorText error={debounced ? found.error : tree.error} /></div>
         {wsSlug && (
-          <p className="flex flex-wrap items-center gap-x-2 gap-y-1 bg-paper px-4 py-2.5 text-[13px] text-ink-soft">
+          <p className="flex flex-wrap items-center gap-x-2 gap-y-1 bg-paper px-4 py-2.5 text-sm text-ink-soft">
             <T k="Dossier {slug} : pour déposer, renommer ou modifier, {link}" vars={{
               slug: <span className="font-mono">{wsSlug}</span>,
               link: <Link to="/w/$slug/fichiers" params={{ slug: wsSlug }} search={{ path: crumbs.slice(1).join('/') || undefined }} className="font-medium text-ink underline underline-offset-2">{t('ouvrez le dossier')}</Link>,
@@ -127,7 +127,7 @@ function Browser({ inst, search, go }: { inst: string; search: InstanceFilesSear
             <p className="mb-2 text-xs text-ink-faint">{t('Dossiers de cette instance')}</p>
             <div className="flex flex-wrap gap-2">
               {workspaces.map((e) => (
-                <Link key={e.path} to="/w/$slug/fichiers" params={{ slug: e.workspace! }} className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-line px-2.5 text-[13px] font-medium hover:bg-paper">
+                <Link key={e.path} to="/w/$slug/fichiers" params={{ slug: e.workspace! }} className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-line px-2.5 text-sm font-medium hover:bg-paper">
                   <FolderOpen className="size-4 text-ink-faint" strokeWidth={1.5} />{t('Ouvrir {name}', { name: e.name })}
                 </Link>
               ))}

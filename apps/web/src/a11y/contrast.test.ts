@@ -1,5 +1,5 @@
-// The palette of styles.css, light and dark: every pair used for a text reaches 4.5:1 (WCAG AA). The bright orange
-// `accent` does not on white (2.6:1): it is a background, never a text colour; orange text is `accent-ink`.
+// The palette of styles.css, light and dark: every pair used for a text reaches 4.5:1 (WCAG AA). The bright `gold`
+// does not on white: it is a fill (lozenge on iron, frames), never a text colour on white; gold text is `gold-ink`.
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -38,6 +38,9 @@ const PAIRS: [string, string[]][] = [
   ['ok', ['sheet', 'ok-soft']],
   ['warn', ['sheet', 'warn-soft']],
   ['bad', ['sheet', 'bad-soft']],
+  ['gold-ink', ['sheet', 'paper', 'gold-soft']],
+  ['on-iron', ['iron', 'iron-raised', 'bubble']],
+  ['on-iron-soft', ['iron', 'iron-raised']],
 ];
 
 describe.each([['light', light], ['dark', dark]] as const)('%s palette', (_name, palette) => {
@@ -48,9 +51,9 @@ describe.each([['light', light], ['dark', dark]] as const)('%s palette', (_name,
   });
 });
 
-it('knows why: the bright orange on white is far from 4.5:1', () => {
+it('knows why: the bright gold on white is far from 4.5:1', () => {
   expect(contrast('#ffffff', '#000000')).toBeCloseTo(21, 5);
-  expect(contrast(light.accent!, light.sheet!)).toBeLessThan(3);
+  expect(contrast(light.gold!, light.sheet!)).toBeLessThan(3);
 });
 
 // the initials of an agent on its colour: a drawing beside the agent's name (aria-hidden), held to the 3:1 of graphics

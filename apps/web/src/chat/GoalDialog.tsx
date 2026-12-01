@@ -63,7 +63,7 @@ export function GoalDialog({ initial, editing, autoApprove, onSubmit, onClose }:
         onMouseDown={(e) => e.stopPropagation()} onSubmit={(e) => { e.preventDefault(); void submit(); }}
         className="enter w-full max-w-[480px] rounded-xl border border-line bg-sheet p-5 shadow-[var(--shadow-card)]"
       >
-        <h2 className="text-[15px] font-semibold">{editing ? t('Modifier l’objectif') : t('Fixer un objectif')}</h2>
+        <h2 className="text-base font-semibold">{editing ? t('Modifier l’objectif') : t('Fixer un objectif')}</h2>
         <p className="mt-1 text-sm leading-relaxed text-ink-soft">
           {t('Après chaque tour, Intendia relance l’agent jusqu’à ce qu’il écrive « OBJECTIF ATTEINT », même onglet fermé. Votre propre message met l’objectif en pause.')}
         </p>
@@ -88,7 +88,7 @@ export function GoalDialog({ initial, editing, autoApprove, onSubmit, onClose }:
             <Input name="goal-budget" inputMode="decimal" value={budget} onChange={(e) => setBudget(e.target.value)} placeholder={t('aucun')} />
           </label>
         </div>
-        <p className="mt-1.5 text-[12px] leading-snug text-ink-faint">
+        <p className="mt-1.5 text-xs leading-snug text-ink-faint">
           {t('Le budget est contrôlé entre les tours, avec un tour de retard possible (Hermes compte le coût après coup).')}
         </p>
         <fieldset className="mt-3 flex flex-wrap gap-4 text-sm">
@@ -97,13 +97,13 @@ export function GoalDialog({ initial, editing, autoApprove, onSubmit, onClose }:
           <label className="flex items-center gap-2"><input type="radio" name="goal-mode" checked={mode === 'click'} onChange={() => setMode('click')} className="accent-accent" />{t('Après mon clic')}</label>
         </fieldset>
         {autoApprove && (
-          <p className="mt-3 rounded-lg bg-raised px-3 py-2 text-[12.5px] leading-snug text-ink-soft" data-goal-warning>
+          <p className="mt-3 rounded-lg bg-raised px-3 py-2 text-sm leading-snug text-ink-soft" data-goal-warning>
             {t('« Sans confirmation » est activé : les actions des relances seront approuvées sans vous. Un budget est obligatoire.')}
           </p>
         )}
         <div className="mt-3 empty:hidden"><ErrorText error={error} /></div>
         <div className="mt-5 flex flex-wrap items-center justify-end gap-2">
-          {why && <span className="mr-auto text-[12px] text-ink-faint">{why}</span>}
+          {why && <span className="mr-auto text-xs text-ink-faint">{why}</span>}
           <Button type="button" variant="ghost" onClick={onClose}>{t('Annuler')}</Button>
           <Button type="submit" variant="primary" disabled={Boolean(why) || busy}>{editing ? t('Enregistrer') : t('Démarrer')}</Button>
         </div>

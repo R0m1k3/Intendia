@@ -51,7 +51,7 @@ export function McpConnect({ inst, profile, name, onApproved }: { inst: string; 
         </Button>
       )}
       {waiting && started && (
-        <div className="flex flex-wrap items-center gap-2 text-[13px]">
+        <div className="flex flex-wrap items-center gap-2 text-sm">
           {authUrl ? (
             <a href={authUrl} target="_blank" rel="noreferrer" className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-accent-strong bg-accent px-3 font-medium text-on-accent hover:bg-accent-strong" data-authorize>
               <ExternalLink className={ICON} strokeWidth={1.5} />{t('Ouvrir la page d’autorisation')}

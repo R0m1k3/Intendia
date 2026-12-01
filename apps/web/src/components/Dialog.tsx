@@ -106,7 +106,7 @@ function DialogView({ req, done }: { req: Request; done: () => void }) {
         onSubmit={(e) => { e.preventDefault(); finish(true); }}
         className="enter w-full max-w-[440px] rounded-xl border border-line bg-sheet p-5 shadow-[var(--shadow-card)]"
       >
-        <h2 className="text-[15px] font-semibold">{title}</h2>
+        <h2 className="text-base font-semibold">{title}</h2>
         {message && <div className="mt-2 text-sm leading-relaxed text-ink-soft">{message}</div>}
         {req.kind === 'choice' && (
           <fieldset className="mt-4">

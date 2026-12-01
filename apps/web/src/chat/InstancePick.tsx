@@ -18,7 +18,7 @@ export function InstancePick({ value, instances, disabled, allowEmpty, onPick }:
   if (instances.length < 2) return null;
   return (
     <div data-instance-pick className="mx-auto inline-flex max-w-full flex-col items-center gap-2 rounded-xl border border-line bg-sheet px-4 py-3">
-      <p className="text-[12.5px] font-medium text-ink-soft">Instance</p>
+      <p className="text-sm font-medium text-ink-soft">Instance</p>
       <Chips
         label={t('Instance de la session')} value={value} disabled={disabled} className="justify-center"
         onChange={(id) => { if (id !== value) onPick(id); }}

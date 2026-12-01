@@ -105,7 +105,7 @@ function ProviderCard({ entry: e, info, inst, profile, can, refresh, onRestart, 
           </span>
         </div>
         {e.configured && (
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-ok-soft px-2 py-0.5 text-xs font-medium text-ok">
+          <span className="inline-flex items-center gap-1.5 rounded-md bg-ok-soft px-2 py-0.5 text-xs font-medium text-ok">
             <span aria-hidden className="size-1.5 rounded-full bg-dot-ok" />{t('Configuré')}
           </span>
         )}
@@ -139,8 +139,8 @@ function ProviderCard({ entry: e, info, inst, profile, can, refresh, onRestart, 
               <p>{t('Ce fournisseur ne prend pas une simple clé : renseignez ses variables.')}</p>
               <div className="mt-1 flex flex-wrap gap-2">
                 {e.setupEnv.map((v) => onVariable
-                  ? <Button key={v} variant="ghost" className="h-8 font-mono text-[12.5px]" onClick={() => onVariable(v)}>{v}</Button>
-                  : <code key={v} className="rounded-md bg-raised px-2 py-1 font-mono text-[12.5px]">{v}</code>)}
+                  ? <Button key={v} variant="ghost" className="h-8 font-mono text-sm" onClick={() => onVariable(v)}>{v}</Button>
+                  : <code key={v} className="rounded-md bg-raised px-2 py-1 font-mono text-sm">{v}</code>)}
               </div>
             </div>
           )}
@@ -169,7 +169,7 @@ function BaseUrl({ inst, profile, variable, set, refresh }: { inst: string; prof
         {set ? t('Adresse du serveur (enregistrée ; en saisir une autre pour la remplacer)') : t('Adresse du serveur')}
       </label>
       <div className="mt-1 flex flex-wrap gap-2">
-        <Input id={`base-${variable}`} className="min-w-64 flex-1 font-mono text-[12.5px]" placeholder="http://localhost:1234/v1" value={value}
+        <Input id={`base-${variable}`} className="min-w-64 flex-1 font-mono text-sm" placeholder="http://localhost:1234/v1" value={value}
           onChange={(ev) => setValue(ev.target.value)} />
         <Button type="submit" disabled={!/^https?:\/\/\S+$/.test(value.trim()) || save.isPending}>{save.isPending ? t('Enregistrement…') : t('Enregistrer')}</Button>
       </div>

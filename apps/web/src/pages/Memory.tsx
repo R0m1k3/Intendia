@@ -65,7 +65,7 @@ function MemoryView({ inst, profile, search }: { inst: string; profile: string; 
       <ErrorText error={q.error} onRetry={() => void q.refetch()} />
       {a.available && q.isPending && <SkeletonList rows={6} />}
       {data?.active && (
-        <p className="mx-1 mt-3 rounded-[10px] bg-paper px-3.5 py-2.5 text-[13px] text-ink-soft" data-provider>
+        <p className="mx-1 mt-3 rounded-md bg-paper px-3.5 py-2.5 text-sm text-ink-soft" data-provider>
           <T k="Mémoire externe active : {name}. Ses souvenirs restent chez ce fournisseur ; seuls les fichiers intégrés sont listés ici." vars={{ name: <span className="font-mono">{data.active}</span> }} />
         </p>
       )}

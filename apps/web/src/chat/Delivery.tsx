@@ -36,7 +36,7 @@ export function Delivery({ entry, clock, footers, summary }: {
   const [copied, setCopied] = useState(false);
   return (
     <div className="rounded-xl border border-line bg-raised/40 px-3 py-2.5" data-turn="delegation" data-key={entry.key}>
-      <div className="flex flex-wrap items-center gap-2 text-[13px]">
+      <div className="flex flex-wrap items-center gap-2 text-sm">
         <GitBranch className="size-3.5 text-ink-faint" strokeWidth={1.5} />
         <Mark state={markOfDelivery(entry.info)} />
         <span className="font-medium" data-delivery-summary>{entry.summary}</span>
@@ -46,7 +46,7 @@ export function Delivery({ entry, clock, footers, summary }: {
       </div>
       {open && (
         <div className="mt-2 space-y-1.5">
-          <pre className="max-h-[60vh] overflow-auto whitespace-pre-wrap break-words rounded-lg bg-sheet p-3 font-mono text-[12px] text-ink-soft" data-delivery-text>{entry.text}</pre>
+          <pre className="max-h-[60vh] overflow-auto whitespace-pre-wrap break-words rounded-lg bg-sheet p-3 font-mono text-xs text-ink-soft" data-delivery-text>{entry.text}</pre>
           <Button variant="ghost" className="h-7" onClick={() => void copyText(entry.text, t('Texte')).then(() => { setCopied(true); setTimeout(() => setCopied(false), 1500); })}>
             {copied ? <Check className="size-3.5" strokeWidth={1.5} /> : <Copy className="size-3.5" strokeWidth={1.5} />}{t('Copier le texte')}
           </Button>
