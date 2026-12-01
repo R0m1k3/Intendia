@@ -45,7 +45,7 @@ export function QueueList({ queue, running }: { queue: NonNullable<Parameters<ty
             );
           })}
         </ul>
-        <p className="mt-1 text-[11px] text-ink-faint">
+        <p className="mt-1 text-xs text-ink-faint">
           {queue.paused ? (
             <>
               {t('En pause : {why}', { why: queue.paused })} ·{' '}

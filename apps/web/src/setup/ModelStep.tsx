@@ -59,7 +59,7 @@ export function ModelStep() {
           : !m ? <ErrorText error={models.error} />
             : (
               <div className="space-y-5">
-                {m.main.model && <p className="text-sm" data-current-model><T k="Modèle actuel : {model} ({provider})" vars={{ model: <span className="font-mono text-[12.5px]">{m.main.model}</span>, provider: m.main.provider }} /></p>}
+                {m.main.model && <p className="text-sm" data-current-model><T k="Modèle actuel : {model} ({provider})" vars={{ model: <span className="font-mono text-sm">{m.main.model}</span>, provider: m.main.provider }} /></p>}
                 {!writable && <p className="text-sm text-ink-soft">{t('Changement de modèle indisponible sur cette instance.')}</p>}
                 {authed.length === 0 ? (
                   <p className="text-sm text-ink-soft" data-no-provider>{t('Aucun fournisseur n’est connecté : revenez à l’étape précédente, ou passez celle-ci.')}</p>
@@ -67,7 +67,7 @@ export function ModelStep() {
                   <div className="card space-y-4 p-5 md:p-6">
                     {authed.length > 1 && (
                       <label className="block max-w-xs">
-                        <span className="mb-1.5 block text-[13px] font-medium">{t('Fournisseur')}</span>
+                        <span className="mb-1.5 block text-sm font-medium">{t('Fournisseur')}</span>
                         <select className={`${SELECT} w-full`} value={provider} onChange={(e) => { setProvider(e.target.value); setConfirm(null); }} aria-label={t('Fournisseur connecté')}>
                           {authed.map((p) => <option key={p.slug} value={p.slug}>{p.name}</option>)}
                         </select>
@@ -75,12 +75,12 @@ export function ModelStep() {
                     )}
                     {!canRecommend ? null : rec.isPending ? <p className="text-sm text-ink-faint">{t('Hermes cherche un modèle…')}</p> : rec.data?.model ? (
                       <div className="flex flex-wrap items-center gap-3" data-recommended={rec.data.model}>
-                        <p className="min-w-0 flex-1 text-sm"><T k="Hermes propose {model}" vars={{ model: <span className="font-mono text-[12.5px]">{rec.data.model}</span> }} /></p>
+                        <p className="min-w-0 flex-1 text-sm"><T k="Hermes propose {model}" vars={{ model: <span className="font-mono text-sm">{rec.data.model}</span> }} /></p>
                         <Button variant="primary" disabled={!writable || set.isPending} onClick={() => use(provider, rec.data!.model!)}>{t('Utiliser ce modèle')}</Button>
                       </div>
                     ) : <p className="text-sm text-ink-soft">{t('Hermes n’a pas de modèle à proposer pour ce fournisseur : choisissez-en un.')}</p>}
                     {confirm && (
-                      <div className="flex flex-wrap items-center justify-between gap-3 rounded-[10px] bg-warn-soft px-3.5 py-2.5 text-[13.5px] text-warn">
+                      <div className="flex flex-wrap items-center justify-between gap-3 rounded-md bg-warn-soft px-3.5 py-2.5 text-sm text-warn">
                         <span>{confirm.message}</span>
                         <div className="flex gap-2">
                           <Button variant="ghost" onClick={() => setConfirm(null)}>{t('Annuler')}</Button>

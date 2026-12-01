@@ -28,7 +28,7 @@ export function ConfigMcp({ inst, profile, can, onSaved }: TabProps) {
         {can('mcpCatalog') && !catalog && <Button onClick={() => setCatalog(true)}><LibraryBig className={ICON} strokeWidth={1.5} />{t('Depuis le catalogue')}</Button>}
         <span className="flex-1" />
         <Link to="/i/$inst/suivi" params={{ inst }} search={{ tab: 'logs', file: 'mcp', profile: profile === 'default' ? undefined : profile }}
-          className="inline-flex h-9 items-center gap-1.5 text-[13px] text-ink-soft hover:text-ink">
+          className="inline-flex h-9 items-center gap-1.5 text-sm text-ink-soft hover:text-ink">
           <ScrollText className={ICON} strokeWidth={1.5} />{t('Journal MCP')}
         </Link>
       </div>
@@ -61,7 +61,7 @@ function McpRow({ s, inst, profile, can, onSaved, onTokenLeft }: {
       <div className="flex flex-wrap items-center gap-3">
         <Mark state={s.enabled ? 'full' : 'unavailable'} />
         <div className="min-w-0 flex-1">
-          <span className="block font-mono text-[12.5px]">{s.name}</span>
+          <span className="block font-mono text-sm">{s.name}</span>
           <span className="block break-all text-xs text-ink-faint">
             {s.url ?? [s.command, ...s.args].filter(Boolean).join(' ')}{s.transport ? ` · ${s.transport}` : ''}{s.auth ? ` · ${t('auth {mode}', { mode: s.auth })}` : ''}
             {managed ? ` · ${t('fourni par le plugin {plugin}', { plugin: s.plugin ?? '' })}` : ''}
@@ -114,7 +114,7 @@ function AddMcp({ inst, profile, existing, onSaved }: { inst: string; profile: s
   return (
     <form className="space-y-3 rounded-xl border border-line p-4" onSubmit={(e) => { e.preventDefault(); if (ready) add.mutate(); }}>
       <div className="flex flex-wrap gap-2">
-        <Input className="w-56 font-mono text-[12.5px]" placeholder={t('nom')} value={name} onChange={(e) => setName(e.target.value)} aria-label={t('Nom du serveur')} />
+        <Input className="w-56 font-mono text-sm" placeholder={t('nom')} value={name} onChange={(e) => setName(e.target.value)} aria-label={t('Nom du serveur')} />
         <select className={SELECT} value={kind} onChange={(e) => setKind(e.target.value as 'url' | 'command')} aria-label={t('Type')}>
           <option value="url">{t('Par URL (HTTP)')}</option>
           <option value="command">{t('Par commande (stdio)')}</option>
@@ -123,14 +123,14 @@ function AddMcp({ inst, profile, existing, onSaved }: { inst: string; profile: s
       {nameError && <p className="text-xs text-bad">{nameError}</p>}
       {kind === 'url' ? (
         <div className="flex flex-wrap gap-2">
-          <Input className="min-w-72 flex-1 font-mono text-[12.5px]" placeholder="https://…/mcp" value={url} onChange={(e) => setUrl(e.target.value)} aria-label="URL" />
-          <Input type="password" autoComplete="off" className="w-64 font-mono text-[12.5px]" placeholder={t('Jeton (facultatif)')} value={token}
+          <Input className="min-w-72 flex-1 font-mono text-sm" placeholder="https://…/mcp" value={url} onChange={(e) => setUrl(e.target.value)} aria-label="URL" />
+          <Input type="password" autoComplete="off" className="w-64 font-mono text-sm" placeholder={t('Jeton (facultatif)')} value={token}
             onChange={(e) => setToken(e.target.value)} aria-label={t('Jeton')} />
         </div>
       ) : (
         <div className="space-y-2">
-          <Input className="font-mono text-[12.5px]" placeholder="npx" value={command} onChange={(e) => setCommand(e.target.value)} aria-label={t('Commande')} />
-          <textarea rows={3} className="w-full rounded-lg border border-line bg-sheet px-3 py-2 font-mono text-[12.5px] focus:border-ink focus:outline-none"
+          <Input className="font-mono text-sm" placeholder="npx" value={command} onChange={(e) => setCommand(e.target.value)} aria-label={t('Commande')} />
+          <textarea rows={3} className="w-full rounded-lg border border-line bg-sheet px-3 py-2 font-mono text-sm focus:border-ink focus:outline-none"
             placeholder={t('un argument par ligne')} value={args} onChange={(e) => setArgs(e.target.value)} aria-label={t('Arguments')} />
         </div>
       )}

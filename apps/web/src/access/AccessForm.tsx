@@ -90,7 +90,7 @@ export function AccessForm({ inst, profile, replacing, initial, proposed = false
   return (
     <form onSubmit={(e) => void submit(e)} className="flex flex-col gap-4" autoComplete="off" data-access-form>
       {proposedHost && (
-        <div className="rounded-[10px] bg-warn-soft px-3.5 py-3 text-[13.5px] text-warn" data-proposed>
+        <div className="rounded-md bg-warn-soft px-3.5 py-3 text-sm text-warn" data-proposed>
           <p className="font-mono text-base font-semibold text-ink">{proposedHost}</p>
           <p className="mt-1 flex items-start gap-2">
             <ShieldAlert className="mt-0.5 size-4 shrink-0" strokeWidth={1.75} />
@@ -103,7 +103,7 @@ export function AccessForm({ inst, profile, replacing, initial, proposed = false
           items={(['login', 'payment', 'address'] as const).map((k) => ({ key: k, label: KIND_LABEL[k] }))} />
       )}
       {replacing && (
-        <p className="rounded-[10px] bg-raised px-3.5 py-2.5 text-[13px] text-ink-soft">
+        <p className="rounded-md bg-raised px-3.5 py-2.5 text-sm text-ink-soft">
           {kind === 'login'
             ? t('Le mot de passe actuel ne peut pas être affiché : saisissez-le à nouveau.')
             : t('Les valeurs actuelles ne peuvent pas être affichées : saisissez-les à nouveau.')}
@@ -132,7 +132,7 @@ export function AccessForm({ inst, profile, replacing, initial, proposed = false
         </div>
       ))}
       {errors && !FIELDS[kind].some((f) => f.name === errors.field) && errors.field !== 'identifierType' && (
-        <p className="text-[13px] text-bad" role="alert">{errors.message}</p>
+        <p className="text-sm text-bad" role="alert">{errors.message}</p>
       )}
       <div className="flex flex-wrap gap-2">
         <Button type="submit" variant="primary" disabled={empty.length > 0 || sending}>

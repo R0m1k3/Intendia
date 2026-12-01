@@ -114,7 +114,7 @@ export function Tile({ a, onRemove }: { a: Attachment; onRemove: () => void }) {
           {a.note ? <FolderArchive className="size-3.5 shrink-0" strokeWidth={1.5} /> : <FileText className="size-3.5 shrink-0" strokeWidth={1.5} />}
           <span className="min-w-0">
             <span className="block truncate">{a.name}</span>
-            {a.note && <span data-archive-note className="block truncate text-[11px] text-ink-faint">{a.note}</span>}
+            {a.note && <span data-archive-note className="block truncate text-xs text-ink-faint">{a.note}</span>}
           </span>
         </span>
       )}

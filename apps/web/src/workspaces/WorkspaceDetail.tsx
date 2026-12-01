@@ -104,7 +104,7 @@ export function WorkspaceDetail({ slug, instance, back }: { slug: string; instan
           <>
             <Button onClick={() => void rename()} disabled={!w || saveName.isPending}><Pencil className="size-4" strokeWidth={1.5} />{t('Renommer')}</Button>
             {canCopy && (
-              <label className="inline-flex h-[34px] cursor-pointer items-center gap-2 rounded-lg border border-line bg-sheet px-3.5 text-[13.5px] font-medium transition-colors hover:bg-paper">
+              <label className="inline-flex h-[34px] cursor-pointer items-center gap-2 rounded-lg border border-line bg-sheet px-3.5 text-sm font-medium transition-colors hover:bg-paper">
                 <Upload className="size-4" strokeWidth={1.5} />{t('Importer')}
                 <input
                   type="file" accept=".json,application/json" className="sr-only" aria-label={t('Importer une session (JSON)')} disabled={importFile.isPending}
@@ -127,10 +127,10 @@ export function WorkspaceDetail({ slug, instance, back }: { slug: string; instan
 
         <section aria-labelledby="ws-consignes">
           <div className="flex items-baseline gap-2">
-            <h3 id="ws-consignes" className="text-[15px] font-semibold">{t('Consignes du dossier')}</h3>
-            <span className="font-mono text-[11px] text-ink-faint">AGENTS.md</span>
+            <h3 id="ws-consignes" className="text-base font-semibold">{t('Consignes du dossier')}</h3>
+            <span className="font-mono text-xs text-ink-faint">AGENTS.md</span>
           </div>
-          <p className="mb-2 mt-0.5 text-[13px] text-ink-faint">{t('Envoyées à l’agent avec chaque message de ce dossier (4 premiers Kio)')}</p>
+          <p className="mb-2 mt-0.5 text-sm text-ink-faint">{t('Envoyées à l’agent avec chaque message de ce dossier (4 premiers Kio)')}</p>
           <form className="space-y-2" onSubmit={(e) => { e.preventDefault(); saveAgents.mutate(agentsValue); }}>
             <textarea
               value={agentsValue}
@@ -139,7 +139,7 @@ export function WorkspaceDetail({ slug, instance, back }: { slug: string; instan
               disabled={!agents.isSuccess}
               aria-label={t('Consignes du projet')}
               placeholder={t('Ex. Réponds en français, envoie les fichiers sur Telegram')}
-              className="w-full resize-y rounded-[10px] border border-line bg-sheet p-3 font-mono text-[13px] leading-relaxed placeholder:font-sans placeholder:text-ink-faint focus:border-ink focus:outline-none"
+              className="w-full resize-y rounded-md border border-line bg-sheet p-3 font-mono text-sm leading-relaxed placeholder:font-sans placeholder:text-ink-faint focus:border-ink focus:outline-none"
             />
             <ErrorText error={agents.error} onRetry={() => void agents.refetch()} />
             <ErrorText error={saveAgents.error} />
@@ -149,9 +149,9 @@ export function WorkspaceDetail({ slug, instance, back }: { slug: string; instan
 
         <section className="card overflow-hidden" aria-labelledby="ws-files">
           <div className="flex items-center gap-2 px-4 py-2.5">
-            <h3 id="ws-files" className="flex-1 text-[15px] font-semibold">{t('Fichiers')}</h3>
+            <h3 id="ws-files" className="flex-1 text-base font-semibold">{t('Fichiers')}</h3>
             <Link to="/w/$slug/fichiers" params={{ slug }}
-              className="inline-flex h-[34px] items-center gap-2 rounded-lg px-3 text-[13.5px] font-medium transition-colors hover:bg-raised">
+              className="inline-flex h-[34px] items-center gap-2 rounded-lg px-3 text-sm font-medium transition-colors hover:bg-raised">
               <FolderOpen className="size-4" strokeWidth={1.5} />{t('Parcourir')}
             </Link>
           </div>
@@ -164,7 +164,7 @@ export function WorkspaceDetail({ slug, instance, back }: { slug: string; instan
               <p className="px-4 py-3 text-sm text-ink-faint">{tree.isSuccess ? t('Aucun fichier pour l’instant') : t('Dossier injoignable')}</p>
             )}
             {files.length > ROWS && (
-              <Link to="/w/$slug/fichiers" params={{ slug }} className="block border-t border-line/70 px-4 py-2.5 text-[13px] text-ink-soft hover:bg-paper hover:text-ink">
+              <Link to="/w/$slug/fichiers" params={{ slug }} className="block border-t border-line/70 px-4 py-2.5 text-sm text-ink-soft hover:bg-paper hover:text-ink">
                 {plural(files.length - ROWS, '{n} autre élément', '{n} autres éléments')}
               </Link>
             )}
@@ -173,7 +173,7 @@ export function WorkspaceDetail({ slug, instance, back }: { slug: string; instan
 
         <section className="card overflow-hidden" aria-labelledby="ws-sessions">
           <div className="flex items-center gap-2 px-4 py-2.5">
-            <h3 id="ws-sessions" className="flex-1 text-[15px] font-semibold">{archived ? t('Sessions archivées') : t('Sessions')}</h3>
+            <h3 id="ws-sessions" className="flex-1 text-base font-semibold">{archived ? t('Sessions archivées') : t('Sessions')}</h3>
             <Button variant="ghost" className="h-8 text-xs" onClick={() => setArchived(!archived)}>{archived ? t('Sessions en cours') : t('Archivées')}</Button>
           </div>
           {sessions.isPending && <div className="border-t border-line/70"><SkeletonList rows={3} className="py-1" /></div>}

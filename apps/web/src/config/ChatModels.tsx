@@ -51,7 +51,7 @@ function ProviderBlock({ inst, profile, p, writable, onYaml }: { inst: string; p
   const found = q.trim() ? addChoices(p.models, p.declared, q) : [];
 
   return (
-    <div className="rounded-[10px] border border-line p-4" data-provider-models={p.slug}>
+    <div className="rounded-md border border-line p-4" data-provider-models={p.slug}>
       <div className="flex items-baseline justify-between gap-2">
         <h3 className="text-sm font-medium">{p.name}</h3>
         <span className="font-mono text-xs text-ink-faint">{p.slug}</span>
@@ -62,7 +62,7 @@ function ProviderBlock({ inst, profile, p, writable, onYaml }: { inst: string; p
           <ul className="mt-2 divide-y divide-line" data-declared>
             {p.declared.map((m) => (
               <li key={m} className="flex items-center gap-2 py-1.5" data-declared-model={m}>
-                <span className="min-w-0 flex-1 truncate font-mono text-[12.5px]">{m}</span>
+                <span className="min-w-0 flex-1 truncate font-mono text-sm">{m}</span>
                 {editable && (
                   <Button variant="ghost" className="h-7 px-1.5" disabled={busy} aria-label={t('Retirer {name}', { name: m })} title={t('Retirer')} onClick={() => change.mutate({ remove: m })}>
                     <X className={ICON} strokeWidth={1.5} />
@@ -84,7 +84,7 @@ function ProviderBlock({ inst, profile, p, writable, onYaml }: { inst: string; p
               {found.map((c) => (
                 <li key={`${c.typed ? 'typed:' : ''}${c.model}`}>
                   <button type="button" disabled={busy} onClick={() => change.mutate({ add: c.model })}
-                    className="flex w-full items-center gap-2 px-3 py-1.5 text-left font-mono text-[12.5px] hover:bg-raised focus:bg-raised focus:outline-none disabled:opacity-50">
+                    className="flex w-full items-center gap-2 px-3 py-1.5 text-left font-mono text-sm hover:bg-raised focus:bg-raised focus:outline-none disabled:opacity-50">
                     <Plus className="size-3.5 shrink-0 text-ink-faint" strokeWidth={1.5} />
                     <span className="min-w-0 truncate">{c.model}</span>
                     {c.typed && <span className="ml-auto shrink-0 font-sans text-xs text-ink-faint">{t('nom tapé')}</span>}

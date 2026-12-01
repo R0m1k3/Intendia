@@ -110,7 +110,7 @@ function AccessView({ inst, profile, search }: { inst: string; profile: string; 
         );
       })}
       {q.data && q.data.external > 0 && (
-        <p className="mx-1 mt-3 rounded-[10px] bg-paper px-3.5 py-2.5 text-[13px] text-ink-soft" data-external>
+        <p className="mx-1 mt-3 rounded-md bg-paper px-3.5 py-2.5 text-sm text-ink-soft" data-external>
           {plural(q.data.external, '{n} accès vient d’un gestionnaire externe (1Password / Bitwarden), non géré ici.', '{n} accès viennent d’un gestionnaire externe (1Password / Bitwarden), non gérés ici.')}
         </p>
       )}
@@ -118,7 +118,7 @@ function AccessView({ inst, profile, search }: { inst: string; profile: string; 
   );
 
   const banner = notice && (
-    <div className="mx-4 mt-5 flex flex-wrap items-center gap-3 rounded-[10px] bg-warn-soft px-3.5 py-3 text-[13.5px] text-warn md:mx-6" role="status" data-notice>
+    <div className="mx-4 mt-5 flex flex-wrap items-center gap-3 rounded-md bg-warn-soft px-3.5 py-3 text-sm text-warn md:mx-6" role="status" data-notice>
       <span className="flex-1">{notice.text}</span>
       {notice.oldId && (
         <Button variant="danger" onClick={() => {
@@ -135,7 +135,7 @@ function AccessView({ inst, profile, search }: { inst: string; profile: string; 
   } else if (available === undefined) {
     detail = (
       <div className="px-4 pt-5 md:px-6">
-        <div className="rounded-[10px] bg-raised px-3.5 py-3 text-[13.5px] text-ink-soft" data-compat-pending>
+        <div className="rounded-md bg-raised px-3.5 py-3 text-sm text-ink-soft" data-compat-pending>
           {t('Vérification de cette instance en cours')} <Link to="/etat" className="font-medium text-accent-ink hover:text-ink">{t('Page État')}</Link>
         </div>
       </div>
@@ -180,7 +180,7 @@ function AccessView({ inst, profile, search }: { inst: string; profile: string; 
             ] : []),
             { label: t('Ajouté'), value: item.createdAt ? new Date(item.createdAt).toLocaleString(locale()) : '—' },
           ]} />
-          <p className="text-[13px] text-ink-faint">
+          <p className="text-sm text-ink-faint">
             {item.kind === 'login'
               ? t('Le mot de passe est chiffré dans le coffre d’Hermes ; personne ne peut le relire, l’agent le remplit sans le voir. Pour le changer, utilisez Remplacer.')
               : t('Les valeurs sont chiffrées dans le coffre d’Hermes et ne sont remplies que sur ce site. Pour les changer, utilisez Remplacer.')}

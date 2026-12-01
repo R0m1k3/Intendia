@@ -28,7 +28,7 @@ export default function CsvView({ url, name, version }: { url: string; name: str
         {total > ROWS_MAX ? t('1 000 premières lignes sur {note}', { note }) : note}{wide ? t(' ; {n} premières colonnes', { n: COLS_MAX }) : ''}
       </p>
       <div className="overflow-auto p-4">
-        <table className="border-collapse text-[13px]">
+        <table className="border-collapse text-sm">
           {head && (
             <thead>
               <tr>{head.map((c, i) => <th key={i} className="sticky top-0 border border-line bg-paper px-2 py-1 text-left font-medium">{c}</th>)}</tr>

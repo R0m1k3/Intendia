@@ -56,7 +56,7 @@ export function ConfigYaml({ inst, profile, can, onSaved }: TabProps) {
   return (
     <div className="space-y-4">
       {conflict && (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-[10px] bg-warn-soft px-3.5 py-2.5 text-[13.5px] text-warn">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-md bg-warn-soft px-3.5 py-2.5 text-sm text-warn">
           <span>{t("La configuration a changé dans Hermes depuis l'affichage. Votre brouillon est gardé.")}</span>
           <Button onClick={() => void reload()}><RefreshCw className={ICON} strokeWidth={1.5} />{t('Recharger en gardant mes changements')}</Button>
         </div>

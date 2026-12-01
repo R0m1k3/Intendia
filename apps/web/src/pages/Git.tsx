@@ -35,7 +35,7 @@ function FileDiff({ slug, repo, file, version, onClose }: { slug: string; repo: 
   return (
     <div className="flex h-full flex-col">
       <div className="flex items-center gap-2 border-b border-line px-4 py-2.5">
-        <span className="min-w-0 flex-1 truncate font-mono text-[13px]">{file.path}</span>
+        <span className="min-w-0 flex-1 truncate font-mono text-sm">{file.path}</span>
         <button type="button" onClick={onClose} className="flex size-8 items-center justify-center rounded-lg text-ink-soft hover:bg-raised hover:text-ink" aria-label={t('Fermer le diff')}>
           <X className="size-4" strokeWidth={1.5} />
         </button>
@@ -47,7 +47,7 @@ function FileDiff({ slug, repo, file, version, onClose }: { slug: string; repo: 
           <p className="p-6 text-sm text-ink-faint">{t('Fichier sensible (identifiants) : diff non affiché.')}</p>
         ) : diffs.map((d) => (
           <section key={d.which} data-diff={d.which}>
-            {diffs.length > 1 && <h3 className="border-b border-line/70 bg-paper px-4 py-1.5 text-[12.5px] font-medium text-ink-faint">{d.title}</h3>}
+            {diffs.length > 1 && <h3 className="border-b border-line/70 bg-paper px-4 py-1.5 text-sm font-medium text-ink-faint">{d.title}</h3>}
             <DiffView url={gitDiffUrl(slug, repo, file.path, d.which)} version={version} />
           </section>
         ))}
@@ -130,7 +130,7 @@ export function GitPage() {
         action={
           <div className="flex items-center gap-2">
             <Link to="/w/$slug/fichiers" params={{ slug }} search={repo ? { path: repo } : {}}
-              className="inline-flex h-[34px] items-center rounded-lg border border-line bg-sheet px-3.5 text-[13.5px] font-medium text-ink transition-colors hover:bg-paper">
+              className="inline-flex h-[34px] items-center rounded-lg border border-line bg-sheet px-3.5 text-sm font-medium text-ink transition-colors hover:bg-paper">
               {t('Fichiers')}
             </Link>
             <Button onClick={refresh} disabled={status.isFetching}>
@@ -147,7 +147,7 @@ export function GitPage() {
           className="min-w-0 self-start overflow-hidden"
           bodyClassName="border-t border-line/70"
           title={
-            <span className="flex min-w-0 items-center gap-2 text-[14px]">
+            <span className="flex min-w-0 items-center gap-2 text-sm">
               <GitBranch className="size-4 shrink-0 text-ink-faint" strokeWidth={1.5} />
               <span className="truncate font-mono" data-branch>{st ? (st.detached ? t('HEAD détaché') : st.branch ?? '?') : name}</span>
               {st && has('git', 'switch') && (branches.data?.branches.length ?? 0) > 1 && (
@@ -158,7 +158,7 @@ export function GitPage() {
             </span>
           }
           action={st && (st.ahead > 0 || st.behind > 0) ? (
-            <span className="flex items-center gap-2 font-mono text-[12.5px] text-ink-soft" title={t('Depuis la dernière récupération (fetch)')}>
+            <span className="flex items-center gap-2 font-mono text-sm text-ink-soft" title={t('Depuis la dernière récupération (fetch)')}>
               {st.ahead > 0 && <span className="flex items-center"><ArrowUp className="size-3.5" strokeWidth={1.5} />{st.ahead}</span>}
               {st.behind > 0 && <span className="flex items-center"><ArrowDown className="size-3.5" strokeWidth={1.5} />{st.behind}</span>}
               <span className="font-sans text-ink-faint">{t('depuis la dernière récupération')}</span>

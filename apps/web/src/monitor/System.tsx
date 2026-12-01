@@ -11,8 +11,8 @@ function Gauge({ label, percent, detail }: { label: string; percent: number | nu
   return (
     <div className="card px-4 py-3">
       <div className="flex items-baseline justify-between gap-2">
-        <p className="text-[13px] text-ink-faint">{label}</p>
-        <p className="font-mono text-[18px] font-semibold">{formatPercent(percent)}</p>
+        <p className="text-sm text-ink-faint">{label}</p>
+        <p className="font-mono text-lg font-semibold">{formatPercent(percent)}</p>
       </div>
       <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-raised" role="meter" aria-label={label} aria-valuemin={0} aria-valuemax={100} aria-valuenow={p ?? undefined}>
         {p !== null && <div className="h-full rounded-full bg-ink-soft" style={{ width: `${p}%` }} />}
@@ -23,7 +23,7 @@ function Gauge({ label, percent, detail }: { label: string; percent: number | nu
 }
 
 function Row({ k, v }: { k: string; v: string | null }) {
-  return <div className="flex gap-3 px-4 py-2 text-sm"><dt className="w-44 shrink-0 text-ink-faint">{k}</dt><dd className="min-w-0 break-words font-mono text-[13px]">{v ?? '—'}</dd></div>;
+  return <div className="flex gap-3 px-4 py-2 text-sm"><dt className="w-44 shrink-0 text-ink-faint">{k}</dt><dd className="min-w-0 break-words font-mono text-sm">{v ?? '—'}</dd></div>;
 }
 
 function Body({ s }: { s: PublicSystemStats }) {

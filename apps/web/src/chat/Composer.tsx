@@ -196,7 +196,7 @@ export function Composer({
         </ul>
       )}
       {pastedText && files.some((a) => a.id === pastedText.id) && (
-        <p data-long-paste className="px-1.5 pb-1 text-[12px] text-ink-soft">
+        <p data-long-paste className="px-1.5 pb-1 text-xs text-ink-soft">
           {t('Texte collé joint en fichier ({n} caractères)', { n: pastedText.text.length.toLocaleString(locale()) })} ·{' '}
           <button type="button" onClick={unpaste} className="font-medium text-accent-ink hover:underline">{t('Remettre en texte')}</button>
         </p>
@@ -222,7 +222,7 @@ export function Composer({
       )}
       <SlashMenuLists menus={slash} />
       {failed.length > 0 && (
-        <p role="alert" className="px-1.5 pb-1 text-[12px] text-bad">
+        <p role="alert" className="px-1.5 pb-1 text-xs text-bad">
           {plural(failed.length, 'Pièce jointe non envoyée ({why}). Retirez-la pour envoyer le message.', '{n} pièces jointes non envoyées ({why}). Retirez-les pour envoyer le message.', { why: failed.map((a) => a.error ?? a.name).join(' ; ') })}
         </p>
       )}
@@ -245,9 +245,9 @@ export function Composer({
         placeholder={placeholder ?? t('Écrire à l’agent')}
         aria-label="Message"
         aria-controls={slash.listId} aria-activedescendant={slash.activeId}
-        className="block max-h-60 min-h-9 w-full resize-none touch:min-h-11 bg-transparent px-1.5 py-1.5 text-[15px] placeholder:text-ink-faint focus:outline-none"
+        className="block max-h-60 min-h-9 w-full resize-none touch:min-h-11 bg-transparent px-1.5 py-1.5 text-base placeholder:text-ink-faint focus:outline-none"
       />
-      {commandNote && <p role="status" data-command-note className="px-2 pb-1 text-[12px] text-ink-soft">{commandNote}</p>}
+      {commandNote && <p role="status" data-command-note className="px-2 pb-1 text-xs text-ink-soft">{commandNote}</p>}
       {/* sized by the composer, not the window: a Chat column can be narrow on a wide screen */}
       <div className="@container">
       <div className="flex flex-wrap items-center gap-1 @2xl:flex-nowrap">
@@ -273,7 +273,7 @@ export function Composer({
             filter={promptFilter} text={text} disabled={disabled} onInsert={insertText}
           />
         )}
-        <div className="min-w-0 flex-1 truncate px-1 text-[11px] text-ink-faint">{hint}</div>
+        <div className="min-w-0 flex-1 truncate px-1 text-xs text-ink-faint">{hint}</div>
         {/* narrow: the options get their own line above the buttons, the hint stays on the buttons' line */}
         <div data-composer-options className="order-first flex min-w-0 basis-full overflow-x-auto [scrollbar-width:none] @2xl:order-none @2xl:basis-auto @2xl:flex-none">{options}</div>
         {running && onSteer && (

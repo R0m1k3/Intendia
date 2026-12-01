@@ -15,7 +15,7 @@ import { Hint } from '../components/Hint';
 
 const CodeView = lazy(() => import('../files/CodeView'));
 const ICON = 'size-4';
-const BTN = 'inline-flex h-[34px] items-center gap-2 whitespace-nowrap rounded-lg border px-3.5 text-[13.5px] font-medium transition-colors';
+const BTN = 'inline-flex h-[34px] items-center gap-2 whitespace-nowrap rounded-lg border px-3.5 text-sm font-medium transition-colors';
 const LINK = `${BTN} border-line bg-sheet text-ink hover:bg-paper`;
 const DARK = `${BTN} border-ink bg-ink text-sheet hover:opacity-90`;
 
@@ -46,7 +46,7 @@ function Description({ inst, name, text, editable, canPropose }: { inst: string;
     return (
       <div className="space-y-2">
       <div className="flex items-start gap-3">
-        <p className={cx('min-w-0 flex-1 whitespace-pre-wrap text-[15px]', text ? 'text-ink' : 'text-ink-faint')}>{text || t('Pas de description')}</p>
+        <p className={cx('min-w-0 flex-1 whitespace-pre-wrap text-base', text ? 'text-ink' : 'text-ink-faint')}>{text || t('Pas de description')}</p>
         {canPropose && !text && (
           <Button variant="ghost" className="h-8 px-2" onClick={() => propose.mutate()} disabled={propose.isPending} title={t('Proposée par le modèle auxiliaire d’Hermes (jusqu’à une minute)')}>
             <Sparkles className={ICON} strokeWidth={1.5} />{propose.isPending ? t('Proposition…') : t('Proposer')}
@@ -58,7 +58,7 @@ function Description({ inst, name, text, editable, canPropose }: { inst: string;
           </Button>
         )}
       </div>
-      {none && <p className="text-[13px] text-ink-faint">{none}</p>}
+      {none && <p className="text-sm text-ink-faint">{none}</p>}
       <ErrorText error={propose.error} />
       </div>
     );
@@ -67,7 +67,7 @@ function Description({ inst, name, text, editable, canPropose }: { inst: string;
     <form className="space-y-3" onSubmit={(e) => { e.preventDefault(); save.mutate(draft); }}>
         {/* biome-ignore lint/a11y/noAutofocus: the field opens when the user chooses to edit the description */}
       <textarea value={draft} onChange={(e) => setDraft(e.target.value)} maxLength={1000} rows={4} autoFocus aria-label={t('Description')}
-        className="w-full rounded-[10px] border border-line bg-sheet px-3 py-2.5 text-sm transition-colors hover:border-ink-faint/60 focus:border-ink focus:outline-none" />
+        className="w-full rounded-md border border-line bg-sheet px-3 py-2.5 text-sm transition-colors hover:border-ink-faint/60 focus:border-ink focus:outline-none" />
       <ErrorText error={save.error} />
       <div className="flex items-center justify-end gap-2">
         <span className="meta mr-auto">{draft.length} / 1000</span>
@@ -108,7 +108,7 @@ function Soul({ inst, name, x, editable }: { inst: string; name: string; x: Agen
         <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} disabled={draft !== null}
           className="flex min-w-0 flex-1 items-center justify-between gap-3 text-left disabled:cursor-default">
           <span className="min-w-0">
-            <span className="font-mono text-[13.5px] font-medium">SOUL.md</span>
+            <span className="font-mono text-sm font-medium">SOUL.md</span>
             <span className="ml-3 text-xs text-ink-faint">{t('personnalité de l’agent ; les valeurs qui ressemblent à des secrets sont masquées')}</span>
           </span>
           <ChevronDown className={cx('size-4 shrink-0 text-ink-faint transition-transform', open && 'rotate-180')} strokeWidth={1.5} />
@@ -228,12 +228,12 @@ export function AgentDetail({ inst, name, instance, has, available, back }: {
       />
       <DetailBody>
         <ErrorText error={agent.error} onRetry={() => void agent.refetch()} />
-        {removed && <p role="status" className="rounded-[10px] bg-ok-soft px-4 py-3 text-[13.5px]">{removed}</p>}
+        {removed && <p role="status" className="rounded-md bg-ok-soft px-4 py-3 text-sm">{removed}</p>}
         {!x && !agent.error && <SkeletonLines rows={4} />}
         {x && !removed && (
           <>
             {!x.hasKey && instance && (
-              <div className="flex flex-wrap items-center gap-3 rounded-[10px] bg-warn-soft px-4 py-3 text-[13.5px] text-warn">
+              <div className="flex flex-wrap items-center gap-3 rounded-md bg-warn-soft px-4 py-3 text-sm text-warn">
                 <p className="min-w-0 flex-1">{canConnect
                   ? t('Intendia n’a pas encore de clé pour parler à cet agent. Il peut lui en créer une dans Hermes.')
                   : keyHint(name, instance.source)}</p>
@@ -246,7 +246,7 @@ export function AgentDetail({ inst, name, instance, has, available, back }: {
             )}
             <ErrorText error={connect.error} />
             {connect.data?.verified === false && (
-              <p role="status" className="rounded-[10px] bg-warn-soft px-4 py-3 text-[13.5px] text-warn">{t('Clé écrite, mais la passerelle de l’agent ne répond pas encore : démarrez-la ou redémarrez-la ci-dessous.')}</p>
+              <p role="status" className="rounded-md bg-warn-soft px-4 py-3 text-sm text-warn">{t('Clé écrite, mais la passerelle de l’agent ne répond pas encore : démarrez-la ou redémarrez-la ci-dessous.')}</p>
             )}
             <Facts items={[
               { label: t('Modèle'), mono: true, value: <AgentModel inst={inst} name={name} x={x} editable={has('agents', 'setModel')} /> },
@@ -261,22 +261,22 @@ export function AgentDetail({ inst, name, instance, has, available, back }: {
 
             {(has('config', 'gatewayStart') || has('config', 'gatewayStop') || has('config', 'restartGateway')) && (
               <section aria-labelledby="ag-gw">
-                <h3 id="ag-gw" className="flex items-center gap-1.5 text-[15px] font-semibold">{t('Passerelle')}<Hint id="passerelle" /></h3>
-                <p className="mb-2 mt-0.5 text-[13px] text-ink-faint">{t('Elle porte le chat, les runs et les planifications de cet agent')}</p>
+                <h3 id="ag-gw" className="flex items-center gap-1.5 text-base font-semibold">{t('Passerelle')}<Hint id="passerelle" /></h3>
+                <p className="mb-2 mt-0.5 text-sm text-ink-faint">{t('Elle porte le chat, les runs et les planifications de cet agent')}</p>
                 <Gateway inst={inst} profile={name} running={x.gatewayRunning}
                   can={{ start: has('config', 'gatewayStart'), stop: has('config', 'gatewayStop'), restart: has('config', 'restartGateway') }} />
               </section>
             )}
 
             <section aria-labelledby="ag-desc">
-              <h3 id="ag-desc" className="text-[15px] font-semibold">{t('Description')}</h3>
-              <p className="mb-2 mt-0.5 text-[13px] text-ink-faint">{t('La page Tâches s’en sert pour confier du travail à cet agent')}</p>
+              <h3 id="ag-desc" className="text-base font-semibold">{t('Description')}</h3>
+              <p className="mb-2 mt-0.5 text-sm text-ink-faint">{t('La page Tâches s’en sert pour confier du travail à cet agent')}</p>
               <Description inst={inst} name={name} text={x.description} editable={has('agents', 'setDescription')} canPropose={has('agents', 'describeAuto')} />
             </section>
 
             <section className="card overflow-hidden" aria-labelledby="ag-workers">
               <div className="flex items-center gap-2.5 px-4 py-3">
-                <h3 id="ag-workers" className="text-[15px] font-semibold">{t('Workers en cours')}</h3>
+                <h3 id="ag-workers" className="text-base font-semibold">{t('Workers en cours')}</h3>
                 <span className="meta">{x.activeWorkers.length}</span>
               </div>
               {x.activeWorkers.length ? (
@@ -287,7 +287,7 @@ export function AgentDetail({ inst, name, instance, has, available, back }: {
                       <Link to="/i/$inst/kanban" params={{ inst }} search={{ board: w.board, task: w.taskId }} className="min-w-0 flex-1 truncate hover:underline">
                         {w.taskTitle ?? w.taskId}
                       </Link>
-                      <span className="font-mono text-[11px] text-ink-faint">{w.board}</span>
+                      <span className="font-mono text-xs text-ink-faint">{w.board}</span>
                       {w.startedAt && <span className="text-xs text-ink-faint">{timeAgo(w.startedAt * 1000)}</span>}
                     </li>
                   ))}
@@ -305,7 +305,7 @@ export function AgentDetail({ inst, name, instance, has, available, back }: {
                   <Trash2 className={ICON} strokeWidth={1.5} />{remove.isPending ? t('Suppression…') : t('Supprimer l’agent')}
                 </Button>
                 {inUse ? (
-                  <p role="alert" className="rounded-[10px] bg-warn-soft px-3.5 py-2.5 text-[13px] text-warn">
+                  <p role="alert" className="rounded-md bg-warn-soft px-3.5 py-2.5 text-sm text-warn">
                     {t('Agent encore utilisé par Intendia : {what}. Changez leur agent d’abord.', { what: inUseText(inUse) })}
                   </p>
                 ) : <ErrorText error={remove.error} />}

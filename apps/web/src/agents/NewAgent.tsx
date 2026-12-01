@@ -5,9 +5,7 @@ import { confirmClose, useDirtyGuard } from '../components/dirty';
 import { Button, ErrorText, Field, Input } from '../components/ui';
 import { t } from '../i18n';
 import { Sheet } from '../kanban/Sheet';
-import { AGENT_COLORS } from '../sessions/agentTree';
 import { AgentModelPicker } from './AgentModel';
-import { AgentAvatar, ColorChoice, useAgentLooks } from './look';
 
 const SELECT = 'h-9 w-full rounded-lg border border-line bg-sheet px-2.5 text-sm transition-colors hover:border-ink-faint/60 focus:border-ink focus:outline-none';
 const NAME_RE = /^[a-z0-9][a-z0-9_-]{0,63}$/;
@@ -24,8 +22,6 @@ export function NewAgent({ inst, agents, onClose, onCreated }: {
   const [noSkills, setNoSkills] = useState(false);
   const [soul, setSoul] = useState('');
   const [model, setModel] = useState<{ model: string; provider: string } | null>(null);
-  const [color, setColor] = useState<number | null>(null);
-  const looks = useAgentLooks(inst);
   const create = useMutation({
     mutationFn: () => api.createAgent(inst, {
       name: name.trim(), description: description.trim() || undefined, cloneFrom: cloneFrom || undefined,
@@ -34,8 +30,6 @@ export function NewAgent({ inst, agents, onClose, onCreated }: {
     }),
     onSuccess: async (r) => {
       guard.release();
-      // the face is Intendia's: a failure there never hides the agent's creation
-      if (color !== null) await looks.set(r.name, color).catch(() => {});
       await qc.invalidateQueries({ queryKey: ['agents', inst] });
       await qc.invalidateQueries({ queryKey: ['profiles', inst] });
       onCreated(r.name, r.keySource, r.modelError, r.connectError ?? null);
@@ -54,12 +48,6 @@ export function NewAgent({ inst, agents, onClose, onCreated }: {
           <Field label={t('Nom')} hint={t('Minuscules, chiffres, - et _ ; c’est le nom du profil Hermes')}>
             <Input value={name} onChange={(e) => setName(e.target.value)} required maxLength={64} placeholder={t('recherche')} autoFocus
               aria-invalid={name !== '' && !nameOk} />
-          </Field>
-          <Field label={t('Couleur')} hint={t('Celle de son avatar dans Intendia')}>
-            <div className="flex items-center gap-3">
-              <AgentAvatar name={name.trim() || '?'} color={color !== null ? AGENT_COLORS[color] : undefined} size={32} />
-              <ColorChoice value={color} onPick={setColor} />
-            </div>
           </Field>
           <Field label={t('Description')} hint={t('Ce que fait cet agent ; la page Tâches s’en sert pour lui confier du travail')}>
             <textarea value={description} onChange={(e) => setDescription(e.target.value)} maxLength={1000} rows={4}
@@ -90,7 +78,7 @@ export function NewAgent({ inst, agents, onClose, onCreated }: {
           </Field>
           <Field label="SOUL.md" hint={cloneFrom ? t('Laissé vide : celui de {name}', { name: cloneFrom }) : t('Personnalité de l’agent ; laissé vide : celui d’Hermes')}>
             <textarea value={soul} onChange={(e) => setSoul(e.target.value)} maxLength={65536} rows={5}
-              className="w-full rounded-lg border border-line bg-sheet px-3 py-2 font-mono text-[13px] transition-colors placeholder:text-ink-faint hover:border-ink-faint/60 focus:border-ink focus:outline-none"
+              className="w-full rounded-lg border border-line bg-sheet px-3 py-2 font-mono text-sm transition-colors placeholder:text-ink-faint hover:border-ink-faint/60 focus:border-ink focus:outline-none"
               placeholder={t('Tu es un assistant de recherche. Réponds brièvement, avec tes sources.')} />
           </Field>
           <ErrorText error={create.error} />

@@ -31,10 +31,10 @@ export function ModuleNotice({ instanceId, module, title, required, optional, ex
   );
   const soft = a.available || a.onlyPending;
   if (soft && a.missing.length === 0) {
-    return pendingLine ? <div className="rounded-[10px] bg-raised px-3.5 py-3 text-[13.5px]">{pendingLine}</div> : null;
+    return pendingLine ? <div className="rounded-md bg-raised px-3.5 py-3 text-sm">{pendingLine}</div> : null;
   }
   return (
-    <div className={soft ? 'rounded-[10px] bg-warn-soft px-3.5 py-3 text-[13.5px] text-warn' : 'rounded-[10px] bg-bad-soft px-3.5 py-3 text-[13.5px] text-bad'}>
+    <div className={soft ? 'rounded-md bg-warn-soft px-3.5 py-3 text-sm text-warn' : 'rounded-md bg-bad-soft px-3.5 py-3 text-sm text-bad'}>
       <div className="flex items-center gap-2 font-medium">
         <Mark state={soft ? 'readonly' : 'unavailable'} />
         {soft ? t('Indisponible sur cette instance : {list}', { list: a.missing.join(', ').toLowerCase() }) : t('{title} est indisponible sur cette instance', { title })}

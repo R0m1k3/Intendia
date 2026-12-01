@@ -57,7 +57,7 @@ function VaultLinks({ tools }: { tools: ToolEntry[] }) {
           key={h.origin ?? ''} data-vault-link
           to="/i/$inst/acces" params={{ inst: vault.inst }}
           search={{ add: 'login', origin: h.origin ?? undefined, proposed: '1', profile: vault.profile === 'default' ? undefined : vault.profile }}
-          className="inline-flex w-fit items-center gap-2 rounded-md px-1.5 py-1 text-[13px] font-medium text-accent-ink hover:bg-raised hover:text-ink"
+          className="inline-flex w-fit items-center gap-2 rounded-md px-1.5 py-1 text-sm font-medium text-accent-ink hover:bg-raised hover:text-ink"
         >
           <KeyRound className="size-3.5" strokeWidth={1.75} />
           {h.origin ? t('Ajouter un accès pour {host}', { host: new URL(h.origin).host }) : t('Ajouter un accès')}
@@ -136,7 +136,7 @@ function Step({ e }: { e: ToolEntry }) {
         aria-expanded={hasResult ? open : undefined}
         className={cx('flex w-full min-w-0 items-center gap-2 rounded-md px-1.5 py-[3px] text-left font-mono text-xs', hasResult && 'hover:bg-raised')}
       >
-        {stamp && <span className="shrink-0 font-mono text-[11px] text-ink-faint" data-stamp>{stamp}</span>}
+        {stamp && <span className="shrink-0 font-mono text-xs text-ink-faint" data-stamp>{stamp}</span>}
         <StepIcon state={e.state} />
         <span className="shrink-0 font-mono text-ink">{e.tool}</span>
         <span className="min-w-0 truncate text-ink-faint">{e.preview}</span>
@@ -191,7 +191,7 @@ function PartBody({ p }: { p: Exclude<Part, { kind: 'steps' }> }) {
       return <>{splitArtifacts(p.text).map((x, i) => (x.kind === 'md' ? <Md key={i} text={x.text} /> : <Artifact key={i} path={x.path} />))}</>;
     case 'reasoning':
       return (
-        <details className="text-[13px] text-ink-faint">
+        <details className="text-sm text-ink-faint">
           <summary className="cursor-pointer select-none">{t('Raisonnement')}</summary>
           <p className="mt-2 whitespace-pre-wrap">{p.text}</p>
         </details>
@@ -255,7 +255,7 @@ export function Avatar({ name, agent }: { name: string; agent: boolean }) {
 /** Name of a turn and its time, beside the avatar. */
 function Who({ name, ts, extra, seconds = false }: { name: string; ts: number | null; extra?: string; seconds?: boolean }) {
   return (
-    <span className="flex min-w-0 items-baseline gap-1.5 text-[13.5px]">
+    <span className="flex min-w-0 items-baseline gap-1.5 text-sm">
       <span className="truncate font-semibold">{name}</span>
       {(ts !== null || extra) && <span className="shrink-0 meta">{[clock(ts, seconds), extra].filter(Boolean).join(' · ')}</span>}
     </span>
@@ -304,7 +304,7 @@ function UserMessage({ text }: { text: string }) {
   const split = useMemo(() => (paths?.mounts ? splitAttachments(text, paths.mounts) : { text, files: [] }), [text, paths?.mounts]);
   return (
     <>
-      {split.text && <p data-user-text className="text-[15px] leading-relaxed whitespace-pre-wrap [overflow-wrap:anywhere]">{split.text}</p>}
+      {split.text && <p data-user-text className="text-base leading-relaxed whitespace-pre-wrap [overflow-wrap:anywhere]">{split.text}</p>}
       {split.files.length > 0 && (
         <div className={cx('flex flex-wrap gap-2', split.text && 'mt-2')} data-joined>
           {split.files.map((f) => <Joined key={f} written={f} />)}
@@ -350,7 +350,7 @@ function EditMessage({ text, onCancel, onSend, busy }: { text: string; onCancel:
         }}
         className="w-full resize-y rounded-2xl border border-line bg-sheet px-4 py-2.5 text-sm outline-none focus:border-ink"
       />
-      <p className="mt-1 text-[11px] text-ink-faint">{t('La suite de la conversation sera retirée (Annuler pendant 10 s ; « Créer une branche » d’abord pour la garder).')}</p>
+      <p className="mt-1 text-xs text-ink-faint">{t('La suite de la conversation sera retirée (Annuler pendant 10 s ; « Créer une branche » d’abord pour la garder).')}</p>
       <div className="mt-2 flex justify-end gap-2">
         <Button variant="ghost" onClick={onCancel} disabled={busy}>{t('Annuler')}</Button>
         <Button onClick={() => onSend(value)} disabled={!ok || busy}>{t('Envoyer')}</Button>
@@ -384,7 +384,7 @@ const TurnView = memo(function TurnView({ turn, agent, rights, acts }: TurnProps
     const r = turn.entry.relaunch;
     return (
       <div className="flex flex-col items-center gap-1" data-turn="user" {...(r ? { 'data-relaunch': `${r.n}/${r.max}` } : { 'data-wake': '' })} data-key={turn.key}>
-        <div className="flex items-center gap-2 text-[12px] text-ink-faint" title={turn.entry.text}>
+        <div className="flex items-center gap-2 text-xs text-ink-faint" title={turn.entry.text}>
           <span className="h-px w-8 bg-line" />
           <span>{r ? t('Relance automatique {n}/{max}', { n: r.n, max: r.max }) : isExpiredWake(turn.entry.text) ? t('Reprise automatique · sous-agents plus attendus') : t('Reprise automatique · sous-agents terminés')}</span>
           <span className="h-px w-8 bg-line" />
@@ -410,10 +410,10 @@ const TurnView = memo(function TurnView({ turn, agent, rights, acts }: TurnProps
           {/* min-h: the height of the edit button, so the thread does not move when it comes and goes with a run */}
           <div className="flex min-h-7 min-w-0 items-center gap-1.5">
             {editable && <TurnButton label={t('Modifier le message')} onClick={() => setEditing(true)} disabled={rights?.busy}><Pencil className="size-3.5" strokeWidth={1.5} /></TurnButton>}
-            {turn.entry.steer && <span data-steer className="text-[11.5px] font-medium text-accent-ink" title={t('Donné à l’agent pendant son travail, après ses outils en cours')}>{t('Réorientation')}</span>}
+            {turn.entry.steer && <span data-steer className="text-xs font-medium text-accent-ink" title={t('Donné à l’agent pendant son travail, après ses outils en cours')}>{t('Réorientation')}</span>}
             <Who name={USER} ts={turn.entry.ts} seconds={Boolean(times)} />
           </div>
-          <div className="mt-1 min-w-0 max-w-full rounded-2xl rounded-br-md bg-accent-soft px-4 py-2.5"><UserMessage text={turn.entry.text} /></div>
+          <div className="mt-1 min-w-0 max-w-full rounded-md bg-iron px-4 py-2.5 text-on-iron"><UserMessage text={turn.entry.text} /></div>
           {turn.footers.length > 0 && <div className="mt-1 flex flex-col items-end">{turn.footers.map((r) => <RunFooter key={r.runId} r={r} />)}</div>}
         </div>
       </div>
@@ -422,7 +422,7 @@ const TurnView = memo(function TurnView({ turn, agent, rights, acts }: TurnProps
   return (
     <div data-turn="agent" data-key={turn.key} className="group rounded-lg">
       <AgentHeader ts={turn.ts} name={agent} />
-      <div className={cx('mt-1.5 space-y-2.5 text-[15px]', AGENT_INDENT)}>
+      <div className={cx('mt-1.5 space-y-2.5 text-base', AGENT_INDENT)}>
         {turn.parts.map((p) => <PartView key={p.key} p={p} />)}
         {(turn.footers.length > 0 || (turn.text && !turn.streaming) || rights) && (
           <div className="space-y-0.5">

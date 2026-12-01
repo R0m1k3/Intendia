@@ -59,7 +59,7 @@ export function GitFiles({ files, selected, onSelect, actions }: {
     <div data-git-files>
       {ORDER.filter((k) => groups[k].length).map((k) => (
         <section key={k} data-group={k} className="border-t border-line/70 first:border-t-0">
-          <h3 className="flex items-center justify-between gap-2 px-4 pb-1 pt-3 text-[12.5px] font-medium text-ink-faint">
+          <h3 className="flex items-center justify-between gap-2 px-4 pb-1 pt-3 text-sm font-medium text-ink-faint">
             <span>{TITLES[k]} <span className="font-mono">{groups[k].length}</span></span>
             {a && k === 'staged' && a.canUnstage && (
               <button type="button" disabled={a.busy} onClick={a.onUnstageAll} className="rounded px-1.5 py-0.5 hover:bg-raised hover:text-ink disabled:opacity-50">{t('Tout désindexer')}</button>
@@ -81,13 +81,13 @@ export function GitFiles({ files, selected, onSelect, actions }: {
                   </span>
                 )}
                 <button type="button" onClick={() => onSelect(f)} data-path={f.path}
-                  className={cx('flex min-w-0 flex-1 items-center gap-2.5 py-1.5 text-left text-[13.5px]', !a && 'pl-2')}>
-                  <span title={LETTER[f.status] ?? f.status} className={cx('w-4 shrink-0 text-center font-mono text-[12px]',
+                  className={cx('flex min-w-0 flex-1 items-center gap-2.5 py-1.5 text-left text-sm', !a && 'pl-2')}>
+                  <span title={LETTER[f.status] ?? f.status} className={cx('w-4 shrink-0 text-center font-mono text-xs',
                     f.status === 'D' ? 'text-bad' : f.status === 'A' || f.status === '?' ? 'text-ok' : f.conflicted ? 'text-warn' : 'text-accent-ink')}>{f.status}</span>
-                  <span className={cx('min-w-0 flex-1 truncate font-mono text-[13px]', f.sensitive && 'text-ink-faint')}>{f.path}</span>
-                  {f.sensitive && <span className="shrink-0 text-[12px] text-ink-faint">{t('sensible')}</span>}
+                  <span className={cx('min-w-0 flex-1 truncate font-mono text-sm', f.sensitive && 'text-ink-faint')}>{f.path}</span>
+                  {f.sensitive && <span className="shrink-0 text-xs text-ink-faint">{t('sensible')}</span>}
                   {!f.dir && (f.added > 0 || f.removed > 0) && (
-                    <span className="shrink-0 font-mono text-[12px]"><span className="text-ok">+{f.added}</span> <span className="text-bad">−{f.removed}</span></span>
+                    <span className="shrink-0 font-mono text-xs"><span className="text-ok">+{f.added}</span> <span className="text-bad">−{f.removed}</span></span>
                   )}
                 </button>
                 {a && a.canRevert && revertable(f) && (

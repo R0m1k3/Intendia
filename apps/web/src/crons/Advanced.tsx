@@ -57,7 +57,7 @@ export function Advanced({ instanceId, profile, cron, form, onChange, error }: {
           </Field>
 
           <div>
-            <span className="mb-1.5 block text-[13px] font-medium">{t('Rattrapage des runs manqués')}</span>
+            <span className="mb-1.5 block text-sm font-medium">{t('Rattrapage des runs manqués')}</span>
             <div className="flex flex-wrap items-center gap-2 text-sm">
               <select value={form.catchUp} onChange={(e) => set({ catchUp: e.target.value as AdvancedForm['catchUp'] })} className={SELECT} aria-label={t('Rattrapage')}>
                 <option value="default">{t('Par défaut d’Hermes')}</option>
@@ -72,14 +72,14 @@ export function Advanced({ instanceId, profile, cron, form, onChange, error }: {
           </div>
 
           <div>
-            <span className="mb-1.5 block text-[13px] font-medium">{t('Outils permis')}</span>
+            <span className="mb-1.5 block text-sm font-medium">{t('Outils permis')}</span>
             {toolsets.data ? (
               <ul className="grid gap-1.5 sm:grid-cols-2" aria-label={t('Outils permis')}>
                 {toolsets.data.map((ts) => (
                   <li key={ts.name}>
                     <label className="flex items-start gap-2 text-sm">
                       <input type="checkbox" className={CHECK} checked={form.toolsets.includes(ts.name)} onChange={() => set({ toolsets: toggleIn(form.toolsets, ts.name) })} />
-                      <span>{ts.label}<span className="ml-1.5 font-mono text-[11px] text-ink-faint">{ts.name}</span></span>
+                      <span>{ts.label}<span className="ml-1.5 font-mono text-xs text-ink-faint">{ts.name}</span></span>
                     </label>
                   </li>
                 ))}
@@ -87,7 +87,7 @@ export function Advanced({ instanceId, profile, cron, form, onChange, error }: {
                   <li key={n}>
                     <label className="flex items-start gap-2 text-sm text-ink-soft">
                       <input type="checkbox" className={CHECK} checked onChange={() => set({ toolsets: toggleIn(form.toolsets, n) })} />
-                      <span className="font-mono text-[12px]">{n}</span>
+                      <span className="font-mono text-xs">{n}</span>
                     </label>
                   </li>
                 ))}
@@ -100,14 +100,14 @@ export function Advanced({ instanceId, profile, cron, form, onChange, error }: {
           </div>
 
           <div>
-            <span className="mb-1.5 block text-[13px] font-medium">{t('Contexte d’autres planifications')}</span>
+            <span className="mb-1.5 block text-sm font-medium">{t('Contexte d’autres planifications')}</span>
             {others.length || unknown.length ? (
               <ul className="space-y-1.5" aria-label={t('Contexte d’autres planifications')}>
                 {others.map((c) => (
                   <li key={c.id}>
                     <label className="flex items-start gap-2 text-sm">
                       <input type="checkbox" className={CHECK} checked={form.contextFrom.includes(c.id)} onChange={() => set({ contextFrom: toggleIn(form.contextFrom, c.id) })} />
-                      <span>{c.name || t('(sans nom)')}<span className="ml-1.5 font-mono text-[11px] text-ink-faint">{c.id}</span></span>
+                      <span>{c.name || t('(sans nom)')}<span className="ml-1.5 font-mono text-xs text-ink-faint">{c.id}</span></span>
                     </label>
                   </li>
                 ))}
@@ -115,7 +115,7 @@ export function Advanced({ instanceId, profile, cron, form, onChange, error }: {
                   <li key={id}>
                     <label className="flex items-start gap-2 text-sm text-warn">
                       <input type="checkbox" className={CHECK} checked onChange={() => set({ contextFrom: toggleIn(form.contextFrom, id) })} />
-                      <span className="font-mono text-[12px]">{t('{id} (introuvable pour cet agent)', { id })}</span>
+                      <span className="font-mono text-xs">{t('{id} (introuvable pour cet agent)', { id })}</span>
                     </label>
                   </li>
                 ))}

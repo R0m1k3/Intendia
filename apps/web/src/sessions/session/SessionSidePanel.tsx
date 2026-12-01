@@ -51,7 +51,7 @@ export function SessionSidePanel({ inst, slug, sessionId, profile, autoApprove, 
         <div role="tablist" aria-label={t('Panneau latéral')} className="flex shrink-0 gap-0.5 overflow-x-auto border-b border-line/70 px-2.5 pt-2">
           {tabs.map(([k, label]) => (
             <button key={k} type="button" role="tab" aria-selected={sideTab === k} onClick={() => setPanelTab(k)}
-              className={cx('-mb-px shrink-0 whitespace-nowrap border-b-2 px-2 pb-2 pt-1 text-[13px] transition-colors', sideTab === k ? 'border-ink font-medium text-ink' : 'border-transparent text-ink-faint hover:text-ink')}>
+              className={cx('-mb-px shrink-0 whitespace-nowrap border-b-2 px-2 pb-2 pt-1 text-sm transition-colors', sideTab === k ? 'border-ink font-medium text-ink' : 'border-transparent text-ink-faint hover:text-ink')}>
               {label}
               {k === 'subagents' && <span className="ml-1.5 meta">{subCards.reduce((n, c) => n + c.nodes.length, 0)}</span>}
             </button>

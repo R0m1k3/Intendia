@@ -9,7 +9,7 @@ export function DiffView({ before, after, empty }: { before: string; after: stri
   const parts = useMemo(() => hunks(lines), [lines]);
   if (changed(lines) === 0) return <p className="text-sm text-ink-soft">{empty ?? t('Aucune différence.')}</p>;
   return (
-    <div className="max-h-[28rem] overflow-auto rounded-lg border border-line bg-paper font-mono text-[12px] leading-relaxed">
+    <div className="max-h-[28rem] overflow-auto rounded-lg border border-line bg-paper font-mono text-xs leading-relaxed">
       {parts.map((h, i) => ('skipped' in h ? (
         <div key={i} className="border-y border-line/60 bg-raised/50 px-3 py-0.5 text-ink-faint">… {plural(h.skipped, '{n} ligne identique', '{n} lignes identiques', { n: h.skipped })}</div>
       ) : (

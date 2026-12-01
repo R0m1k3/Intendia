@@ -18,7 +18,7 @@ export default function DiffView({ url, version }: { url: string; version?: numb
   if (q.error) return <p className="p-6 text-sm text-bad">{t('Aperçu impossible : {error}', { error: (q.error as Error).message })}</p>;
   if (!q.data) return null;
   return (
-    <div data-viewer="diff" className="py-3 font-mono text-[12.5px] leading-5">
+    <div data-viewer="diff" className="py-3 font-mono text-sm leading-5">
       {q.data.text.split(/\r?\n/).map((l, i) => (
         <div key={i} data-line={l.startsWith('+') && !l.startsWith('+++') ? 'add' : l.startsWith('-') && !l.startsWith('---') ? 'del' : undefined}
           className={cx('whitespace-pre-wrap break-all px-4', lineClass(l))}>{l || ' '}</div>

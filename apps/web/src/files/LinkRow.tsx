@@ -25,7 +25,7 @@ function PublicChoice({ onPick, busy }: { onPick: (until: number) => void; busy:
   return (
     <div className="flex flex-wrap items-center gap-1.5">
       {[1, 7, 30].map((d) => (
-        <Button key={d} variant="secondary" className="h-8 px-2.5 text-[13px]" disabled={busy} onClick={() => onPick(Date.now() + d * DAY)}>
+        <Button key={d} variant="secondary" className="h-8 px-2.5 text-sm" disabled={busy} onClick={() => onPick(Date.now() + d * DAY)}>
           {plural(d, '{n} jour', '{n} jours')}
         </Button>
       ))}
@@ -35,10 +35,10 @@ function PublicChoice({ onPick, busy }: { onPick: (until: number) => void; busy:
         min={new Date(Date.now() + DAY).toISOString().slice(0, 10)}
         max={new Date(Date.now() + 365 * DAY).toISOString().slice(0, 10)}
         onChange={(e) => setDate(e.target.value)}
-        className="h-8 rounded-lg border border-line bg-sheet px-2 text-[13px]"
+        className="h-8 rounded-lg border border-line bg-sheet px-2 text-sm"
         aria-label={t('Public jusqu’à cette date')}
       />
-      <Button variant="secondary" className="h-8 px-2.5 text-[13px]" disabled={busy || !date} onClick={() => onPick(new Date(`${date}T23:59:00`).getTime())}>
+      <Button variant="secondary" className="h-8 px-2.5 text-sm" disabled={busy || !date} onClick={() => onPick(new Date(`${date}T23:59:00`).getTime())}>
         OK
       </Button>
     </div>
@@ -73,29 +73,29 @@ export function LinkRow({ l }: { l: ShareLink }) {
             ) : (
               <span className="truncate text-sm font-medium">{name}</span>
             )}
-            {!l.exists && <span className="shrink-0 rounded bg-raised px-1.5 py-px font-mono text-[11px] text-ink-soft">{t('introuvable')}</span>}
+            {!l.exists && <span className="shrink-0 rounded bg-raised px-1.5 py-px font-mono text-xs text-ink-soft">{t('introuvable')}</span>}
           </div>
-          <p className="mt-0.5 truncate pl-5 font-mono text-[11px] text-ink-faint" title={l.agentPath}>
+          <p className="mt-0.5 truncate pl-5 font-mono text-xs text-ink-faint" title={l.agentPath}>
             {l.workspace ?? t('hors dossier')} · {inWs ?? l.path} · {t('créé {ago}', { ago: timeAgo(l.createdAt) })}
           </p>
         </div>
-        <div className="w-40 shrink-0 text-[13px]">
-          <span className={cx('rounded bg-raised px-1.5 py-px font-mono text-[11px]', s.mark === 'full' ? 'bg-ok-soft text-ok' : 'text-ink-soft')}>{s.label.toLowerCase()}</span>
-          {s.note && <span className="block text-[11px] text-ink-faint">{s.note}</span>}
+        <div className="w-40 shrink-0 text-sm">
+          <span className={cx('rounded bg-raised px-1.5 py-px font-mono text-xs', s.mark === 'full' ? 'bg-ok-soft text-ok' : 'text-ink-soft')}>{s.label.toLowerCase()}</span>
+          {s.note && <span className="block text-xs text-ink-faint">{s.note}</span>}
         </div>
         <div className="flex shrink-0 items-center gap-1">
           {!l.revoked && (
             <>
               <Button variant="ghost" className="h-8 px-2.5" onClick={() => void copy()} title={absoluteUrl(l.url)}>
-                <Copy className="size-4" strokeWidth={1.5} /><span className="text-[13px]">{copied ? t('Copié') : t('Copier')}</span>
+                <Copy className="size-4" strokeWidth={1.5} /><span className="text-sm">{copied ? t('Copié') : t('Copier')}</span>
               </Button>
               {l.publicUntil !== null && l.publicUntil > Date.now() ? (
                 <Button variant="ghost" className="h-8 px-2.5" onClick={() => setPublic.mutate(null)} disabled={setPublic.isPending}>
-                  <Lock className="size-4" strokeWidth={1.5} /><span className="text-[13px]">{t('Rendre privé')}</span>
+                  <Lock className="size-4" strokeWidth={1.5} /><span className="text-sm">{t('Rendre privé')}</span>
                 </Button>
               ) : (
                 <Button variant="ghost" className="h-8 px-2.5" onClick={() => setChoosing(!choosing)} aria-expanded={choosing}>
-                  <Globe className="size-4" strokeWidth={1.5} /><span className="text-[13px]">{t('Rendre public')}</span>
+                  <Globe className="size-4" strokeWidth={1.5} /><span className="text-sm">{t('Rendre public')}</span>
                 </Button>
               )}
               <Button variant="ghost" className="size-8 px-0 hover:text-bad" title={t('Révoquer')} aria-label={t('Révoquer')}

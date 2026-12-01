@@ -52,7 +52,7 @@ export function DailyBars({ daily, days }: { daily: UsageDay[]; days: number }) 
         {ticks.map((tick) => (
           <g key={tick}>
             <line x1={PAD_L} x2={W} y1={y(tick)} y2={y(tick)} stroke="var(--color-line)" strokeWidth={1} />
-            <text x={PAD_L - 6} y={y(tick) + 4} textAnchor="end" className="fill-ink-faint text-[11px]">{formatUsd(tick)}</text>
+            <text x={PAD_L - 6} y={y(tick) + 4} textAnchor="end" className="fill-ink-faint text-xs">{formatUsd(tick)}</text>
           </g>
         ))}
         {data.map((d, i) => {
@@ -71,7 +71,7 @@ export function DailyBars({ daily, days }: { daily: UsageDay[]; days: number }) 
                   fill="var(--color-accent)" opacity={hover === null || hover === i ? 1 : 0.55}
                 />
               )}
-              {i % every === 0 && <text x={x + bw / 2} y={H + 15} textAnchor="middle" className="fill-ink-faint text-[11px]">{short(d.day)}</text>}
+              {i % every === 0 && <text x={x + bw / 2} y={H + 15} textAnchor="middle" className="fill-ink-faint text-xs">{short(d.day)}</text>}
             </g>
           );
         })}

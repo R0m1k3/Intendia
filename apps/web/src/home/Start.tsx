@@ -26,7 +26,7 @@ export function Examples({ onPick }: { onPick: (text: string) => void }) {
             <span aria-hidden className="mt-0.5 grid size-8 shrink-0 place-items-center rounded-lg bg-accent-soft text-ink [&>svg]:size-4">{e.icon}</span>
             <span className="min-w-0">
               <span className="block text-sm font-medium">{e.title}</span>
-              <span className="mt-0.5 line-clamp-2 block text-[13px] text-ink-faint">{e.text}</span>
+              <span className="mt-0.5 line-clamp-2 block text-sm text-ink-faint">{e.text}</span>
             </span>
           </button>
         </li>
@@ -47,7 +47,7 @@ export function FirstSteps({ facts }: { facts: StepFacts }) {
           {t('Premiers pas')}
           <span className="ml-2 font-normal text-ink-faint">{t('{done} sur {total}', { done: steps.length - left, total: steps.length })}</span>
         </h2>
-        <Link to="/aide" className="text-[13px] text-ink-soft underline underline-offset-2 hover:text-ink">{t('Aide')}</Link>
+        <Link to="/aide" className="text-sm text-ink-soft underline underline-offset-2 hover:text-ink">{t('Aide')}</Link>
         <button type="button" onClick={() => { hideSteps(); setHidden(true); }} aria-label={t('Ne plus afficher les premiers pas')} title={t('Ne plus afficher')}
           className="grid size-7 place-items-center rounded-md text-ink-faint hover:bg-raised hover:text-ink">
           <X className="size-4" strokeWidth={1.5} />
@@ -61,10 +61,10 @@ export function FirstSteps({ facts }: { facts: StepFacts }) {
             </span>
             <span className="min-w-0 flex-1">
               <span className={`block text-sm ${s.done ? 'text-ink-faint line-through decoration-ink-faint/50' : 'font-medium'}`}>{s.title}</span>
-              {!s.done && <span className="block text-[13px] text-ink-faint">{s.text}</span>}
+              {!s.done && <span className="block text-sm text-ink-faint">{s.text}</span>}
             </span>
             {!s.done && s.key !== 'request' && (
-              <Link {...({ to: s.to } as { to: string })} preload={false} className="shrink-0 text-[13px] font-medium underline underline-offset-2">{t('Ouvrir')}</Link>
+              <Link {...({ to: s.to } as { to: string })} preload={false} className="shrink-0 text-sm font-medium underline underline-offset-2">{t('Ouvrir')}</Link>
             )}
           </li>
         ))}

@@ -29,7 +29,7 @@ const PAGES = (): [string, string][] => [
   [t('Plus'), t('Le reste : vue en colonnes, dossiers, skills, mémoire, accès aux sites, agents, configuration, état et réglages.')],
 ];
 
-const H2 = 'text-[15px] font-semibold';
+const H2 = 'text-base font-semibold';
 
 export function HelpPage() {
   // /aide#mot: the browser does not scroll to an anchor of a page drawn after loading
@@ -66,7 +66,7 @@ export function HelpPage() {
             ))}
           </dl>
           <p className="border-t border-line/70 px-4 py-3 text-sm text-ink-soft">
-            <T k="Pour aller vite : {key} cherche une page, une session ou un fichier ; la touche {help} montre tous les raccourcis." vars={{ key: <kbd className="font-mono text-[13px] text-ink">{shortcutLabel()}</kbd>, help: <kbd className="font-mono text-[13px] text-ink">?</kbd> }} />
+            <T k="Pour aller vite : {key} cherche une page, une session ou un fichier ; la touche {help} montre tous les raccourcis." vars={{ key: <kbd className="font-mono text-sm text-ink">{shortcutLabel()}</kbd>, help: <kbd className="font-mono text-sm text-ink">?</kbd> }} />
           </p>
         </Panel>
 

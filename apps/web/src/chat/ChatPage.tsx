@@ -145,7 +145,7 @@ function ChatColumns() {
           const instLabel = tabInst(c.slug);
           return (
             <div key={c.id} data-chat-tab={c.id} className={cx(
-              'flex h-8 min-w-0 max-w-[220px] shrink-0 items-center rounded-lg border text-[13px]',
+              'flex h-8 min-w-0 max-w-[220px] shrink-0 items-center rounded-lg border text-sm',
               on ? 'border-ink bg-sheet' : 'border-line bg-paper text-ink-soft hover:text-ink',
             )}>
               <button type="button" role="tab" aria-selected={on} onClick={() => focus(c.id)}

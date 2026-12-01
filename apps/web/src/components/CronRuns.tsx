@@ -34,16 +34,16 @@ const counts = (r: CronRun) => `${plural(r.messageCount, '{n} message', '{n} mes
 function RunLine({ cron, run, live = false }: { cron: Cron; run: CronRun; live?: boolean }) {
   const d = duration(run);
   return (
-    <li className="flex flex-wrap items-center gap-x-3.5 gap-y-1 border-t border-line/70 px-4 py-2.5 text-[13.5px]">
+    <li className="flex flex-wrap items-center gap-x-3.5 gap-y-1 border-t border-line/70 px-4 py-2.5 text-sm">
       <span aria-hidden className={cx('size-2 shrink-0 rounded-full', dotClass(run, live))} />
-      <span className="w-[7.5rem] shrink-0 font-mono text-[12.5px]">{run.startedAt ? fmt(run.startedAt) : '-'}</span>
+      <span className="w-[7.5rem] shrink-0 font-mono text-sm">{run.startedAt ? fmt(run.startedAt) : '-'}</span>
       <span className="min-w-0 flex-1 text-ink-soft">
         {live ? `${t('En cours')} · ` : ''}{counts(run)}
         {run.costUsd !== null ? ` · ${run.costUsd.toFixed(3)} $` : ''}{run.endReason ? ` · ${run.endReason}` : ''}
       </span>
       <span className="meta">{live ? t('en cours') : d ?? t('fin non enregistrée')}</span>
       <Link to="/i/$inst/p/$profile/s/$sessionId" params={{ inst: cron.instanceId, profile: cron.profile, sessionId: run.id }}
-        className="inline-flex items-center gap-1 text-[13px] text-ink-soft hover:text-ink">
+        className="inline-flex items-center gap-1 text-sm text-ink-soft hover:text-ink">
         {t('Ouvrir')}
         <ArrowUpRight className="size-3.5" strokeWidth={1.5} />
       </Link>
@@ -106,23 +106,23 @@ export function CronRuns({ cron, follow, result, canRuns, canCancel }: {
   const cancel = useMutation({ mutationFn: () => api.cancelCron(cron.instanceId, cron.id, cron.profile) });
   const history = (runs.data ?? []).filter((r) => !(following && state?.run && r.id === state.run.id));
   const res = result && statusLabel(result.cron.lastStatus);
-  const note = 'border-t border-line/70 px-4 py-3 text-[13px]';
+  const note = 'border-t border-line/70 px-4 py-3 text-sm';
 
   return (
     <section className="card overflow-hidden" aria-labelledby={`runs-${cron.id}`}>
       <div className="flex items-center gap-3 px-4 py-3">
-        <h3 id={`runs-${cron.id}`} className="text-[15px] font-semibold">{t('Dernières exécutions')}</h3>
+        <h3 id={`runs-${cron.id}`} className="text-base font-semibold">{t('Dernières exécutions')}</h3>
         {runs.data && <span className="meta">{runs.data.length}</span>}
       </div>
       {following && (
-        <div className="flex flex-wrap items-center gap-3 border-t border-line/70 bg-accent-soft/60 px-4 py-3 text-[13px]" aria-live="polite">
+        <div className="flex flex-wrap items-center gap-3 border-t border-line/70 bg-accent-soft/60 px-4 py-3 text-sm" aria-live="polite">
           <span aria-hidden className="size-2 animate-pulse rounded-full bg-accent" />
           <span className="font-medium">{t('Exécution en cours')}</span>
           <span className="text-ink-soft">
             {state?.run ? counts(state.run) : t('en attente du démarrage')}
           </span>
           {canCancel && (
-            <Button type="button" variant="danger" className="ml-auto h-8 px-2.5 text-[13px]" onClick={() => cancel.mutate()} disabled={cancel.isPending}>
+            <Button type="button" variant="danger" className="ml-auto h-8 px-2.5 text-sm" onClick={() => cancel.mutate()} disabled={cancel.isPending}>
               <Square className="size-3.5" strokeWidth={1.5} />
               {cancel.isPending ? t('Annulation…') : t('Annuler')}
             </Button>
@@ -136,8 +136,8 @@ export function CronRuns({ cron, follow, result, canRuns, canCancel }: {
           {result.timeout
             ? t('Suivi arrêté après 10 minutes : le run continue peut-être côté Hermes.')
             : <T k="Exécution terminée {when} : {status}" vars={{ when: whenFr(result.cron.lastRunAt), status: <span className="font-medium">{res.label}</span> }} />}
-          {!result.timeout && result.cron.lastError && <p className="mt-1 break-words font-mono text-[11px]">{result.cron.lastError}</p>}
-          {!result.timeout && result.cron.lastDeliveryError && <p className="mt-1 break-words font-mono text-[11px]">{t('Envoi : {error}', { error: result.cron.lastDeliveryError })}</p>}
+          {!result.timeout && result.cron.lastError && <p className="mt-1 break-words font-mono text-xs">{result.cron.lastError}</p>}
+          {!result.timeout && result.cron.lastDeliveryError && <p className="mt-1 break-words font-mono text-xs">{t('Envoi : {error}', { error: result.cron.lastDeliveryError })}</p>}
         </div>
       )}
       {following && state?.run && <ul><RunLine cron={cron} run={state.run} live /></ul>}

@@ -24,7 +24,7 @@ function SharedRow({ l }: { l: ShareLink }) {
   return (
     <li className="flex h-12 min-w-0 items-center gap-2 px-4">
       <span className="min-w-0 flex-1 truncate text-sm" title={l.path}>{baseName(l.path)}</span>
-      {!l.exists && <span className="shrink-0 text-[11px] text-ink-faint">{t('fichier absent')}</span>}
+      {!l.exists && <span className="shrink-0 text-xs text-ink-faint">{t('fichier absent')}</span>}
       <button
         type="button" title={t('Copier le lien')} aria-label={t('Copier le lien de {name}', { name: baseName(l.path) })}
         onClick={() => void copyText(absoluteUrl(l.url), t('Lien')).then(() => { setCopied(true); setTimeout(() => setCopied(false), 1500); })}
@@ -130,20 +130,20 @@ export function SessionFiles({ inst, slug, sessionId, cited, onOpen, onClose, on
       <div className="min-h-0 flex-1 overflow-y-auto">
         {modified.length > 0 && (
           <section aria-label={t('Modifiés par l’agent')}>
-            <p className="px-4 pb-1 pt-3 text-[11px] text-ink-faint">{t('Modifiés par l’agent')}</p>
+            <p className="px-4 pb-1 pt-3 text-xs text-ink-faint">{t('Modifiés par l’agent')}</p>
             <ul className="divide-y divide-line/70">
               {modified.map((m) => (
                 <li key={m.path} className="flex min-w-0 items-center gap-1 pr-2" data-modified={m.rel ? 'exists' : 'gone'}>
                   {m.rel ? (
                     <button type="button" onClick={() => onOpen(m.rel!)} className="flex h-11 min-w-0 flex-1 items-center gap-3 px-4 text-left text-sm hover:bg-raised/50" title={m.rel}>
                       <span className="min-w-0 flex-1 truncate">{baseName(m.rel)}</span>
-                      <span className="max-w-[40%] shrink-0 truncate font-mono text-[11px] text-ink-faint">{m.rel.slice(0, -baseName(m.rel).length - 1)}</span>
+                      <span className="max-w-[40%] shrink-0 truncate font-mono text-xs text-ink-faint">{m.rel.slice(0, -baseName(m.rel).length - 1)}</span>
                       {m.ts !== null && <span className="shrink-0 meta">{clock(m.ts)}</span>}
                     </button>
                   ) : (
                     <p className="flex h-11 min-w-0 flex-1 items-center gap-3 px-4 text-sm text-ink-faint" title={m.path}>
                       <span className="min-w-0 truncate line-through">{baseName(m.path)}</span>
-                      <span className="shrink-0 text-[11px]">{t('supprimé ou hors du dossier')}</span>
+                      <span className="shrink-0 text-xs">{t('supprimé ou hors du dossier')}</span>
                     </p>
                   )}
                   {m.rel && <PathActions agentRoot={agentRoot} rel={m.rel} onInsert={onInsert} />}
@@ -152,7 +152,7 @@ export function SessionFiles({ inst, slug, sessionId, cited, onOpen, onClose, on
             </ul>
           </section>
         )}
-        <p className="px-4 pb-1 pt-3 font-mono text-[11px] text-ink-faint">{dir}/</p>
+        <p className="px-4 pb-1 pt-3 font-mono text-xs text-ink-faint">{dir}/</p>
         {own.length ? (
           <FileRows scope={workspaceScope(slug)} entries={own} onOpen={(e) => (e.kind === 'dir' || e.target === 'dir' ? undefined : onOpen(e.path))}
             agentRoot={tree.data?.agentRoot ?? agentRoot} onInsert={onInsert} />
@@ -161,13 +161,13 @@ export function SessionFiles({ inst, slug, sessionId, cited, onOpen, onClose, on
         ) : null}
         {elsewhere.length > 0 && (
           <>
-            <p className="px-4 pb-1 pt-5 text-[11px] text-ink-faint">{t('Cités dans le fil')}</p>
+            <p className="px-4 pb-1 pt-5 text-xs text-ink-faint">{t('Cités dans le fil')}</p>
             <ul className="divide-y divide-line">
               {elsewhere.map((e) => (
                 <li key={e.path} className="flex min-w-0 items-center gap-1 pr-2">
                   <button type="button" onClick={() => onOpen(e.path)} className="flex h-11 min-w-0 flex-1 items-center gap-3 px-4 text-left text-sm hover:bg-raised/50" title={e.path}>
                     <span className="min-w-0 flex-1 truncate">{e.name}</span>
-                    <span className="max-w-[45%] shrink-0 truncate font-mono text-[11px] text-ink-faint">{e.path.slice(0, -e.name.length - 1)}</span>
+                    <span className="max-w-[45%] shrink-0 truncate font-mono text-xs text-ink-faint">{e.path.slice(0, -e.name.length - 1)}</span>
                   </button>
                   <PathActions agentRoot={agentRoot} rel={e.path} onInsert={onInsert} />
                 </li>

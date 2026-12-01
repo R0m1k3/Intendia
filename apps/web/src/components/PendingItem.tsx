@@ -32,7 +32,7 @@ export function PendingItem({ a, onDone, onLater, showInstance = true }: {
   };
   const choose = (choice: ApprovalChoice) => send(() => api.approve(a.instanceId, a.sessionId, a.runId, choice, a.requestId ?? undefined));
   const answer = (text: string) => send(() => api.clarify(a.instanceId, a.sessionId, a.runId, text, a.requestId ?? undefined));
-  const link = 'text-[13px] font-medium text-accent-ink hover:underline';
+  const link = 'text-sm font-medium text-accent-ink hover:underline';
   const footer = (
     <>
       <ErrorText error={error} />
@@ -50,7 +50,7 @@ export function PendingItem({ a, onDone, onLater, showInstance = true }: {
   const clarify = a.kind === 'clarify';
   return (
     <section role="alertdialog" aria-label={clarify ? t('Question sur {instance}', { instance: a.instanceLabel }) : t('Approbation demandée sur {instance}', { instance: a.instanceLabel })} data-approval={a.key}
-      className="enter overflow-hidden rounded-xl border border-line bg-sheet shadow-[var(--shadow-card)]">
+      className="enter overflow-hidden rounded-md border border-line bg-sheet shadow-[var(--shadow-card)]">
       <p className="truncate px-4 pb-1 pt-3 text-xs text-ink-soft">
         {showInstance && <><span className="font-medium text-ink">{a.instanceLabel}</span> · </>}{a.workspaceName}{a.title ? ` · ${a.title}` : ''}
       </p>

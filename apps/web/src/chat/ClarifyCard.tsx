@@ -1,8 +1,9 @@
 import { useState, type ReactNode } from 'react';
-import { Button, Input, Mark } from '../components/ui';
+import { Button, Input } from '../components/ui';
 import { t } from '../i18n';
 import type { Clarify } from './events';
 import { AGENT_INDENT } from './ApprovalCard';
+import { Lozenge } from '../components/marks';
 
 /**
  * A question of the agent (clarify tool). One button per choice (sends its label); with several choices allowed,
@@ -19,9 +20,9 @@ export function ClarifyCard({ clarify, onAnswer, busy, inline, footer, disabled 
   const free = text.trim();
   return (
     <div className={inline ? undefined : AGENT_INDENT}>
-      <div className="rounded-xl border border-accent/30 bg-accent-soft/40 p-4" data-clarify={clarify.requestId ?? ''}>
-        <div className="flex items-center gap-2 text-sm font-medium">
-          <Mark state="readonly" />
+      <div className="rounded-md border border-gold bg-gold-soft p-4" data-clarify={clarify.requestId ?? ''}>
+        <div className="flex items-center gap-2 text-sm font-semibold text-gold-ink">
+          <Lozenge />
           {t('Hermes vous pose une question')}
         </div>
         <p className="mt-2 whitespace-pre-wrap text-sm">{clarify.question}</p>

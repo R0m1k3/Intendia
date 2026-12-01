@@ -1,7 +1,8 @@
 import { keepPreviousData, useQuery, useQueryClient } from '@tanstack/react-query';
 import { connectAgent } from '../agents/connect';
 import { Link, useNavigate, useRouterState, useSearch } from '@tanstack/react-router';
-import { Brain, Brush, ChevronRight, KeyRound, Layers, Ellipsis, Folder, FolderPlus, Hash, Inbox, MessageSquareText, PenLine, Plus, Search, SlidersHorizontal, UserRound } from 'lucide-react';
+import { Brain, Brush, ChevronRight, KeyRound, Layers, Ellipsis, Folder, FolderPlus, Hash, Inbox, MessageSquareText, PenLine, Pin, Plus, Search, SlidersHorizontal, UserRound } from 'lucide-react';
+import { Lozenge } from '../components/marks';
 import { NewChannel } from '../channels/NewChannel';
 import { useEffect, useMemo, useState } from 'react';
 import { api, type RecentSession, type SessionSource } from '../api';
@@ -63,8 +64,8 @@ function useFolded(inst: string | null): [ReadonlySet<string>, (key: string, fol
 }
 
 /** What the agent is doing, in words (under its name). */
-function agentLine(a: AgentNode): { text: string; tone: 'bad' | 'accent' | 'faint' } {
-  if (a.state === 'waiting') return { text: t('Attend votre réponse'), tone: 'bad' };
+function agentLine(a: AgentNode): { text: string; tone: 'gold' | 'accent' | 'faint' } {
+  if (a.state === 'waiting') return { text: t('Attend votre réponse'), tone: 'gold' };
   if (a.state === 'running') return { text: t('Travaille'), tone: 'accent' };
   if (a.state === 'subagents') return { text: t('Ses sous-agents travaillent'), tone: 'accent' };
   if (!a.known) return { text: t('Agent introuvable chez Hermes'), tone: 'faint' };
@@ -209,9 +210,13 @@ export function AgentsPane({ openId, onBeside }: {
       run={marks.get(s.id)?.state} subagents={marks.get(s.id)?.subagents} unread={s.id !== openId && isUnread(s)}
       onRemove={() => void removeRow(s)} busy={rm.pending.has(s.id)} />
   );
+  // « Vous attend » is the one gilded block of the list; « Épinglées » carries the gold pin; the rest is plain ink
   const group = (label: string, items: RecentSession[], key: string) => items.length > 0 && (
-    <div key={key} role="group" aria-label={label} data-group={key}>
-      <ListLabel>{label}</ListLabel>
+    <div key={key} role="group" aria-label={label} data-group={key}
+      className={cx(key === 'needs-you' && 'mx-0.5 mt-2 rounded-md border border-gold-line bg-gold-soft pb-1')}>
+      <ListLabel icon={key === 'needs-you' ? <Lozenge /> : key === 'pinned' ? <Pin className="size-3.5 shrink-0 fill-current text-gold-ink" strokeWidth={1.75} /> : undefined}>
+        <span className={cx(key === 'needs-you' && 'text-gold-ink')}>{label}</span>
+      </ListLabel>
       <ul className="flex flex-col gap-px">{items.map((s) => row(s, true))}</ul>
     </div>
   );
@@ -225,7 +230,7 @@ export function AgentsPane({ openId, onBeside }: {
         {items.length > shown.length && (
           <li>
             <button type="button" onClick={() => setMore((m) => new Set(m).add(key))}
-              className="w-full rounded-lg px-3 py-1 text-left text-[12.5px] text-ink-faint hover:bg-paper hover:text-ink">
+              className="w-full rounded-lg px-3 py-1 text-left text-sm text-ink-faint hover:bg-paper hover:text-ink">
               {plural(items.length - shown.length, '{n} de plus', '{n} de plus')}
             </button>
           </li>
@@ -240,7 +245,7 @@ export function AgentsPane({ openId, onBeside }: {
       <li key={key} data-folder={f.workspace.slug}>
         <div className="group/f flex items-center gap-1 rounded-lg pr-1 hover:bg-paper">
           <button type="button" onClick={() => setFolded(key, open)} aria-expanded={open}
-            className="flex min-w-0 flex-1 items-center gap-1.5 py-1 pl-1.5 text-left text-[13px] text-ink-soft">
+            className="flex min-w-0 flex-1 items-center gap-1.5 py-1 pl-1.5 text-left text-sm text-ink-soft">
             <ChevronRight className={cx('size-3.5 shrink-0 text-ink-faint transition-transform', open && 'rotate-90')} strokeWidth={1.75} />
             <Folder className="size-3.5 shrink-0" strokeWidth={1.5} />
             <span className="min-w-0 flex-1 truncate">{f.workspace.name}</span>
@@ -252,7 +257,7 @@ export function AgentsPane({ openId, onBeside }: {
           </button>
         </div>
         {open && (f.sessions.length > 0 ? sessionsOf(key, f.sessions) : (
-          <p className="ml-[22px] border-l border-line/80 py-1 pl-4 text-[12.5px] text-ink-faint">{t('Aucune session')}</p>
+          <p className="ml-[22px] border-l border-line/80 py-1 pl-4 text-sm text-ink-faint">{t('Aucune session')}</p>
         ))}
       </li>
     );
@@ -266,16 +271,16 @@ export function AgentsPane({ openId, onBeside }: {
     const othersOpen = forced || folded.has(`${othersKey}:open`);
     return (
       <li key={key} data-agent={a.name} className="pt-1">
-        <div className="group/a flex items-center gap-1 rounded-[10px] pr-1 hover:bg-paper">
+        <div className="group/a flex items-center gap-1 rounded-md pr-1 hover:bg-paper">
           <button type="button" onClick={() => setFolded(key, open)} aria-expanded={open}
             className="flex min-w-0 flex-1 items-center gap-2.5 px-2 py-1.5 text-left">
             <span className="relative">
               <AgentAvatar name={a.name} color={looks.color(a.name)} />
-              {a.state && <span className={cx('absolute -bottom-0.5 -right-0.5 size-2.5 rounded-full ring-2 ring-sheet', a.state === 'waiting' ? 'bg-bad' : 'animate-pulse bg-accent')} />}
+              {a.state && <span className={cx('absolute -bottom-0.5 -right-0.5 size-2.5 rounded-full ring-2 ring-sheet', a.state === 'waiting' ? 'bg-gold' : 'animate-pulse bg-accent')} />}
             </span>
             <span className="min-w-0 flex-1">
-              <span className="block truncate text-[14px] font-semibold leading-5">{a.name}</span>
-              <span className={cx('block truncate text-[12px] leading-4', line.tone === 'bad' ? 'font-medium text-bad' : line.tone === 'accent' ? 'font-medium text-accent-ink' : 'text-ink-faint')}>{line.text}</span>
+              <span className="block truncate text-sm font-semibold leading-5">{a.name}</span>
+              <span className={cx('block truncate text-xs leading-4', line.tone === 'gold' ? 'font-medium text-gold-ink' : line.tone === 'accent' ? 'font-medium text-accent-ink' : 'text-ink-faint')}>{line.text}</span>
             </span>
             {/* folded: a dot says something new is inside (the rows show it when open) */}
             {!open && a.unread > 0 && <span className="size-2 shrink-0 rounded-full bg-accent" role="img" aria-label={t('Nouveaux messages')} />}
@@ -302,7 +307,7 @@ export function AgentsPane({ openId, onBeside }: {
             {a.others.length > 0 && (
               <li data-folder="others">
                 <button type="button" onClick={() => setFolded(`${othersKey}:open`, !othersOpen)} aria-expanded={othersOpen}
-                  className="flex w-full items-center gap-1.5 rounded-lg py-1 pl-1.5 pr-2 text-left text-[13px] text-ink-soft hover:bg-paper">
+                  className="flex w-full items-center gap-1.5 rounded-lg py-1 pl-1.5 pr-2 text-left text-sm text-ink-soft hover:bg-paper">
                   <ChevronRight className={cx('size-3.5 shrink-0 text-ink-faint transition-transform', othersOpen && 'rotate-90')} strokeWidth={1.75} />
                   <Inbox className="size-3.5 shrink-0" strokeWidth={1.5} />
                   <span className="min-w-0 flex-1 truncate">{t('Autres conversations')}</span>
@@ -411,7 +416,7 @@ export function AgentsPane({ openId, onBeside }: {
         <>
           {view === 'unread' && anyUnread && (
             <div className="flex justify-end px-1.5 pb-1">
-              <Button variant="ghost" className="h-8 px-2 text-[12.5px]" onClick={seenAll}>{t('Tout marquer comme lu')}</Button>
+              <Button variant="ghost" className="h-8 px-2 text-sm" onClick={seenAll}>{t('Tout marquer comme lu')}</Button>
             </div>
           )}
           {group(t('Vous attend'), tree.needsYou, 'needs-you')}
@@ -443,7 +448,7 @@ export function AgentsPane({ openId, onBeside }: {
               {idle.length > 0 && (
                 <div data-idle-agents className="mt-1">
                   <button type="button" onClick={() => setFolded('idle:open', !idleOpen)} aria-expanded={idleOpen}
-                    className="flex w-full items-center gap-1.5 rounded-lg px-2 py-1.5 text-left text-[13px] text-ink-soft hover:bg-paper">
+                    className="flex w-full items-center gap-1.5 rounded-lg px-2 py-1.5 text-left text-sm text-ink-soft hover:bg-paper">
                     <ChevronRight className={cx('size-3.5 shrink-0 text-ink-faint transition-transform', idleOpen && 'rotate-90')} strokeWidth={1.75} />
                     <span className="min-w-0 flex-1 truncate">{plural(idle.length, '{n} agent sans conversation', '{n} agents sans conversation')}</span>
                   </button>
@@ -460,7 +465,7 @@ export function AgentsPane({ openId, onBeside }: {
             <p className="px-3.5 py-6 text-sm text-ink-faint">{view === 'running' ? t('Aucun agent ne travaille') : view === 'unread' ? t('Tout est lu') : t('Aucune session de cette source')}</p>
           ))}
           {list.isPending && inst !== null && <SkeletonList rows={6} />}
-          {inst && <Link to="/i/$inst/agents" params={{ inst }} className="mx-1.5 mt-3 flex items-center gap-2 rounded-lg px-2 py-1.5 text-[12.5px] text-ink-faint hover:bg-paper hover:text-ink">
+          {inst && <Link to="/i/$inst/agents" params={{ inst }} className="mx-1.5 mt-3 flex items-center gap-2 rounded-lg px-2 py-1.5 text-sm text-ink-faint hover:bg-paper hover:text-ink">
             <UserRound className="size-3.5" strokeWidth={1.5} />{t('Gérer les agents')}
           </Link>}
         </>

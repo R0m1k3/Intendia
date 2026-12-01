@@ -203,7 +203,7 @@ function PickerList({ items, value, close, onPick }: {
         >
           <Check className={cx('mt-0.5 size-3.5 shrink-0 text-accent-ink', it.value !== value && 'invisible')} strokeWidth={2} />
           <span className="min-w-0">
-            <span className={cx('block truncate', it.mono && 'font-mono text-[13px]')}>{it.label}</span>
+            <span className={cx('block truncate', it.mono && 'font-mono text-sm')}>{it.label}</span>
             {it.hint && <span className="block text-xs text-ink-faint">{it.hint}</span>}
           </span>
         </button>

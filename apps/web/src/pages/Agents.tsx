@@ -46,7 +46,7 @@ export function AgentsPage() {
         <ModuleNotice instanceId={inst} module="agents" title={t('La liste des agents')} required={REQUIRED} optional={OPTIONAL} />
       </div>
       {created && (
-        <div role="status" className="mx-1.5 mt-1.5 flex items-start gap-3 rounded-[10px] bg-ok-soft px-3.5 py-3 text-[13px]">
+        <div role="status" className="mx-1.5 mt-1.5 flex items-start gap-3 rounded-md bg-ok-soft px-3.5 py-3 text-sm">
           <div className="min-w-0 flex-1 space-y-1">
             <p><T k="Agent {name} créé." vars={{ name: <span className="font-medium">{created.name}</span> }} /></p>
             {created.modelError && <p className="text-warn">{t('Modèle non appliqué : {error}', { error: created.modelError })}</p>}

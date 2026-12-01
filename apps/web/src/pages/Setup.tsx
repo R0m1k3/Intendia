@@ -29,7 +29,7 @@ function PasswordStep() {
 
   return (
     <Shell>
-      <h1 className="text-[26px] font-semibold leading-tight">{t('Premier lancement')}</h1>
+      <h1 className="title-engraved text-[26px] leading-tight">{t('Premier lancement')}</h1>
       <p className="mt-2 text-sm text-ink-soft">
         <T k="Le code d’installation est affiché dans les logs du conteneur ({cmd})." vars={{ cmd: <code className="font-mono text-xs">docker logs intendia</code> }} />
       </p>
@@ -59,7 +59,7 @@ export function SetupPage() {
   return (
     <div className="min-h-full bg-sheet"><div className="enter mx-auto max-w-3xl p-5 md:p-10">
       <div className="mb-10"><Wordmark size="lg" /></div>
-      <h1 className="text-[26px] font-semibold leading-tight">{t('Ajouter une instance Hermes')}</h1>
+      <h1 className="title-engraved text-[26px] leading-tight">{t('Ajouter une instance Hermes')}</h1>
       <p className="mt-2 max-w-xl text-sm text-ink-soft">
         {t('Intendia teste chaque module contre l’instance avant d’enregistrer. Les clés sont chiffrées dans la base et ne sont jamais renvoyées au navigateur.')}
       </p>

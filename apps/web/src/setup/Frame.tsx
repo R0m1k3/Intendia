@@ -38,7 +38,7 @@ export function StepFrame({ step, title, intro, children, next, nextLabel = t('C
           <li key={l} aria-current={i === step ? 'step' : undefined} className={i === step ? 'font-medium text-ink' : undefined}>{i + 1}. {l}</li>
         ))}
       </ol>
-      <h1 className="text-[26px] font-semibold leading-tight">{title}</h1>
+      <h1 className="title-engraved text-[26px] leading-tight">{title}</h1>
       <div className="mt-2 max-w-xl text-sm text-ink-soft">{intro}</div>
       <div className="mt-8">{children}</div>
       <div className="mt-8 flex flex-wrap items-center gap-2">

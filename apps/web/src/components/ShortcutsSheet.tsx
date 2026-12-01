@@ -4,7 +4,7 @@ import { createPortal } from 'react-dom';
 import { shortcutLabel } from './CommandPalette';
 import { t } from '../i18n';
 
-const KBD = 'inline-flex h-6 min-w-6 items-center justify-center rounded-md border border-line bg-paper px-1.5 font-mono text-[11.5px] text-ink-soft';
+const KBD = 'inline-flex h-6 min-w-6 items-center justify-center rounded-md border border-line bg-paper px-1.5 font-mono text-xs text-ink-soft';
 
 /** Keys of a row: each group is one combination (« Ctrl K »), groups are alternatives (« Entrée » / « Maj Entrée »). */
 type Row = { label: string; keys: string[][] };
@@ -62,7 +62,7 @@ export function ShortcutsSheet({ onClose }: { onClose: () => void }) {
         className="enter flex outline-none max-h-[76vh] w-full max-w-[480px] flex-col overflow-hidden rounded-xl border border-line bg-sheet shadow-[var(--shadow-card)]"
       >
         <header className="flex items-center justify-between gap-3 border-b border-line py-2.5 pl-5 pr-2.5">
-          <h2 id="shortcuts-title" className="text-[15px] font-semibold">{t('Raccourcis clavier')}</h2>
+          <h2 id="shortcuts-title" className="text-base font-semibold">{t('Raccourcis clavier')}</h2>
           <button type="button" onClick={onClose} aria-label={t('Fermer')}
             className="flex size-8 items-center justify-center rounded-lg text-ink-faint transition-colors hover:bg-raised hover:text-ink">
             <X className="size-4" strokeWidth={1.5} />

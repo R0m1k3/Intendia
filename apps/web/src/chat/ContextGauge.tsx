@@ -27,7 +27,7 @@ export function ContextGauge({ usage, estimate }: { usage: SessionUsage | undefi
       : t('{label} : {pct} % utilisés', { label: quota.label ?? t('Forfait'), pct: Math.round(quota.usedPercent) })) : null,
   ].filter(Boolean).join('\n');
   return (
-    <div className="flex min-w-0 items-center gap-2 px-1 text-[11px] text-ink-faint" title={title} data-gauge={exact ? 'exact' : 'estimate'}>
+    <div className="flex min-w-0 items-center gap-2 px-1 text-xs text-ink-faint" title={title} data-gauge={exact ? 'exact' : 'estimate'}>
       {share !== null && (
         <span className="h-1 w-14 shrink-0 overflow-hidden rounded-full bg-line" aria-hidden>
           <span className={cx('block h-full rounded-full', share > 0.8 ? 'bg-warn' : 'bg-ink-faint')} style={{ width: `${Math.max(2, share * 100)}%` }} />

@@ -399,7 +399,5 @@ export default {
   "Turquoise": "Teal",
   "Vert": "Green",
   "Violet": "Purple",
-  "Celle de son avatar dans Intendia": "Its avatar’s colour in Intendia",
-  "Couleur": "Colour",
   "Fiche de l’agent {name}": "Agent {name}",
 } satisfies Record<string, string>;

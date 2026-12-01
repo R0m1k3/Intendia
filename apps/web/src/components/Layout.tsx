@@ -66,9 +66,9 @@ export function activeKey(pathname: string): string | null {
 }
 
 /** A page of the rail: icon over a short label. */
-const RAIL_ITEM = 'flex w-full flex-col items-center gap-1 rounded-[12px] px-0.5 pb-1.5 pt-2 text-ink-soft transition-colors hover:bg-raised hover:text-ink';
-/** Selected page: a white tile with a hairline ring (the ! classes win over the hover). */
-const RAIL_ON = '!bg-sheet !text-ink font-medium shadow-[0_0_0_1px_var(--color-line)]';
+const RAIL_ITEM = 'flex w-full flex-col items-center gap-1 rounded-md px-0.5 pb-1.5 pt-2 text-on-iron-soft transition-colors hover:bg-iron-raised hover:text-on-iron';
+/** Selected page: a gilded tint on the iron, the icon in gold (the ! classes win over the hover). */
+const RAIL_ON = '!bg-[rgb(200_160_50/0.16)] !text-on-iron font-medium [&_svg]:text-gold';
 /** A line of the « Plus » menu. */
 const MORE_ITEM = 'flex w-full items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-left text-sm text-ink hover:bg-raised focus:bg-raised focus:outline-none';
 
@@ -222,9 +222,9 @@ function FullLayout() {
         <span className="relative">
           <n.icon className="size-[19px]" strokeWidth={1.5} />
           {/* the rail only counts what needs a look; plain totals stay in « Plus » and on the pages */}
-          {c.n && c.bad ? <span className="absolute -right-2.5 -top-1.5 min-w-4 rounded-full bg-bad px-1 text-center text-[11px] font-medium leading-4 text-sheet" role="img" aria-label={`(${c.label ?? c.n})`}>{c.n}</span> : null}
+          {c.n && c.bad ? <span className="absolute -right-2.5 -top-1.5 min-w-4 rounded-full bg-bad px-1 text-center text-xs font-medium leading-4 text-sheet ring-2 ring-iron" role="img" aria-label={`(${c.label ?? c.n})`}>{c.n}</span> : null}
         </span>
-        <span className="max-w-full truncate text-[11px] leading-none">{n.short ?? n.label}</span>
+        <span className="max-w-full truncate text-xs leading-none">{n.short ?? n.label}</span>
       </Link>
     );
   };
@@ -246,28 +246,28 @@ function FullLayout() {
 
   return (
     <div className="flex h-full flex-col md:flex-row">
-      <aside className="hidden w-[76px] shrink-0 flex-col items-center gap-1 bg-paper pb-3 pt-3.5 md:flex" aria-label={t('Barre latérale')}>
-        <Link to="/" title="Intendia" className="mb-1 rounded-[12px] focus-visible:outline-2"><LogoMark className="size-9" /></Link>
+      <aside className="hidden w-[76px] shrink-0 flex-col items-center gap-1 bg-iron pb-3 pt-3.5 text-on-iron md:flex [&_:focus-visible]:outline-on-iron" aria-label={t('Barre latérale')}>
+        <Link to="/" title="Intendia" className="mb-1 rounded-md focus-visible:outline-2"><LogoMark className="size-10" /></Link>
         <InstanceRail />
-        <div className="my-1.5 h-px w-8 shrink-0 bg-line" />
+        <div className="my-1.5 h-px w-8 shrink-0 bg-iron-line" />
         <nav className="flex min-h-0 w-full flex-1 flex-col items-center gap-0.5 overflow-y-auto px-1.5" aria-label={t('Navigation principale')}>
           {NAV.filter((n) => n.group === 'rail').map(railEntry)}
         </nav>
         <div className="flex w-full flex-col items-center gap-0.5 px-1.5 pt-2">
           <Link to="/chat/nouvelle" preload={false} title={t('Nouvelle session')} aria-label={t('Nouvelle session')}
-            className="mb-1 flex size-10 items-center justify-center rounded-[12px] border border-accent-strong bg-accent text-on-accent transition-colors hover:bg-accent-strong">
+            className="mb-1 flex size-10 items-center justify-center rounded-md bg-on-iron text-iron transition-colors hover:bg-sheet">
             <PenLine className="size-[18px]" strokeWidth={1.75} />
           </Link>
           <button type="button" onClick={() => openPalette()} aria-haspopup="dialog"
             title={t('Rechercher ({key}) ; un fichier : {fileKey}', { key: shortcutLabel(), fileKey: shortcutLabel().replace('K', 'P') })}
             className={RAIL_ITEM}>
             <Search className="size-[19px]" strokeWidth={1.5} />
-            <span className="max-w-full truncate text-[11px] leading-none">{t('Rechercher')}</span>
+            <span className="max-w-full truncate text-xs leading-none">{t('Rechercher')}</span>
           </button>
           <Popover
             title={t('Plus')} placement="above" align="start" width={248}
             triggerClass={cx(RAIL_ITEM, inMore && RAIL_ON)}
-            trigger={<><Ellipsis className="size-[19px]" strokeWidth={1.5} /><span className="max-w-full truncate text-[11px] leading-none">{t('Plus')}</span></>}
+            trigger={<><Ellipsis className="size-[19px]" strokeWidth={1.5} /><span className="max-w-full truncate text-xs leading-none">{t('Plus')}</span></>}
           >
             {(close) => (
               <>
@@ -277,14 +277,14 @@ function FullLayout() {
                   <button type="button" role="menuitem" className={MORE_ITEM} onClick={() => { close(); if (side) closeSide(); else openSide(); }}>
                     <MessageSquareText className="size-4 shrink-0 text-ink-faint" strokeWidth={1.5} />
                     <span className="min-w-0 flex-1 truncate">{t('Chat latéral')}</span>
-                    <kbd className="font-mono text-[11px] text-ink-faint">{shortcutLabel().replace('K', 'J')}</kbd>
+                    <kbd className="font-mono text-xs text-ink-faint">{shortcutLabel().replace('K', 'J')}</kbd>
                   </button>
                 )}
                 {NAV.filter((n) => n.group === 'foot').map((n) => moreLink(n, close))}
                 <button type="button" role="menuitem" aria-haspopup="dialog" className={MORE_ITEM} onClick={() => { close(); setHelp(true); }}>
                   <Keyboard className="size-4 shrink-0 text-ink-faint" strokeWidth={1.5} />
                   <span className="min-w-0 flex-1 truncate">{t('Raccourcis clavier')}</span>
-                  <kbd className="font-mono text-[11px] text-ink-faint">?</kbd>
+                  <kbd className="font-mono text-xs text-ink-faint">?</kbd>
                 </button>
                 <hr className="my-1 border-line" />
                 <button type="button" role="menuitem" className={MORE_ITEM} onClick={() => { close(); void logout(); }}>
@@ -320,7 +320,7 @@ function UnsavedMark() {
   const dirty = useAnyDirty();
   if (!dirty) return null;
   return createPortal(
-    <p role="status" data-unsaved className="pointer-events-none fixed bottom-[calc(4.5rem+env(safe-area-inset-bottom))] right-3 z-[60] flex items-center gap-2 rounded-full border border-line bg-sheet px-3 py-1.5 text-[13px] text-ink-soft shadow-[var(--shadow-card)] md:bottom-4 md:right-4">
+    <p role="status" data-unsaved className="pointer-events-none fixed bottom-[calc(4.5rem+env(safe-area-inset-bottom))] right-3 z-[60] flex items-center gap-2 rounded-full border border-line bg-sheet px-3 py-1.5 text-sm text-ink-soft shadow-[var(--shadow-card)] md:bottom-4 md:right-4">
       <span aria-hidden className="size-2 rounded-full bg-accent" />
       {t('Modifications non enregistrées')}
     </p>,
@@ -338,7 +338,7 @@ function MobileNav({ current, onSearch, onChat, onLogout, version, inst }: { cur
   useEffect(() => setMore(false), [pathname]);
   const main = MOBILE_MAIN.map((key) => NAV.find((n) => n.key === key)!);
   const rest = NAV.filter((n) => !MOBILE_MAIN.includes(n.key));
-  const item = 'flex h-15 flex-1 flex-col items-center justify-center gap-1 text-[11px]';
+  const item = 'flex h-15 flex-1 flex-col items-center justify-center gap-1 text-xs';
   return (
     <>
       {more && createPortal(
@@ -402,7 +402,7 @@ function NewSessionButton({ className, onClick }: { className?: string; onClick?
     <Link
       // never preloaded: opening the route creates a session
       to="/chat/nouvelle" preload={false} onClick={onClick}
-      className={cx('flex h-[34px] items-center justify-center gap-2 rounded-lg border border-accent-strong bg-accent px-3 text-[13.5px] font-medium text-on-accent transition-colors hover:bg-accent-strong', className)}
+      className={cx('flex h-[34px] items-center justify-center gap-2 rounded-lg border border-accent-strong bg-accent px-3 text-sm font-medium text-on-accent transition-colors hover:bg-accent-strong', className)}
     >
       <PenLine className="size-4" strokeWidth={1.5} />
       {t('Nouvelle session')}
@@ -414,8 +414,8 @@ export function PageHeader({ title, subtitle, action, eyebrow }: { title: string
   return (
     <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 px-4 pb-5 pt-6 md:px-8 md:pt-7">
       <div className="min-w-0">
-        {eyebrow && <p className="mb-1 text-[13px] text-ink-faint">{eyebrow}</p>}
-        <h1 className="text-[22px] font-semibold leading-tight">{title}</h1>
+        {eyebrow && <p className="mb-1 text-sm text-ink-faint">{eyebrow}</p>}
+        <h1 className="title-engraved text-[26px] leading-tight">{title}</h1>
         {subtitle && <p className="mt-1 max-w-2xl text-sm text-ink-faint">{subtitle}</p>}
       </div>
       {action}

@@ -103,7 +103,7 @@ export function Ask({ workspaces, focus, onFocused, onAttachmentsChange, example
             title={t('Dossier de la nouvelle session')} placement="above" value={ws.slug} disabled={attached > 0}
             items={workspaces.map((w) => ({ value: w.slug, label: w.name, hint: w.profile && w.profile !== 'default' ? t('agent {profile}', { profile: w.profile }) : undefined }))}
             onPick={(v) => v && setSlug(v)}
-            triggerClass="flex h-7 max-w-[12rem] min-w-0 items-center gap-1.5 rounded-full border border-line px-2.5 text-[12.5px] text-ink-soft transition-colors hover:bg-paper hover:text-ink aria-expanded:bg-paper"
+            triggerClass="flex h-7 max-w-[12rem] min-w-0 items-center gap-1.5 rounded-full border border-line px-2.5 text-sm text-ink-soft transition-colors hover:bg-paper hover:text-ink aria-expanded:bg-paper"
             label={<span className="flex min-w-0 items-center gap-1.5"><Folder className="size-3.5 shrink-0 text-ink-faint" strokeWidth={1.5} /><span className="truncate">{ws.name}</span></span>}
           />
         )}

@@ -1,8 +1,9 @@
 import type { ReactNode } from 'react';
 import type { ApprovalChoice } from '../api';
-import { Button, Mark } from '../components/ui';
+import { Button } from '../components/ui';
 import { t } from '../i18n';
 import type { Approval } from './events';
+import { Lozenge } from '../components/marks';
 
 /** Width of the avatar column: the agent's content and its cards line up after it. */
 export const AGENT_INDENT = 'pl-10';
@@ -20,9 +21,9 @@ export function ApprovalCard({ approval, onChoose, busy, inline, footer }: {
 }) {
   return (
     <div className={inline ? undefined : AGENT_INDENT}>
-      <div className="rounded-xl border border-warn/40 bg-warn-soft/40 p-4">
-        <div className="flex items-center gap-2 text-sm font-medium">
-          <Mark state="readonly" />
+      <div className="rounded-md border border-gold bg-gold-soft p-4">
+        <div className="flex items-center gap-2 text-sm font-semibold text-gold-ink">
+          <Lozenge />
           {t('Approbation demandée')}
         </div>
         {approval.description && <p className="mt-2 text-sm text-ink-soft">{approval.description}</p>}

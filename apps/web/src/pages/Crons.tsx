@@ -164,18 +164,18 @@ function CronDetail({ cron, all, instanceLabel, can, follow, result, onFollow, o
               ? <span className="text-warn">{t('dossier supprimé ({slug})', { slug: cron.workspace.slug })}</span>
               : (
                 <Link to="/w/$slug/fichiers" params={{ slug: cron.workspace.slug }} search={{ path: `crons/${cron.workspace.folder}`, f: undefined }}
-                  className="inline-flex items-center gap-1 font-mono text-[13px] underline-offset-2 hover:underline">
+                  className="inline-flex items-center gap-1 font-mono text-sm underline-offset-2 hover:underline">
                   <FolderOpen className="size-3.5 shrink-0" strokeWidth={1.5} />{cron.workspace.name}/crons/{cron.workspace.folder}
                 </Link>
               ),
           }] : []),
         ]} />
         {cron.lastError && !running && (
-          <p className="break-words rounded-[10px] bg-bad-soft px-4 py-3 font-mono text-xs text-bad">{cron.lastError}</p>
+          <p className="break-words rounded-md bg-bad-soft px-4 py-3 font-mono text-xs text-bad">{cron.lastError}</p>
         )}
         <section aria-labelledby={`prompt-${cron.id}`}>
-          <h3 id={`prompt-${cron.id}`} className="text-[15px] font-semibold">{t('Consigne envoyée à l’agent')}</h3>
-          <p className="mt-2 whitespace-pre-wrap break-words rounded-[10px] bg-paper px-4 py-3.5 text-sm">{cron.prompt || t('(vide)')}</p>
+          <h3 id={`prompt-${cron.id}`} className="text-base font-semibold">{t('Consigne envoyée à l’agent')}</h3>
+          <p className="mt-2 whitespace-pre-wrap break-words rounded-md bg-paper px-4 py-3.5 text-sm">{cron.prompt || t('(vide)')}</p>
         </section>
         <CronRuns cron={cron} follow={follow} result={result} canRuns={can('runs')} canCancel={can('cancel')} />
       </DetailBody>
@@ -302,7 +302,7 @@ export function CronsPage() {
           {notice}
           {selected && unattached?.key === cronKey(selected) && (
             <div className="px-4 pt-4 md:px-6">
-              <p role="alert" className="flex items-start gap-3 rounded-[10px] bg-warn-soft px-3.5 py-2.5 text-[13px] text-warn">
+              <p role="alert" className="flex items-start gap-3 rounded-md bg-warn-soft px-3.5 py-2.5 text-sm text-warn">
                 <span className="flex-1">{t('Planification créée, mais pas rattachée au dossier « {workspace} » : modifiez-la pour la rattacher.', { workspace: unattached.workspace })}</span>
                 <button type="button" aria-label={t('Masquer')} onClick={() => setUnattached(null)}><X className="size-3.5" strokeWidth={1.5} /></button>
               </p>

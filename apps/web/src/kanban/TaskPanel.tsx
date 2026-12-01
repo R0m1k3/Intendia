@@ -113,7 +113,7 @@ export function TaskPanel({ inst, board, taskId, workflow, assignees, allTasks, 
   const candidates = allTasks.filter((x) => !linked.has(x.id));
 
   return (
-    <Sheet title={tk ? <span className="flex items-center gap-2"><span className="font-mono text-[12px] text-ink-faint">{tk.id}</span>{statusLabel(tk.status)}</span> : t('Tâche')}
+    <Sheet title={tk ? <span className="flex items-center gap-2"><span className="font-mono text-xs text-ink-faint">{tk.id}</span>{statusLabel(tk.status)}</span> : t('Tâche')}
       onClose={onClose} width="md:w-[560px]">
       {warning && <p role="alert" className="rounded-lg bg-warn-soft px-3 py-2 text-sm text-warn" data-partial>{warning}</p>}
       <ErrorText error={detail.error ?? error} />
@@ -243,7 +243,7 @@ export function TaskPanel({ inst, board, taskId, workflow, assignees, allTasks, 
                   <li key={r.id} className="text-sm">
                     <span className="flex items-center gap-2">
                       <Mark state={!r.endedAt ? 'readonly' : r.outcome === 'completed' || r.status === 'completed' ? 'full' : 'unavailable'} />
-                      <span className="font-mono text-[12px] text-ink-faint">#{r.id}</span>
+                      <span className="font-mono text-xs text-ink-faint">#{r.id}</span>
                       <span>{r.profile ?? ''}</span>
                       <span className="text-xs text-ink-faint">{r.outcome ?? r.status ?? ''} · {when(r.startedAt)}</span>
                     </span>
@@ -255,7 +255,7 @@ export function TaskPanel({ inst, board, taskId, workflow, assignees, allTasks, 
           )}
 
           <Section title={t('Derniers événements')}>
-            <ul className="space-y-0.5 font-mono text-[12px] text-ink-soft">
+            <ul className="space-y-0.5 font-mono text-xs text-ink-soft">
               {d.events.slice(-8).reverse().map((e) => <li key={e.id}>{when(e.createdAt)} · {e.kind}</li>)}
             </ul>
           </Section>
@@ -267,7 +267,7 @@ export function TaskPanel({ inst, board, taskId, workflow, assignees, allTasks, 
           }>
             {showLog && (log.data ? (
               log.data.exists ? (
-                <pre className="max-h-80 overflow-auto rounded-lg border border-line bg-sheet p-3 font-mono text-[11px] whitespace-pre-wrap">
+                <pre className="max-h-80 overflow-auto rounded-lg border border-line bg-sheet p-3 font-mono text-xs whitespace-pre-wrap">
                   {log.data.truncated ? `${t('… (200 dernières lignes)')}\n` : ''}{log.data.content}
                 </pre>
               ) : <p className="text-sm text-ink-faint">{t('Pas encore de journal')}</p>

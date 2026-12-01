@@ -3,7 +3,7 @@
 // (no border): the conversation stays the loudest thing. On a phone: back, title, files, menu (the agent's card is
 // in the menu). The only chat open (no tab strip above): the list toggle comes first, on a desktop.
 import { Link } from '@tanstack/react-router';
-import { Archive, ArchiveRestore, ArrowLeft, Bot, Clock, Copy, Download, Ellipsis, Eraser, Link2, Maximize2, Minimize2, PanelLeftClose, PanelLeftOpen, Pencil, PanelRight, Pin, PinOff, ShieldCheck, ShieldOff, Sparkles, Trash2, Undo2, X } from 'lucide-react';
+import { Archive, ArchiveRestore, ArrowLeft, Bot, Clock, Copy, Download, Ellipsis, Eraser, Link2, Maximize2, Minimize2, PanelLeftClose, PanelLeftOpen, Pencil, PanelRight, Pin, ShieldCheck, ShieldOff, Sparkles, Trash2, Undo2, X } from 'lucide-react';
 import type { RefObject } from 'react';
 import { AgentAvatar, type useAgentLooks } from '../../agents/look';
 import { api } from '../../api';
@@ -40,7 +40,7 @@ export function FullScreen() {
     <button
       type="button" onClick={() => setFull(!full)} aria-pressed={full}
       className={cx(
-        'hidden h-[34px] items-center gap-2 rounded-lg border px-3.5 text-[13.5px] font-medium transition-colors xl:inline-flex',
+        'hidden h-[34px] items-center gap-2 rounded-lg border px-3.5 text-sm font-medium transition-colors xl:inline-flex',
         full ? 'border-line bg-sheet text-ink hover:bg-paper' : 'border-accent-strong bg-accent text-on-accent hover:bg-accent-strong',
       )}
     >
@@ -84,7 +84,7 @@ export function SessionHeader({
   const agentOpen = panel && panelTab === 'agent' && !previewPath;
   const toggleAgent = () => void confirmClose(() => { setPanel(!agentOpen); setPanelTab('agent'); setPreviewPath(null); });
   return (
-      <header ref={headerRef} className="sticky top-0 z-10 border-b border-line/70 bg-sheet/95 backdrop-blur-sm">
+      <header ref={headerRef} className="sticky top-0 z-10 border-b border-line bg-sheet">
         <div className="flex min-h-16 items-center gap-2 px-4 py-3 md:px-6">
           {col?.solo && (
             <button type="button" onClick={() => setFull(!full)} aria-pressed={!full}
@@ -113,7 +113,18 @@ export function SessionHeader({
                 aria-label={t('Fiche de l’agent {name}', { name: profile })} title={t('Fiche de l’agent {name}', { name: profile })}
                 onClick={toggleAgent}>
                 <AgentAvatar name={profile} color={looks.color(profile)} size={22} />
-                <span className="hidden max-w-[9rem] truncate text-[13px] font-medium lg:inline">{profile}</span>
+                <span className="hidden max-w-[9rem] truncate text-sm font-medium lg:inline">{profile}</span>
+              </button>
+            )}
+            {sess && (
+              // pinning in sight (Michael, 2026-12-01): a toggle in the header, gilded once pinned; icon alone on a phone
+              <button type="button" data-pin-button="" aria-pressed={Boolean(sess.session.pinned)} disabled={pin.isPending}
+                aria-label={t('Épingler')} title={sess.session.pinned ? t('Désépingler') : t('Épingler')}
+                onClick={() => pin.mutate(!sess.session.pinned)}
+                className={cx('flex h-[34px] shrink-0 items-center justify-center gap-1.5 rounded-md px-2 text-sm font-medium transition-colors disabled:opacity-60 max-md:w-[34px] max-md:px-0',
+                  sess.session.pinned ? 'border border-gold-line bg-gold-soft text-gold-ink hover:border-gold-ink' : 'border border-line text-ink-soft hover:bg-raised hover:text-ink')}>
+                <Pin className={cx('size-4', sess.session.pinned && 'fill-current')} strokeWidth={1.75} />
+                <span className="hidden md:inline">{sess.session.pinned ? t('Épinglée') : t('Épingler')}</span>
               </button>
             )}
             <button type="button" className={cx(ICON_BTN, panel && panelTab === 'files' && 'bg-raised')} aria-label={t('Fichiers de la session')} title={t('Fichiers de la session')}
@@ -130,9 +141,6 @@ export function SessionHeader({
                 ...(phone && inst ? [{ label: t('Fiche de l’agent {name}', { name: profile }), icon: <Bot className="size-4" strokeWidth={1.5} />, onSelect: toggleAgent }] : []),
                 { label: t('Renommer'), icon: <Pencil className="size-4" strokeWidth={1.5} />,
                   onSelect: () => void renameSession() },
-                sess?.session.pinned
-                  ? { label: t('Désépingler'), icon: <PinOff className="size-4" strokeWidth={1.5} />, onSelect: () => pin.mutate(false) }
-                  : { label: t('Épingler'), icon: <Pin className="size-4" strokeWidth={1.5} />, onSelect: () => pin.mutate(true) },
                 sess?.session.archived
                   ? { label: t('Désarchiver'), icon: <ArchiveRestore className="size-4" strokeWidth={1.5} />, onSelect: () => archive.mutate(false) }
                   : { label: t('Archiver'), icon: <Archive className="size-4" strokeWidth={1.5} />, disabled: running, onSelect: () => archive.mutate(true) },

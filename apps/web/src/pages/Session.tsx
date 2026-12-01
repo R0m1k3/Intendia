@@ -369,7 +369,7 @@ export function SessionView({ slug, sessionId }: { slug: string; sessionId: stri
               : running ? t('Entrée : mettre en file · Réorienter : donner le texte tout de suite') : t('Entrée : envoyer · Maj+Entrée : à la ligne · / : commandes')}
           />
           {usageOpen && (
-            <div data-usage-line className="mt-2 flex items-start gap-2 rounded-lg border border-line bg-raised px-3 py-2 text-[12px] text-ink-soft">
+            <div data-usage-line className="mt-2 flex items-start gap-2 rounded-lg border border-line bg-raised px-3 py-2 text-xs text-ink-soft">
               <p className="min-w-0 flex-1">{usageText(usage.data, estimate, usage.isFetching)}</p>
               <button type="button" onClick={() => setUsageOpen(false)} aria-label={t('Fermer')} className="text-ink-faint hover:text-ink">
                 <X className="size-3.5" strokeWidth={2} />

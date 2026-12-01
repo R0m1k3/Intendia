@@ -32,7 +32,7 @@ function Gauge({ source, overview }: { source: MemorySource; overview: MemoryOve
           <div className={cx('h-full rounded-full', pct >= 90 ? 'bg-warn' : 'bg-ink-faint/60')} style={{ width: `${Math.min(pct, 100)}%` }} />
         </div>
       )}
-      <p className={cx('mt-1 text-[11px] tabular-nums', pct !== null && pct >= 90 ? 'text-warn' : 'text-ink-faint')}>{usageLabel(u)}</p>
+      <p className={cx('mt-1 text-xs tabular-nums', pct !== null && pct >= 90 ? 'text-warn' : 'text-ink-faint')}>{usageLabel(u)}</p>
     </div>
   );
 }
@@ -140,15 +140,15 @@ export function EntryDetail({ inst, profile, entry, canEdit, canDelete, onSaved,
         )}
       />
       <DetailBody className="gap-4">
-        {notice && <p role="alert" className="rounded-[10px] bg-warn-soft px-3.5 py-2.5 text-[13px] text-warn">{notice}</p>}
+        {notice && <p role="alert" className="rounded-md bg-warn-soft px-3.5 py-2.5 text-sm text-warn">{notice}</p>}
         {!notice && stale && (
-          <p role="alert" className="rounded-[10px] bg-warn-soft px-3.5 py-2.5 text-[13px] text-warn">{t('Cette entrée a changé depuis la lecture de la liste : la liste est rechargée, choisissez-la de nouveau si elle ne s’ouvre pas.')}</p>
+          <p role="alert" className="rounded-md bg-warn-soft px-3.5 py-2.5 text-sm text-warn">{t('Cette entrée a changé depuis la lecture de la liste : la liste est rechargée, choisissez-la de nouveau si elle ne s’ouvre pas.')}</p>
         )}
         <div className="empty:hidden">{!stale && <ErrorText error={content.error ?? (codeOf(save.error ?? remove.error) === 'stale' ? null : save.error ?? remove.error)} />}</div>
         {draft !== null ? (
           <section className="space-y-2" aria-label={t('Modifier l’entrée')}>
             <textarea value={draft} onChange={(e) => setDraft(e.target.value)} rows={Math.min(18, Math.max(6, draft.split('\n').length + 2))} maxLength={20_000}
-              className="w-full rounded-lg border border-line bg-sheet px-3 py-2 font-mono text-[13px] leading-[1.6] focus:border-ink focus:outline-none" aria-label={t('Texte de l’entrée')} />
+              className="w-full rounded-lg border border-line bg-sheet px-3 py-2 font-mono text-sm leading-[1.6] focus:border-ink focus:outline-none" aria-label={t('Texte de l’entrée')} />
             <p className="text-xs text-ink-faint">{t('Laissez les «secret:…» tels quels : Intendia remet leur valeur à l’enregistrement. Hermes refuse un texte qui dépasse la limite du fichier.')}</p>
             <div className="flex justify-end gap-2">
               <Button onClick={() => { setDraft(null); save.reset(); }}>{t('Annuler')}</Button>
@@ -156,7 +156,7 @@ export function EntryDetail({ inst, profile, entry, canEdit, canDelete, onSaved,
             </div>
           </section>
         ) : content.data ? (
-          <pre className="whitespace-pre-wrap break-words rounded-[10px] bg-paper px-4 py-3.5 font-mono text-[13px] leading-[1.7]">{content.data.content}</pre>
+          <pre className="whitespace-pre-wrap break-words rounded-md bg-paper px-4 py-3.5 font-mono text-sm leading-[1.7]">{content.data.content}</pre>
         ) : content.isPending ? <SkeletonLines rows={4} /> : null}
         <Facts items={[
           ...(dateFr(entry.timestamp) ? [{ label: t('Fichier modifié'), value: dateFr(entry.timestamp)! }] : []),

@@ -12,7 +12,7 @@ const CodeView = lazy(() => import('../files/CodeView'));
 /** Hermes' rules for a new skill (`POST /api/skills`), checked again by the server. */
 export const SKILL_NAME_RE = /^[a-z0-9][a-z0-9._-]{0,63}$/;
 export const DESCRIPTION_MAX = 60;
-const AREA = 'w-full rounded-lg border border-line bg-sheet px-3 py-2 font-mono text-[13px] transition-colors placeholder:text-ink-faint hover:border-ink-faint/60 focus:border-ink focus:outline-none';
+const AREA = 'w-full rounded-lg border border-line bg-sheet px-3 py-2 font-mono text-sm transition-colors placeholder:text-ink-faint hover:border-ink-faint/60 focus:border-ink focus:outline-none';
 
 /** "Nouveau skill": Intendia writes the SKILL.md front matter from the name and the description. */
 export function NewSkill({ inst, profile, onClose, onCreated }: {
@@ -115,7 +115,7 @@ export function SkillContent({ inst, profile, name, editable }: { inst: string; 
           </>
         ) : (
           <>
-            <pre className="max-h-[60vh] overflow-auto whitespace-pre-wrap p-4 font-mono text-[12.5px] leading-[1.7]">{data.content}</pre>
+            <pre className="max-h-[60vh] overflow-auto whitespace-pre-wrap p-4 font-mono text-sm leading-[1.7]">{data.content}</pre>
             {data.truncated && <p className="border-t border-line/70 px-4 py-2 text-xs text-ink-faint">{t('Contenu tronqué à 200 000 caractères.')}</p>}
           </>
         )

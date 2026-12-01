@@ -73,7 +73,7 @@ export function LoginPage() {
 
   return (
     <Shell>
-      <h1 className="text-[26px] font-semibold leading-tight">{t('Connexion')}</h1>
+      <h1 className="title-engraved text-[26px] leading-tight">{t('Connexion')}</h1>
       <p className="mt-1 text-sm text-ink-faint">{t('Console de vos agents Hermes')}</p>
       <form onSubmit={submit} className="mt-8 space-y-4">
         <Field label={t('Mot de passe')}>

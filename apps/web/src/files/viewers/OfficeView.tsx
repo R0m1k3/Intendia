@@ -26,9 +26,9 @@ export default function OfficeView({ url, kind, version }: { url: string; kind: 
   const d = q.data;
   if (d.kind === 'docx') {
     return (
-      <div data-viewer="docx" className="space-y-3 px-6 py-5 text-[14px] leading-6">
+      <div data-viewer="docx" className="space-y-3 px-6 py-5 text-sm leading-6">
         {d.blocks.map((b, i) => b.type === 'table' ? (
-          <table key={i} className="border-collapse text-[13px]">
+          <table key={i} className="border-collapse text-sm">
             <tbody>{b.rows.map((r, j) => <tr key={j}>{r.map((c, k) => <td key={k} className={cell}>{c}</td>)}</tr>)}</tbody>
           </table>
         ) : b.level ? (
@@ -48,7 +48,7 @@ export default function OfficeView({ url, kind, version }: { url: string; kind: 
       <div data-viewer="pptx" className="space-y-3 p-4">
         {d.slides.map((lines, i) => (
           <section key={i} className="rounded-lg border border-line bg-sheet p-4">
-            <p className="mb-2 font-mono text-[11px] text-ink-faint">{t('Diapositive {n}', { n: i + 1 })}</p>
+            <p className="mb-2 font-mono text-xs text-ink-faint">{t('Diapositive {n}', { n: i + 1 })}</p>
             {lines.length ? lines.map((l, j) => <p key={j} className={cx('text-sm', j === 0 && 'font-semibold')}>{l}</p>) : <p className="text-sm text-ink-faint">{t('(sans texte)')}</p>}
           </section>
         ))}
@@ -80,7 +80,7 @@ function Sheets({ book }: { book: Awaited<ReturnType<typeof readXlsxSheets>> }) 
       {sheet && (
         <div className="overflow-auto p-4">
           {sheet.cut && <p className="pb-2 text-xs text-ink-faint">{t('Feuille coupée à {rows} lignes × {cols} colonnes', { rows: SHEET_ROWS.toLocaleString(locale()), cols: 50 })}</p>}
-          <table className="border-collapse text-[13px]">
+          <table className="border-collapse text-sm">
             <tbody>{sheet.rows.map((r, j) => <tr key={j}>{r.map((c, k) => <td key={k} className={cell}>{c}</td>)}</tr>)}</tbody>
           </table>
         </div>

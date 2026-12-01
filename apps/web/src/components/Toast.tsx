@@ -62,7 +62,7 @@ export function Toasts() {
             : <Check className="mt-0.5 size-4 shrink-0 text-ok" strokeWidth={2} />}
           <div className="min-w-0 flex-1">
             <p className="font-medium">{i.text}</p>
-            {i.sub && <p className="mt-0.5 text-[13px] text-ink-soft">{i.sub}</p>}
+            {i.sub && <p className="mt-0.5 text-sm text-ink-soft">{i.sub}</p>}
           </div>
           <button type="button" onClick={() => dismissToast(i.id)} aria-label={t('Fermer')} className="grid size-6 shrink-0 place-items-center rounded-md text-ink-faint hover:bg-raised hover:text-ink">
             <X className="size-3.5" strokeWidth={1.75} />

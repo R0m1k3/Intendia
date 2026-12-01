@@ -39,7 +39,7 @@ export function HomePage() {
           <div className="mx-auto flex max-w-[920px] flex-wrap items-center gap-3 rounded-xl border border-warn/40 bg-warn-soft/40 px-4 py-3 text-sm">
             <span className="min-w-0 flex-1">{instance && list.length > 1 ? t('L’agent de {label} n’a pas de modèle principal : il ne pourra pas répondre.', { label: instance.label }) : t('L’agent n’a pas de modèle principal : il ne pourra pas répondre.')}</span>
             <Link to="/installation/fournisseur" search={{ inst: id }}
-              className="inline-flex h-[34px] items-center rounded-lg border border-accent-strong bg-accent px-3.5 text-[13.5px] font-medium text-on-accent transition-colors hover:bg-accent-strong">
+              className="inline-flex h-[34px] items-center rounded-lg border border-accent-strong bg-accent px-3.5 text-sm font-medium text-on-accent transition-colors hover:bg-accent-strong">
               {t('Terminer l’installation')}
             </Link>
           </div>
@@ -55,16 +55,16 @@ export function HomePage() {
             <p className="text-sm text-ink-soft">{t('Intendia n’est relié à aucune instance Hermes pour l’instant')}</p>
             <Link
               to={instances.data.declarative ? '/reglages' : '/installation'}
-              className="mt-4 inline-flex h-[34px] items-center rounded-lg border border-accent-strong bg-accent px-3.5 text-[13.5px] font-medium text-on-accent transition-colors hover:bg-accent-strong"
+              className="mt-4 inline-flex h-[34px] items-center rounded-lg border border-accent-strong bg-accent px-3.5 text-sm font-medium text-on-accent transition-colors hover:bg-accent-strong"
             >
               {t('Ajouter une instance')}
             </Link>
           </Panel>
         ) : workspaces.isSuccess && list.length > 0 && ws.length === 0 ? (
           <Panel>
-            <p className="text-[15px]">{instance && list.length > 1 ? t('Commencez par un dossier sur {label}', { label: instance.label }) : t('Commencez par un dossier')}</p>
+            <p className="text-base">{instance && list.length > 1 ? t('Commencez par un dossier sur {label}', { label: instance.label }) : t('Commencez par un dossier')}</p>
             <p className="mt-1 text-sm text-ink-soft">{t('Un dossier partagé avec l’agent, ses consignes et ses sessions de travail')}</p>
-            <Link to="/w" className="mt-4 inline-flex h-[34px] items-center rounded-lg border border-accent-strong bg-accent px-3.5 text-[13.5px] font-medium text-on-accent transition-colors hover:bg-accent-strong">
+            <Link to="/w" className="mt-4 inline-flex h-[34px] items-center rounded-lg border border-accent-strong bg-accent px-3.5 text-sm font-medium text-on-accent transition-colors hover:bg-accent-strong">
               {t('Créer un dossier')}
             </Link>
           </Panel>

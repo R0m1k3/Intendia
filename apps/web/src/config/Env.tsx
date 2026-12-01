@@ -83,7 +83,7 @@ function EnvRow({ v, inst, profile, writable, open, onOpen, onSaved }: {
       <div className="flex flex-wrap items-center gap-3">
         <Mark state={v.isSet ? 'full' : 'unavailable'} />
         <div className="min-w-0 flex-1">
-          <span className="block break-all font-mono text-[12.5px]">{v.key}</span>
+          <span className="block break-all font-mono text-sm">{v.key}</span>
           {v.description && <span className="block text-xs text-ink-faint">{v.description}</span>}
           {v.channelManaged && <span className="block text-xs text-ink-faint">{t('Gérée par la plateforme de messagerie.')}</span>}
         </div>
@@ -98,7 +98,7 @@ function EnvRow({ v, inst, profile, writable, open, onOpen, onSaved }: {
       </div>
       {open && (
         <form className="mt-3 flex flex-wrap gap-2" onSubmit={(e) => { e.preventDefault(); if (value) set.mutate(); }}>
-          <Input autoFocus type={v.isPassword ? 'password' : 'text'} autoComplete="off" className="min-w-64 flex-1 font-mono text-[12.5px]"
+          <Input autoFocus type={v.isPassword ? 'password' : 'text'} autoComplete="off" className="min-w-64 flex-1 font-mono text-sm"
             placeholder={t('Nouvelle valeur')} value={value} onChange={(e) => setValue(e.target.value)} aria-label={t('Valeur de {name}', { name: v.key })} />
           <Button variant="primary" type="submit" disabled={!value || set.isPending}>{set.isPending ? t('Enregistrement…') : t('Enregistrer')}</Button>
           <Button variant="ghost" type="button" onClick={() => { setValue(''); onOpen(false); set.reset(); }}>{t('Annuler')}</Button>
@@ -125,9 +125,9 @@ function AddVar({ inst, profile, existing, onSaved }: { inst: string; profile: s
   return (
     <form className="space-y-2 rounded-xl border border-line p-4" onSubmit={(e) => { e.preventDefault(); if (k && !keyError && value) add.mutate(); }}>
       <div className="flex flex-wrap gap-2">
-        <Input className={cx('w-64 font-mono text-[12.5px]', keyError && 'border-bad')} placeholder="NOM_DE_VARIABLE" value={key}
+        <Input className={cx('w-64 font-mono text-sm', keyError && 'border-bad')} placeholder="NOM_DE_VARIABLE" value={key}
           onChange={(e) => setKey(e.target.value)} aria-label={t('Nom')} />
-        <Input type="password" autoComplete="off" className="min-w-64 flex-1 font-mono text-[12.5px]" placeholder={t('Valeur')} value={value}
+        <Input type="password" autoComplete="off" className="min-w-64 flex-1 font-mono text-sm" placeholder={t('Valeur')} value={value}
           onChange={(e) => setValue(e.target.value)} aria-label={t('Valeur')} />
         <Button variant="primary" type="submit" disabled={!k || !!keyError || !value || add.isPending}>{t('Ajouter')}</Button>
         <Button variant="ghost" type="button" onClick={() => setOpen(false)}>{t('Annuler')}</Button>
