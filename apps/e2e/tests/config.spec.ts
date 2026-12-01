@@ -25,10 +25,16 @@ test('configuration tabs, search, bubble, picker', async ({ page }) => {
 
   // the settings search works from « Plus »
   await more.click();
-  await page.getByRole('textbox', { name: 'Chercher un réglage' }).fill('timeout');
-  await page.keyboard.press('Enter');
+  // on opening, the focus goes to the checked section: Enter is pressed in the field itself
+  const find = page.getByRole('textbox', { name: 'Chercher un réglage' });
+  await find.fill('timeout');
+  await find.press('Enter');
   await expect(page).toHaveURL(/tab=reglages/);
   await expect(page.getByText('Résultats pour « timeout »')).toBeVisible();
+  // not offered on Réglages (its own search is there; a new search would drop pending edits)
+  await more.click();
+  await expect(page.getByRole('menu').getByRole('textbox')).toHaveCount(0);
+  await page.keyboard.press('Escape');
 
   // the restart is in ⋯ and asks first
   await page.getByRole('button', { name: 'Actions de la configuration' }).click();

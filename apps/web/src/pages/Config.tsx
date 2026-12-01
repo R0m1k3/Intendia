@@ -91,7 +91,8 @@ function ConfigView({ inst, profile, search }: { inst: string; profile: string; 
   const tabs = CONFIG_TABS.filter((k) => (k === 'plugins' ? pa.available : [TAB[k].op].flat().some(can)));
   const tab: ConfigTab | undefined = search.tab && tabs.includes(search.tab) ? search.tab : tabs[0];
   const [needRestart, setNeedRestart] = useState(false);
-  // « Chercher un réglage » from the « Plus » menu: Enter opens Réglages with the text already searched
+  // « Chercher un réglage » from the « Plus » menu: Enter opens Réglages with the text already searched. Not offered
+  // on Réglages (its own search is there): a new `find` remounts the form and would drop its pending edits.
   const [find, setFind] = useState('');
   const restart = useRestart(inst, profile, () => setNeedRestart(false));
   const platforms = useQuery({
@@ -146,7 +147,7 @@ function ConfigView({ inst, profile, search }: { inst: string; profile: string; 
         {a.available && tab && (
           <>
             <ConfigTabs tabs={tabs} tab={tab} onTab={(k) => go({ tab: k, key: undefined })}
-              onFind={tabs.includes('reglages') ? (text) => { setFind(text); go({ tab: 'reglages', key: undefined }); } : undefined} />
+              onFind={tabs.includes('reglages') && tab !== 'reglages' ? (text) => { setFind(text); go({ tab: 'reglages', key: undefined }); } : undefined} />
             {tab === 'modeles' && <ConfigModelsTab {...props} onKey={(key) => go({ tab: 'variables', key })} onProviders={() => go({ tab: 'fournisseurs', key: undefined })} />}
             {tab === 'fournisseurs' && <ConfigProviders {...props} onVariable={(key) => go({ tab: 'variables', key })} />}
             {tab === 'reglages' && <ConfigForm key={find} {...props} initialQuery={find} />}
