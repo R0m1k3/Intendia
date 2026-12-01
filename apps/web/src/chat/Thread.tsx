@@ -238,14 +238,14 @@ function CopyReply({ text }: { text: string }) {
 /** The face of the session's agent (its profile and colour, agents/look.tsx); none: the orange « H ». */
 export const AgentFace = createContext<{ profile: string; color: string } | null>(null);
 
-/** 28 px avatar: the agent's face (its colour and initials), else an initial on orange; the user on grey. */
+/** 28 px avatar: the agent's face (ringed initials), else its initial in the same ink ring; the user on grey. */
 export function Avatar({ name, agent }: { name: string; agent: boolean }) {
   const face = useContext(AgentFace);
   if (agent && face) return <FaceAvatar name={face.profile} color={face.color} size={28} />;
   return (
     <span aria-hidden className={cx(
       'grid size-7 shrink-0 place-items-center rounded-full text-xs font-semibold uppercase',
-      agent ? 'bg-accent text-on-accent' : 'bg-raised text-ink',
+      agent ? 'bg-sheet text-ink ring-[1.5px] ring-inset ring-ink' : 'bg-raised text-ink',
     )}>
       {Array.from(name)[0] ?? 'H'}
     </span>
