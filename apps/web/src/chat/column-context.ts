@@ -11,6 +11,8 @@ export interface Column {
   active: boolean;
   /** alone on screen: the thread keeps its centred reading width */
   wide: boolean;
+  /** the only chat open: no tab strip above, the header shows the list toggle */
+  solo: boolean;
   activate(): void;
   /** closed after archiving / deleting: the next column, else the workspace */
   close(): void;

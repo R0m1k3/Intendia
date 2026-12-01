@@ -13,23 +13,11 @@ import {
   activate, close, fromAvec, loadChat, MAX, move, openHere, replaceIn, setLayout, setWidth, toAvec, updateChat, useChat,
   type Chat, type ChatLayout, type Col,
 } from './columns';
+import { usePhone } from '../components/usePhone';
 import { EMBEDDED } from './embed';
 import { useApprovals } from '../components/useApprovals';
 
 interface Report { running: boolean; waiting: boolean; title: string }
-
-/** Narrower than this, one chat at a time whatever the layout kept. */
-function usePhone(): boolean {
-  const q = '(max-width: 767px)';
-  const [phone, setPhone] = useState(() => typeof window !== 'undefined' && window.matchMedia(q).matches);
-  useEffect(() => {
-    const m = window.matchMedia(q);
-    const on = () => setPhone(m.matches);
-    m.addEventListener('change', on);
-    return () => m.removeEventListener('change', on);
-  }, []);
-  return phone;
-}
 
 const sessionPath = (c: Col) => ({ to: '/w/$slug/s/$sessionId', params: { slug: c.slug, sessionId: c.id } });
 
@@ -139,9 +127,12 @@ function ChatColumns() {
     void copyText(url, t('Lien des chats ouverts'));
   };
 
+  // one chat open: no tab strip; the session header carries the list toggle and the link
+  const solo = chat.open.length <= 1;
+
   return (
     <div className="flex h-[calc(100dvh-3.75rem-env(safe-area-inset-bottom))] min-h-0 flex-col md:h-[var(--content-h)]" data-chat-page>
-      <div role="tablist" aria-label={t('Chats ouverts')} className="flex h-11 shrink-0 items-center gap-1.5 overflow-x-auto border-b border-line px-2">
+      {!solo && <div role="tablist" aria-label={t('Chats ouverts')} className="flex h-11 shrink-0 items-center gap-1.5 overflow-x-auto border-b border-line px-2">
         <button type="button" onClick={() => setFull(!full)} aria-pressed={!full}
           title={full ? t('Afficher la liste') : t('Replier la liste')} aria-label={full ? t('Afficher la liste') : t('Replier la liste')}
           className="hidden size-8 shrink-0 place-items-center rounded-lg text-ink-faint hover:bg-raised hover:text-ink md:grid">
@@ -194,7 +185,7 @@ function ChatColumns() {
             <Link2 className="size-4" strokeWidth={1.5} />
           </button>
         </div>
-      </div>
+      </div>}
 
       <div className={cx(
         'relative min-h-0 flex-1',
@@ -204,7 +195,7 @@ function ChatColumns() {
         {chat.open.map((c) => (
           <ChatColumn key={c.id} col={c} active={c.id === sessionId} layout={layout} visible={visible(c.id)}
             spanAll={layout === 'grid' && shown.length === 3 && shown[2]?.id === c.id}
-            many={shown.length > 1} width={chat.widths[c.id]}
+            many={shown.length > 1} solo={solo} width={chat.widths[c.id]}
             onFocus={focus} onClose={closeCol} onReplace={replaceCol} onReport={report}
             onWidth={(px) => change((x) => setWidth(x, c.id, px))} />
         ))}
@@ -213,8 +204,8 @@ function ChatColumns() {
   );
 }
 
-function ChatColumn({ col, active, layout, visible, spanAll, many, width, onFocus, onClose, onReplace, onReport, onWidth }: {
-  col: Col; active: boolean; layout: ChatLayout; visible: boolean; spanAll: boolean; many: boolean; width?: number;
+function ChatColumn({ col, active, layout, visible, spanAll, many, solo, width, onFocus, onClose, onReplace, onReport, onWidth }: {
+  col: Col; active: boolean; layout: ChatLayout; visible: boolean; spanAll: boolean; many: boolean; solo: boolean; width?: number;
   onFocus: (id: string) => void; onClose: (id: string, emptyTo?: string) => void; onReplace: (from: string, col: Col) => void;
   onReport: (id: string, r: Report) => void; onWidth: (px: number | null) => void;
 }) {
@@ -222,13 +213,13 @@ function ChatColumn({ col, active, layout, visible, spanAll, many, width, onFocu
   const [drag, setDrag] = useState<number | null>(null);
   const wide = !many;
   const ctx: Column = useMemo(() => ({
-    id: col.id, active, wide,
+    id: col.id, active, wide, solo,
     activate: () => onFocus(col.id),
     close: () => onClose(col.id, col.slug),
     hide: () => onClose(col.id),
     replace: (slug, id, from) => onReplace(from ?? col.id, { slug, id }),
     report: (r) => onReport(col.id, r),
-  }), [col.id, col.slug, active, wide, onFocus, onClose, onReplace, onReport]);
+  }), [col.id, col.slug, active, wide, solo, onFocus, onClose, onReplace, onReport]);
 
   const startResize = (e: ReactPointerEvent<HTMLDivElement>) => {
     const box = ref.current?.getBoundingClientRect();
@@ -251,7 +242,8 @@ function ChatColumn({ col, active, layout, visible, spanAll, many, width, onFocu
   };
 
   const px = drag ?? width;
-  const style: CSSProperties | undefined = layout === 'cols' && visible ? (px ? { flex: '0 0 auto', width: px } : { flex: '1 1 0' }) : undefined;
+  // a width set by hand only holds beside other chats: alone, the chat takes the whole row (its handle is gone)
+  const style: CSSProperties | undefined = layout === 'cols' && visible ? (px && many ? { flex: '0 0 auto', width: px } : { flex: '1 1 0' }) : undefined;
   return (
     <section ref={ref} aria-label={t('Chat {id}', { id: col.id })} data-chat-column={col.id} data-active={active || undefined}
       inert={!visible} style={style}

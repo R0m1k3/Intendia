@@ -1,7 +1,9 @@
-// Header of the session page: title and subtitle (instance, folder, agent, model, date), link, agent's card and
-// files buttons, plan of the questions, the session's menu and, in a column, its close button.
+// Header of the session page: title and subtitle (instance, folder, agent, model, date), agent's card and files
+// buttons, plan of the questions, the session's menu (link first) and, in a column, its close button. Quiet buttons
+// (no border): the conversation stays the loudest thing. On a phone: back, title, files, menu (the agent's card is
+// in the menu). The only chat open (no tab strip above): the list toggle comes first, on a desktop.
 import { Link } from '@tanstack/react-router';
-import { Archive, ArchiveRestore, ArrowLeft, Check, Clock, Copy, Download, Ellipsis, Eraser, Link2, Maximize2, Minimize2, Pencil, PanelRight, Pin, PinOff, ShieldCheck, ShieldOff, Sparkles, Trash2, Undo2, X } from 'lucide-react';
+import { Archive, ArchiveRestore, ArrowLeft, Bot, Clock, Copy, Download, Ellipsis, Eraser, Link2, Maximize2, Minimize2, PanelLeftClose, PanelLeftOpen, Pencil, PanelRight, Pin, PinOff, ShieldCheck, ShieldOff, Sparkles, Trash2, Undo2, X } from 'lucide-react';
 import type { RefObject } from 'react';
 import { AgentAvatar, type useAgentLooks } from '../../agents/look';
 import { api } from '../../api';
@@ -13,6 +15,7 @@ import type { outline } from '../../chat/turns';
 import { confirmClose } from '../../components/dirty';
 import { Menu } from '../../components/Menu';
 import { cx } from '../../components/ui';
+import { usePhone } from '../../components/usePhone';
 import { locale, t } from '../../i18n';
 import { download, newKey } from '../copies';
 import { useInbox } from '../InboxLayout';
@@ -20,8 +23,8 @@ import type { useHistoryActions } from './useHistoryActions';
 import type { SessionActions } from './useSessionActions';
 import type { SidePanel } from './useSidePanel';
 
-/** Bordered 34 px icon button of the session header (the mockup's `.btn.ib`). */
-export const ICON_BTN = 'grid size-[34px] shrink-0 place-items-center rounded-lg border border-line bg-sheet text-ink transition-colors hover:bg-paper';
+/** Quiet 34 px icon button of the session header: no border, a raised ground on hover or when its panel is open. */
+export const ICON_BTN = 'grid size-[34px] shrink-0 place-items-center rounded-lg text-ink-soft transition-colors hover:bg-raised hover:text-ink';
 
 /** Session date in the header: "16:21" today, else "2 nov. 16:21" (ms). */
 export function when(ms: number): string {
@@ -73,13 +76,25 @@ export function SessionHeader({
   col: Column | null;
 }) {
   const { panel, setPanel, panelTab, setPanelTab, previewPath, setPreviewPath, sideOpen } = side;
-  const { renameSession, copyLink, linkCopied, pin, archive, duplicate, titleAi, remove, setAutoApprove, canCopy, canExportJson, canTitleAi } = actions;
+  const { renameSession, copyLink, pin, archive, duplicate, titleAi, remove, setAutoApprove, canCopy, canExportJson, canTitleAi } = actions;
   const { canRewrite, last, runRewrite } = history;
+  const phone = usePhone();
+  const { full, setFull } = useInbox();
+  const profile = sess?.profile ?? 'default';
+  const agentOpen = panel && panelTab === 'agent' && !previewPath;
+  const toggleAgent = () => void confirmClose(() => { setPanel(!agentOpen); setPanelTab('agent'); setPreviewPath(null); });
   return (
       <header ref={headerRef} className="sticky top-0 z-10 border-b border-line/70 bg-sheet/95 backdrop-blur-sm">
         <div className="flex min-h-16 items-center gap-2 px-4 py-3 md:px-6">
+          {col?.solo && (
+            <button type="button" onClick={() => setFull(!full)} aria-pressed={!full}
+              title={full ? t('Afficher la liste') : t('Replier la liste')} aria-label={full ? t('Afficher la liste') : t('Replier la liste')}
+              className={cx(ICON_BTN, '-ml-2 hidden md:grid')}>
+              {full ? <PanelLeftOpen className="size-4" strokeWidth={1.5} /> : <PanelLeftClose className="size-4" strokeWidth={1.5} />}
+            </button>
+          )}
           {!EMBEDDED && (
-            <Link to="/" aria-label={t('Revenir à la liste')} className={cx(ICON_BTN, 'border-transparent md:hidden')}>
+            <Link to="/" aria-label={t('Revenir à la liste')} className={cx(ICON_BTN, '-ml-2 md:hidden')}>
               <ArrowLeft className="size-4" strokeWidth={1.5} />
             </Link>
           )}
@@ -92,17 +107,13 @@ export function SessionHeader({
                   : part ? <span key={i}>{i > 0 ? ' · ' : ''}{part}</span> : null))}
             </p>
           </div>
-          <div className="flex shrink-0 items-center gap-2">
-            <button type="button" className={ICON_BTN} aria-label={t('Copier le lien de la session')} title={t('Copier le lien de la session')}
-              onClick={copyLink}>
-              {linkCopied ? <Check className="size-4" strokeWidth={2} /> : <Link2 className="size-4" strokeWidth={1.5} />}
-            </button>
+          <div className="flex shrink-0 items-center gap-1">
             {inst && (
-              <button type="button" className={cx('flex h-[34px] shrink-0 items-center gap-1.5 rounded-lg border border-line bg-sheet px-1.5 text-ink transition-colors hover:bg-paper lg:pr-2.5', panel && panelTab === 'agent' && !previewPath && 'bg-raised')} data-agent-button=""
-                aria-label={t('Fiche de l’agent {name}', { name: sess?.profile ?? 'default' })} title={t('Fiche de l’agent {name}', { name: sess?.profile ?? 'default' })}
-                onClick={() => void confirmClose(() => { const open = panel && panelTab === 'agent' && !previewPath; setPanel(!open); setPanelTab('agent'); setPreviewPath(null); })}>
-                <AgentAvatar name={sess?.profile ?? 'default'} color={looks.color(sess?.profile ?? 'default')} size={22} />
-                <span className="hidden max-w-[9rem] truncate text-[13px] font-medium lg:inline">{sess?.profile ?? 'default'}</span>
+              <button type="button" className={cx('hidden h-[34px] shrink-0 items-center gap-1.5 rounded-lg px-1.5 text-ink transition-colors hover:bg-raised md:flex lg:pr-2.5', agentOpen && 'bg-raised')} data-agent-button=""
+                aria-label={t('Fiche de l’agent {name}', { name: profile })} title={t('Fiche de l’agent {name}', { name: profile })}
+                onClick={toggleAgent}>
+                <AgentAvatar name={profile} color={looks.color(profile)} size={22} />
+                <span className="hidden max-w-[9rem] truncate text-[13px] font-medium lg:inline">{profile}</span>
               </button>
             )}
             <button type="button" className={cx(ICON_BTN, panel && panelTab === 'files' && 'bg-raised')} aria-label={t('Fichiers de la session')} title={t('Fichiers de la session')}
@@ -115,6 +126,8 @@ export function SessionHeader({
               trigger={<Ellipsis className="size-4" strokeWidth={1.5} />}
               triggerClass={cx(ICON_BTN, 'aria-expanded:bg-raised')}
               items={[
+                { label: t('Copier le lien de la session'), icon: <Link2 className="size-4" strokeWidth={1.5} />, onSelect: copyLink },
+                ...(phone && inst ? [{ label: t('Fiche de l’agent {name}', { name: profile }), icon: <Bot className="size-4" strokeWidth={1.5} />, onSelect: toggleAgent }] : []),
                 { label: t('Renommer'), icon: <Pencil className="size-4" strokeWidth={1.5} />,
                   onSelect: () => void renameSession() },
                 sess?.session.pinned
@@ -142,7 +155,7 @@ export function SessionHeader({
               ]}
             />
             {col && (
-              <button type="button" className={ICON_BTN} aria-label={t('Fermer ce chat')} title={t('Fermer ce chat (le travail continue)')} onClick={col.hide}>
+              <button type="button" className={cx(ICON_BTN, 'hidden md:grid')} aria-label={t('Fermer ce chat')} title={t('Fermer ce chat (le travail continue)')} onClick={col.hide}>
                 <X className="size-4" strokeWidth={1.5} />
               </button>
             )}
