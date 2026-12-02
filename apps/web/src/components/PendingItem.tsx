@@ -12,8 +12,10 @@ export const canNotify = () => typeof window !== 'undefined' && 'Notification' i
  * One question of an agent (approval or clarify), answered in place: the notifications of Intendia and the Centre.
  * Without `onLater` (Centre), no « Plus tard ».
  */
-export function PendingItem({ a, onDone, onLater, showInstance = true }: {
+export function PendingItem({ a, onDone, onLater, showInstance = true, flat = false }: {
   a: PendingApproval; onDone: () => void; onLater?: () => void; showInstance?: boolean;
+  /** inside a panel (Centre): a row of it, not a card of its own */
+  flat?: boolean;
 }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<unknown>(null);
@@ -50,7 +52,7 @@ export function PendingItem({ a, onDone, onLater, showInstance = true }: {
   const clarify = a.kind === 'clarify';
   return (
     <section role="alertdialog" aria-label={clarify ? t('Question sur {instance}', { instance: a.instanceLabel }) : t('Approbation demandée sur {instance}', { instance: a.instanceLabel })} data-approval={a.key}
-      className="enter overflow-hidden rounded-md border border-line bg-sheet shadow-[var(--shadow-card)]">
+      className={flat ? 'enter' : 'enter overflow-hidden rounded-md border border-line bg-sheet shadow-[var(--shadow-card)]'}>
       <p className="truncate px-4 pb-1 pt-3 text-xs text-ink-soft">
         {showInstance && <><span className="font-medium text-ink">{a.instanceLabel}</span> · </>}{a.workspaceName}{a.title ? ` · ${a.title}` : ''}
       </p>

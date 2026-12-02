@@ -29,29 +29,38 @@ import { useApprovals } from './useApprovals';
 /** rail: the page rail (OpenBot-like); more and foot: in the « Plus » menu at its bottom (and the palette) */
 type NavGroup = 'rail' | 'foot' | 'more';
 
-interface NavEntry { key: string; to: string; label: string; icon: typeof House; group: NavGroup; page?: InstancePage; short?: string; words?: string }
+interface NavEntry { key: string; to: string; label: string; icon: typeof House; group: NavGroup; page?: InstancePage; short?: string; words?: string; section?: NavSection }
 
 /**
- * In display order; `group` places each entry; `page`: per instance; `short`: the rail's label under the icon;
+ * In display order, the same on the rail and the phone's bottom bar; `group` places each entry; `section`: its group in
+ * « Plus » (phones show every entry not on the bottom bar there); `page`: per instance; `short`: the rail's label under the icon;
  * `words`: older and technical names the palette also finds the page by (never shown).
  */
 const NAV: readonly NavEntry[] = [
   { key: 'home', to: '/', label: t('Sessions'), icon: MessagesSquare, group: 'rail' },
+  { key: 'activity', to: '/activite', label: t('Activité'), icon: Activity, group: 'rail', words: 'centre' },
   { key: 'kanban', to: '/kanban', label: t('Tâches'), icon: KanbanSquare, group: 'rail', page: 'kanban', words: 'kanban missions' },
   { key: 'crons', to: '/crons', label: t('Planning'), icon: CalendarClock, group: 'rail', page: 'crons', words: 'crons cron planifications schedules' },
-  { key: 'files', to: '/files', label: t('Fichiers'), icon: Files, group: 'rail', page: 'files' },
-  { key: 'monitor', to: '/suivi', label: t('Coûts et journaux'), icon: LineChart, group: 'rail', page: 'suivi', short: t('Coûts'), words: 'suivi usage monitor logs' },
-  { key: 'activity', to: '/activite', label: t('Activité'), icon: Activity, group: 'rail', words: 'centre' },
-  { key: 'chat', to: '/chat', label: t('Vue en colonnes'), icon: Columns3, group: 'more', words: 'chat' },
-  { key: 'workspaces', to: '/w', label: t('Dossiers'), icon: Folder, group: 'more', words: 'workspaces' },
-  { key: 'skills', to: '/skills', label: t('Skills'), icon: Layers, group: 'more', page: 'skills' },
-  { key: 'memory', to: '/memoire', label: t('Mémoire'), icon: Brain, group: 'more', page: 'memoire' },
-  { key: 'access', to: '/acces', label: t('Accès aux sites'), icon: KeyRound, group: 'more', page: 'acces', words: 'coffre vault' },
-  { key: 'agents', to: '/agents', label: t('Agents'), icon: Bot, group: 'more', page: 'agents', words: 'profils profiles' },
-  { key: 'config', to: '/config', label: t('Configuration'), icon: SlidersHorizontal, group: 'more', page: 'config', words: 'yaml modèles fournisseurs' },
-  { key: 'status', to: '/etat', label: t('État'), icon: Server, group: 'foot', words: 'santé compat' },
-  { key: 'settings', to: '/reglages', label: t('Réglages'), icon: Settings2, group: 'foot' },
-  { key: 'help', to: '/aide', label: t('Aide'), icon: LifeBuoy, group: 'foot', words: 'help glossaire mots premiers pas' },
+  { key: 'files', to: '/files', label: t('Fichiers'), icon: Files, group: 'rail', page: 'files', section: 'work' },
+  { key: 'monitor', to: '/suivi', label: t('Coûts et journaux'), icon: LineChart, group: 'rail', page: 'suivi', short: t('Coûts'), words: 'suivi usage monitor logs', section: 'work' },
+  { key: 'workspaces', to: '/w', label: t('Dossiers'), icon: Folder, group: 'more', words: 'workspaces', section: 'work' },
+  { key: 'chat', to: '/chat', label: t('Vue en colonnes'), icon: Columns3, group: 'more', words: 'chat', section: 'work' },
+  { key: 'agents', to: '/agents', label: t('Agents'), icon: Bot, group: 'more', page: 'agents', words: 'profils profiles', section: 'admin' },
+  { key: 'config', to: '/config', label: t('Configuration'), icon: SlidersHorizontal, group: 'more', page: 'config', words: 'yaml modèles fournisseurs', section: 'admin' },
+  { key: 'skills', to: '/skills', label: t('Skills'), icon: Layers, group: 'more', page: 'skills', section: 'admin' },
+  { key: 'memory', to: '/memoire', label: t('Mémoire'), icon: Brain, group: 'more', page: 'memoire', section: 'admin' },
+  { key: 'access', to: '/acces', label: t('Accès aux sites'), icon: KeyRound, group: 'more', page: 'acces', words: 'coffre vault', section: 'admin' },
+  { key: 'status', to: '/etat', label: t('État'), icon: Server, group: 'more', words: 'santé compat', section: 'admin' },
+  { key: 'settings', to: '/reglages', label: t('Réglages'), icon: Settings2, group: 'foot', section: 'account' },
+  { key: 'help', to: '/aide', label: t('Aide'), icon: LifeBuoy, group: 'foot', words: 'help glossaire mots premiers pas', section: 'account' },
+];
+
+/** The groups of « Plus » (phone sheet and the rail's menu), in this order. */
+type NavSection = 'work' | 'admin' | 'account';
+const SECTIONS: readonly { key: NavSection; label: string }[] = [
+  { key: 'work', label: t('Travail') },
+  { key: 'admin', label: t('Administration') },
+  { key: 'account', label: t('Compte') },
 ];
 
 /** Which entry the address belongs to: sessions, folders and the chat all live in « Sessions ». */
@@ -273,8 +282,8 @@ function FullLayout() {
           >
             {(close) => (
               <>
-                {NAV.filter((n) => n.group === 'more').map((n) => moreLink(n, close))}
-                <hr className="my-1 border-line" />
+                <MoreLabel first>{t('Travail')}</MoreLabel>
+                {NAV.filter((n) => n.group === 'more' && n.section === 'work').map((n) => moreLink(n, close))}
                 {!onSession && inst && (
                   <button type="button" role="menuitem" className={MORE_ITEM} onClick={() => { close(); if (side) closeSide(); else openSide(); }}>
                     <MessageSquareText className="size-4 shrink-0 text-ink-faint" strokeWidth={1.5} />
@@ -282,13 +291,15 @@ function FullLayout() {
                     <kbd className="font-mono text-xs text-ink-faint">{shortcutLabel().replace('K', 'J')}</kbd>
                   </button>
                 )}
+                <MoreLabel>{t('Administration')}</MoreLabel>
+                {NAV.filter((n) => n.group === 'more' && n.section === 'admin').map((n) => moreLink(n, close))}
+                <MoreLabel>{t('Compte')}</MoreLabel>
                 {NAV.filter((n) => n.group === 'foot').map((n) => moreLink(n, close))}
                 <button type="button" role="menuitem" aria-haspopup="dialog" className={MORE_ITEM} onClick={() => { close(); setHelp(true); }}>
                   <Keyboard className="size-4 shrink-0 text-ink-faint" strokeWidth={1.5} />
                   <span className="min-w-0 flex-1 truncate">{t('Raccourcis clavier')}</span>
                   <kbd className="font-mono text-xs text-ink-faint">?</kbd>
                 </button>
-                <hr className="my-1 border-line" />
                 <button type="button" role="menuitem" className={MORE_ITEM} onClick={() => { close(); void logout(); }}>
                   <LogOut className="size-4 shrink-0 text-ink-faint" strokeWidth={1.5} />
                   <span className="min-w-0 flex-1 truncate">{t('Se déconnecter')}</span>
@@ -317,6 +328,11 @@ function FullLayout() {
   );
 }
 
+/** A group's name in « Plus » (rail menu and phone sheet): not a control, read before its entries. */
+function MoreLabel({ children, first = false }: { children: React.ReactNode; first?: boolean }) {
+  return <p role="presentation" className={cx('px-2.5 pb-1 text-xs font-semibold text-ink-soft', first ? 'pt-1' : 'mt-1 border-t border-line pt-2.5')}>{children}</p>;
+}
+
 /** A discreet reminder while a form holds text that is not saved yet (the dirty registry of components/dirty). */
 function UnsavedMark() {
   const dirty = useAnyDirty();
@@ -330,7 +346,7 @@ function UnsavedMark() {
   );
 }
 
-/** Bottom bar on phones: the first entries, the others behind "Plus". */
+/** Bottom bar on phones: the rail's first four entries (same order), the others behind "Plus", by group. */
 const MOBILE_MAIN: string[] = ['home', 'activity', 'kanban', 'crons'];
 
 function MobileNav({ current, onSearch, onChat, onLogout, version, inst }: { current: string | null; onSearch: () => void; onChat?: () => void; onLogout: () => void; version?: string; inst: string | null }) {
@@ -353,32 +369,42 @@ function MobileNav({ current, onSearch, onChat, onLogout, version, inst }: { cur
           {/* biome-ignore lint/a11y/noNoninteractiveElementInteractions: the click only stops the backdrop close; the nav itself is not a control */}
           {/* biome-ignore lint/a11y/useKeyWithClickEvents: the click only stops the backdrop close; no action to reach by keyboard */}
           <nav aria-label={t('Plus')} onClick={(e) => e.stopPropagation()}
-            className="enter absolute inset-x-0 bottom-[calc(3.75rem+env(safe-area-inset-bottom))] grid grid-cols-3 gap-1 border-t border-line bg-sheet p-3">
-            <InstanceSwitcher className="col-span-3" onPicked={() => setMore(false)} />
-            <button type="button" onClick={() => { setMore(false); onSearch(); }}
-              className="col-span-3 flex h-10 items-center gap-2 rounded-lg border border-line px-3 text-sm text-ink-soft">
-              <Search className="size-4" strokeWidth={1.5} />
-              {t('Rechercher')}
-            </button>
-            {onChat && (
-              <button type="button" onClick={() => { setMore(false); onChat(); }}
-                className="col-span-3 flex h-10 items-center gap-2 rounded-lg border border-line px-3 text-sm text-ink-soft">
-                <MessageSquareText className="size-4" strokeWidth={1.5} />
-                {t('Chat latéral')}
+            className="enter absolute inset-x-0 bottom-[calc(3.75rem+env(safe-area-inset-bottom))] max-h-[calc(100dvh-5rem-env(safe-area-inset-bottom))] overflow-y-auto border-t border-line bg-sheet px-3 pb-3 pt-3">
+            <InstanceSwitcher className="mb-2" onPicked={() => setMore(false)} />
+            <div className="grid grid-cols-2 gap-2">
+              <NewSessionButton className="h-11" onClick={() => setMore(false)} />
+              <button type="button" onClick={() => { setMore(false); onSearch(); }}
+                className="flex h-11 items-center justify-center gap-2 rounded-lg border border-line px-3 text-sm text-ink">
+                <Search className="size-4" strokeWidth={1.5} />
+                {t('Rechercher')}
               </button>
-            )}
-            <NewSessionButton className="col-span-3 mb-2" onClick={() => setMore(false)} />
-            {rest.map((n) => (
-              <Link key={n.key} {...(navTarget(n, inst) as { to: string })} className={`${item} rounded-lg ${current === n.key ? 'bg-raised font-medium text-ink' : 'text-ink-soft'}`}>
-                <n.icon className="size-5" strokeWidth={1.5} />
-                {n.label}
-              </Link>
+            </div>
+            {SECTIONS.map((sec) => (
+              <section key={sec.key} aria-labelledby={`plus-${sec.key}`} className="mt-3 border-t border-line pt-2.5">
+                <h2 id={`plus-${sec.key}`} className="px-1 pb-1 text-xs font-semibold text-ink-soft">{sec.label}</h2>
+                <div className="grid grid-cols-3 gap-1">
+                  {rest.filter((n) => n.section === sec.key).map((n) => (
+                    <Link key={n.key} {...(navTarget(n, inst) as { to: string })} className={`${item} rounded-lg text-center ${current === n.key ? 'bg-raised font-medium text-ink' : 'text-ink-soft'}`}>
+                      <n.icon className="size-5" strokeWidth={1.5} />
+                      {n.label}
+                    </Link>
+                  ))}
+                  {sec.key === 'work' && onChat && (
+                    <button type="button" onClick={() => { setMore(false); onChat(); }} className={`${item} rounded-lg text-center text-ink-soft`}>
+                      <MessageSquareText className="size-5" strokeWidth={1.5} />
+                      {t('Chat latéral')}
+                    </button>
+                  )}
+                  {sec.key === 'account' && (
+                    <button type="button" onClick={() => { setMore(false); onLogout(); }} className={`${item} rounded-lg text-center text-ink-soft`}>
+                      <LogOut className="size-5" strokeWidth={1.5} />
+                      {t('Se déconnecter')}
+                    </button>
+                  )}
+                </div>
+              </section>
             ))}
-            <button type="button" onClick={() => { setMore(false); onLogout(); }} className={`${item} rounded-lg text-ink-soft`}>
-              <LogOut className="size-5" strokeWidth={1.5} />
-              {t('Se déconnecter')}
-            </button>
-            {version && <p className="meta col-span-3 pt-2 text-center">Intendia v{version}</p>}
+            {version && <p className="meta pt-2 text-center">Intendia v{version}</p>}
           </nav>
         </div>,
         document.body,
@@ -409,7 +435,7 @@ function NewSessionButton({ className, onClick }: { className?: string; onClick?
     <Link
       // never preloaded: opening the route creates a session
       to="/chat/nouvelle" preload={false} onClick={onClick}
-      className={cx('flex h-[34px] items-center justify-center gap-2 rounded-lg border border-accent-strong bg-accent px-3 text-sm font-medium text-on-accent transition-colors hover:bg-accent-strong', className)}
+      className={cx('flex items-center justify-center gap-2 rounded-lg border border-accent-strong bg-accent px-3 text-sm font-medium text-on-accent transition-colors hover:bg-accent-strong', className ?? 'h-[34px]')}
     >
       <PenLine className="size-4" strokeWidth={1.5} />
       {t('Nouvelle session')}

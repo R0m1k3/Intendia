@@ -6,7 +6,7 @@ import { configKey } from '../config/common';
 import { Panel } from '../components/ui';
 import { Ask } from '../home/Ask';
 import { Examples, FirstSteps } from '../home/Start';
-import { PhonePinned } from '../home/PhonePinned';
+import { usePhone } from '../components/usePhone';
 import { useCurrentInstance } from '../instance/current';
 import { InstancePick } from '../chat/InstancePick';
 import { t } from '../i18n';
@@ -14,6 +14,9 @@ import { t } from '../i18n';
 /**
  * Screen of the session list when no session is open: an empty chat, the box to write at the bottom like in a session
  * (Michael, 2026-11-12: no status or cron cards here; the instance state is on /etat, the crons on /crons).
+ * Phones: the « Sessions » tab opens on the list (below, InboxLayout); this page then only keeps what blocks the work
+ * (no model, no instance, no folder). The full page comes back with ?nouvelle=1 (« Demander à Hermes », a failed
+ * « Nouvelle session »).
  */
 export function HomePage() {
   const instances = useQuery({ queryKey: ['instances'], queryFn: api.instances });
@@ -29,12 +32,15 @@ export function HomePage() {
   const list = instances.data?.instances ?? [];
   const ws = (workspaces.data?.workspaces ?? []).filter((w) => w.instanceId === id);
   const pickable = list.map((i) => ({ id: i.id, label: i.label, workspaces: (workspaces.data?.workspaces ?? []).filter((w) => w.instanceId === i.id).length }));
-  const focused = useCallback(() => { void navigate({ to: '/', search: {}, replace: true }); }, [navigate]);
+  const phone = usePhone();
+  // phones keep ?nouvelle=1 while writing: without it the page folds back to the list
+  const writing = !phone || search.nouvelle === 1;
+  const focused = useCallback(() => { if (!phone) void navigate({ to: '/', search: {}, replace: true }); }, [navigate, phone]);
   // no main model on the current instance: the setup was skipped (model/info only: never writes; error → nothing)
   const info = useQuery({ queryKey: configKey(id ?? '', 'default', 'model-info'), queryFn: () => api.modelInfo(id!), enabled: Boolean(id), retry: false, staleTime: 60_000 });
 
   return (
-    <div data-home className="flex min-h-[calc(100dvh-3.75rem-env(safe-area-inset-bottom))] flex-col md:min-h-[var(--content-h)]">
+    <div data-home className={writing ? 'flex min-h-[calc(100dvh-3.75rem-env(safe-area-inset-bottom))] flex-col md:min-h-[var(--content-h)]' : 'flex flex-col'}>
       {id && info.isSuccess && !info.data.model && (
         <div className="px-4 pt-4 md:px-8" data-finish-setup>
           <div className="mx-auto flex max-w-[920px] flex-wrap items-center gap-3 rounded-xl border border-warn/40 bg-warn-soft/40 px-4 py-3 text-sm">
@@ -46,9 +52,9 @@ export function HomePage() {
           </div>
         </div>
       )}
-      <div className="flex flex-1 flex-col items-center justify-center px-4 py-10 text-center max-md:justify-start max-md:py-5">
+      <div className={writing ? 'flex flex-1 flex-col items-center justify-center px-4 py-10 text-center max-md:justify-start max-md:py-5' : 'flex flex-col items-center px-4 py-5 text-center empty:hidden'}>
         {/* where the first message goes; outside the branches below, so it stays when the instance has no workspace */}
-        {workspaces.isSuccess && pickable.length > 1 && (
+        {writing && workspaces.isSuccess && pickable.length > 1 && (
           <div className="mb-5"><InstancePick value={id} instances={pickable} allowEmpty disabled={attached > 0} onPick={select} /></div>
         )}
         {instances.isSuccess && list.length === 0 ? (
@@ -69,9 +75,8 @@ export function HomePage() {
               {t('Créer un dossier')}
             </Link>
           </Panel>
-        ) : (
+        ) : !writing ? null : (
           <div className="flex w-full max-w-[680px] flex-col items-center" data-start>
-            <PhonePinned inst={id} />
             <h1 className="title-engraved text-balance text-[26px] leading-tight max-md:mt-7">{t('Que voulez-vous faire ?')}</h1>
             <p className="mt-2 text-sm text-ink-soft">
               {instance && list.length > 1 ? t('Nouvelle session sur {label} : écrivez votre demande en bas, ou partez d’un exemple.', { label: instance.label }) : t('Écrivez votre demande en bas, ou partez d’un exemple.')}
@@ -86,7 +91,7 @@ export function HomePage() {
           </div>
         )}
       </div>
-      {list.length > 0 && ws.length > 0 && (
+      {writing && list.length > 0 && ws.length > 0 && (
         <div className="sticky bottom-0 bg-sheet px-4 pt-3 pb-[calc(1rem+var(--approval-bar,0px))] md:bg-transparent md:bg-linear-to-t md:from-sheet md:from-70% md:to-transparent md:px-8 md:pt-4 md:pb-4">
           <div className="mx-auto max-w-[920px]">
             <Ask key={id} workspaces={ws} focus={search.nouvelle === 1} onFocused={focused} onAttachmentsChange={setAttached} example={example} onExampleUsed={() => setExample(null)} />

@@ -86,9 +86,9 @@ export function CentrePage() {
 
         <Panel bodyClassName="p-0" title={<span className="flex items-center gap-2 text-gold-ink"><Lozenge />{t('Vous attend')}</span>} action={count(approvals.data ? waiting.length : undefined)}>
           {waiting.length ? (
-            <div className="space-y-2 border-t border-line/70 p-3" data-centre-group="waiting">
+            <div className="divide-y divide-line/70 border-t border-line/70 py-1" data-centre-group="waiting">
               {waiting.map((a) => (
-                <PendingItem key={a.key} a={a} showInstance={all} onDone={() => {
+                <PendingItem key={a.key} a={a} showInstance={all} flat onDone={() => {
                   setAnswered((s) => new Set(s).add(a.key));
                   void qc.invalidateQueries({ queryKey: ['approvals'] });
                   void qc.invalidateQueries({ queryKey: ['activity'] });

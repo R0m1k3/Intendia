@@ -305,7 +305,7 @@ A cold iron-and-slate neutral range with a single warm metal, gold, reserved for
 
 ## Layout
 
-The shell is a 76 px iron rail at the left (desktop, from 768 px): the gold-and-iron logo, the instance tile, then nav items as a 19 px icon over a 12 px label, then at the bottom the ivory "new session" square, search and « Plus ». One `main` on `sheet` is the only element that scrolls. Below 768 px the rail becomes a bottom tab bar on `sheet` with a hairline top (plus safe-area inset), with a « Plus » sheet for the rest of the navigation; a pending approval adds a lozenge to the Sessions tab and a gilded "Vous attend" line floating above the tab bar.
+The shell is a 76 px iron rail at the left (desktop, from 768 px): the gold-and-iron logo, the instance tile, then nav items as a 19 px icon over a 12 px label, then at the bottom the ivory "new session" square, search and « Plus ». One `main` on `sheet` is the only element that scrolls. Below 768 px the rail becomes a bottom tab bar on `sheet` with a hairline top (plus safe-area inset): the rail's first four entries in the same order (Sessions, Activité, Tâches, Planning), then « Plus », a sheet with « Nouvelle session » and « Rechercher » on top and the rest of the navigation in three named groups (Travail, Administration, Compte), the same groups as the rail's « Plus » menu. The Sessions tab opens on the session list (with a « Nouvelle session » button in its header), never on the empty chat; the page to write a first message is `/?nouvelle=1`. A pending approval adds a lozenge to the Sessions tab and, on the other pages, a gilded "Vous attend" line floating above the tab bar that names what is asked (the question, the command), not the session.
 
 Most pages are a list/detail split: a slate list column `clamp(300px, 28vw, 400px)` wide, sticky at full height, hairline on its right, then the white detail pane. On a phone only one of the two shows, with a back arrow in the detail header. In the session list the order is fixed: the gilded "Vous attend" block first, then "Épinglées", then agents and their folders in plain ink. Detail content sits in a column of at most 860 px with 24 px vertical and 16–24 px horizontal padding, blocks 20 px apart. Settings sections are a one-third / two-thirds grid from 768 px, separated by hairlines.
 
@@ -369,7 +369,7 @@ The approval and question cards in the thread: `gold-soft` ground, 1 px `gold` b
 
 ### Navigation
 - **Rail:** iron, 76 px; items are icon over label in `on-iron-soft`; hover and the current page are `iron-raised` with `on-iron` text (the current page adds an `iron-line` inset ring). The new-session control is an ivory square with an iron pen. Badges are red circles with an iron ring.
-- **Phone:** bottom tab bar on sheet, hairline top, 20 px icons; « Plus » opens a sheet panel above it.
+- **Phone:** bottom tab bar on sheet, hairline top, 20 px icons; « Plus » opens a sheet panel above it, grouped (Travail, Administration, Compte) with a 12 px semibold `ink-soft` heading over each group.
 
 ### List rows
 Two lines: the title (16px medium, truncated) with its meta at the right, then where it stands or its time in 14px `ink-soft`. 12 × 14 px padding, 4 px corners; hover `raised`; selected is a sheet row with a hairline ring. A waiting row carries the gold lozenge and "Attend votre réponse"; a pinned row carries the gold pin before its title. Group labels are 14px semibold `ink-soft`, with the lozenge or pin as their icon.

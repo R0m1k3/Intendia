@@ -31,7 +31,8 @@ export function RunRow({ run, instanceLabel }: { run: ActiveRun; instanceLabel: 
   return (
     <li className="flex flex-wrap items-center gap-x-3.5 gap-y-1 px-4 py-3 text-sm">
       {waiting ? <Lozenge /> : <Mark state="readonly" className="animate-pulse" />}
-      <div className="min-w-0 flex-1">
+      {/* basis: on a phone the title keeps its line, the status and the buttons go below it */}
+      <div className="min-w-0 flex-1 basis-56">
         <Link to="/w/$slug/s/$sessionId" params={{ slug: run.workspace, sessionId: run.sessionId }} className="font-medium hover:text-accent-ink">
           {run.title || t('Session sans titre')}
         </Link>

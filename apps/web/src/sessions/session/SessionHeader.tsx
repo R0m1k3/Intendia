@@ -99,7 +99,7 @@ export function SessionHeader({
             </Link>
           )}
           <div className="min-w-0 flex-1">
-            <h2 data-session-title className="truncate text-lg font-semibold leading-snug">{title}</h2>
+            <h2 data-session-title className="truncate text-lg font-semibold leading-snug max-md:line-clamp-2 max-md:whitespace-normal max-md:text-base max-md:[overflow-wrap:anywhere]">{title}</h2>
             <p className="meta mt-0.5 truncate">
               {[instanceLabel, null, sess?.profile ?? 'default', sess?.session.model ? shortModel(sess.session.model) : null, sess ? when(sess.session.createdAt) : null]
                 .map((part, i) => (i === 1
