@@ -66,8 +66,8 @@
       },
       "gold": {
         "role": "secondary",
-        "displayName": "Stanislas Gold",
-        "canonical": "#c8a032",
+        "displayName": "Signal Orange",
+        "canonical": "#f2711c",
         "tonalRamp": [
           "#3c300f",
           "#645019",
@@ -81,8 +81,8 @@
       },
       "gold-ink": {
         "role": "secondary",
-        "displayName": "Gold Ink",
-        "canonical": "#7a5c00",
+        "displayName": "Orange Ink",
+        "canonical": "#b4470a",
         "tonalRamp": [
           "#251c00",
           "#3d2e00",
@@ -96,8 +96,8 @@
       },
       "gold-soft": {
         "role": "secondary",
-        "displayName": "Gilt Wash",
-        "canonical": "#fbf6e6",
+        "displayName": "Orange Wash",
+        "canonical": "#fff3ea",
         "tonalRamp": [
           "#4b4a45",
           "#7e7b73",
@@ -111,8 +111,8 @@
       },
       "gold-line": {
         "role": "secondary",
-        "displayName": "Gilt Hairline",
-        "canonical": "#dcc47c",
+        "displayName": "Orange Hairline",
+        "canonical": "#f6bf94",
         "tonalRamp": [
           "#423b25",
           "#6e623e",
@@ -412,9 +412,9 @@
       "name": "Pin Toggle",
       "kind": "button",
       "refersTo": "pin-toggle-on",
-      "description": "Visible pin button in the session header; gilded when pinned.",
+      "description": "Visible pin button in the session header; orange when pinned.",
       "html": "<div style=\"display:flex;gap:8px\"><button class=\"ds-pin\"><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 17v5\"/><path d=\"M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z\"/></svg>Épingler</button><button class=\"ds-pin ds-pin-on\" aria-pressed=\"true\"><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 17v5\"/><path d=\"M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z\"/></svg>Épinglée</button></div>",
-      "css": ".ds-pin{font-family:'Source Sans 3 Variable',ui-sans-serif,system-ui,sans-serif;display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 14px;border-radius:4px;font-size:14px;font-weight:500;cursor:pointer;transition:background-color 150ms,border-color 150ms,color 150ms,transform 150ms;background:transparent;color:var(--color-ink-soft,#4a4f57);border:1px solid var(--color-line,#d7dbe0);}.ds-pin:hover{background:var(--color-raised,#e6e9ec);color:var(--color-ink,#17191c);}.ds-pin-on{background:var(--color-gold-soft,#fbf6e6);color:var(--color-gold-ink,#7a5c00);border-color:var(--color-gold-line,#dcc47c);}.ds-pin-on:hover{background:var(--color-gold-soft,#fbf6e6);color:var(--color-gold-ink,#7a5c00);border-color:var(--color-gold-ink,#7a5c00);}.ds-pin:focus-visible{outline:2px solid var(--color-ink,#17191c);outline-offset:2px;}"
+      "css": ".ds-pin{font-family:'Source Sans 3 Variable',ui-sans-serif,system-ui,sans-serif;display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 14px;border-radius:4px;font-size:14px;font-weight:500;cursor:pointer;transition:background-color 150ms,border-color 150ms,color 150ms,transform 150ms;background:transparent;color:var(--color-ink-soft,#4a4f57);border:1px solid var(--color-line,#d7dbe0);}.ds-pin:hover{background:var(--color-raised,#e6e9ec);color:var(--color-ink,#17191c);}.ds-pin-on{background:var(--color-gold-soft,#fff3ea);color:var(--color-gold-ink,#b4470a);border-color:var(--color-gold-line,#f6bf94);}.ds-pin-on:hover{background:var(--color-gold-soft,#fff3ea);color:var(--color-gold-ink,#b4470a);border-color:var(--color-gold-ink,#b4470a);}.ds-pin:focus-visible{outline:2px solid var(--color-ink,#17191c);outline-offset:2px;}"
     },
     {
       "name": "Text Input",
@@ -428,7 +428,7 @@
       "name": "Filter Chips",
       "kind": "chip",
       "refersTo": "chip",
-      "description": "Rectangular filters; the selected one is solid ink, never gold.",
+      "description": "Rectangular filters; the selected one is solid ink, never orange.",
       "html": "<div class=\"ds-chips\"><button class=\"ds-chip ds-chip-on\">Tout</button><button class=\"ds-chip\">En cours</button><button class=\"ds-chip\">Non lus</button></div>",
       "css": ".ds-chips{display:flex;gap:6px;}.ds-chip{font-family:'Source Sans 3 Variable',ui-sans-serif,system-ui,sans-serif;height:28px;padding:0 10px;border-radius:4px;border:1px solid var(--color-line,#d7dbe0);background:var(--color-sheet,#fff);color:var(--color-ink-soft,#4a4f57);font-size:14px;cursor:pointer;transition:background-color 150ms,color 150ms;}.ds-chip:hover{background:var(--color-paper,#eef0f2);color:var(--color-ink,#17191c);}.ds-chip-on,.ds-chip-on:hover{background:var(--color-ink,#17191c);border-color:var(--color-ink,#17191c);color:var(--color-sheet,#fff);}.ds-chip:focus-visible{outline:2px solid var(--color-ink,#17191c);outline-offset:2px;}"
     },
@@ -436,23 +436,23 @@
       "name": "Waiting Card",
       "kind": "card",
       "refersTo": "waiting-card",
-      "description": "Approval or question from an agent: gold frame, lozenge heading.",
+      "description": "Approval or question from an agent: orange frame, lozenge heading.",
       "html": "<div class=\"ds-wait\"><div class=\"ds-wait-h\"><svg viewBox=\"0 0 10 10\" width=\"10\" height=\"10\" aria-hidden=\"true\"><path d=\"M5 0.6 9.4 5 5 9.4 0.6 5z\" fill=\"currentColor\"/></svg>Approbation demandée</div><p class=\"ds-wait-p\">Supprimer le dossier build</p><code class=\"ds-wait-c\">rm -rf build/</code></div>",
-      "css": ".ds-wait{font-family:'Source Sans 3 Variable',ui-sans-serif,system-ui,sans-serif;max-width:480px;padding:16px;border-radius:4px;border:1px solid var(--color-gold,#c8a032);background:var(--color-gold-soft,#fbf6e6);color:var(--color-ink,#17191c);}.ds-wait-h{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--color-gold-ink,#7a5c00);}.ds-wait-p{margin:8px 0;font-size:14px;}.ds-wait-c{display:block;padding:8px 12px;border-radius:4px;border:1px solid var(--color-line,#d7dbe0);background:var(--color-sheet,#fff);font-family:'Source Code Pro Variable',ui-monospace,monospace;font-size:14px;}"
+      "css": ".ds-wait{font-family:'Source Sans 3 Variable',ui-sans-serif,system-ui,sans-serif;max-width:480px;padding:16px;border-radius:4px;border:1px solid var(--color-gold,#f2711c);background:var(--color-gold-soft,#fff3ea);color:var(--color-ink,#17191c);}.ds-wait-h{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--color-gold-ink,#b4470a);}.ds-wait-p{margin:8px 0;font-size:14px;}.ds-wait-c{display:block;padding:8px 12px;border-radius:4px;border:1px solid var(--color-line,#d7dbe0);background:var(--color-sheet,#fff);font-family:'Source Code Pro Variable',ui-monospace,monospace;font-size:14px;}"
     },
     {
       "name": "Session List",
       "kind": "custom",
       "refersTo": "list-item",
-      "description": "Slate pane: gilded \"Vous attend\" block, gold-pinned rows, two-line rows.",
-      "html": "<div class=\"ds-list\"><div class=\"ds-wb\"><p class=\"ds-gl ds-gold\"><svg viewBox=\"0 0 10 10\" width=\"10\" height=\"10\" aria-hidden=\"true\"><path d=\"M5 0.6 9.4 5 5 9.4 0.6 5z\" fill=\"currentColor\"/></svg>Vous attend</p><a class=\"ds-row ds-sel\" href=\"#\"><span class=\"ds-t\">approval : supprime les anciens rapports</span><span class=\"ds-s ds-gold\"><svg viewBox=\"0 0 10 10\" width=\"10\" height=\"10\" aria-hidden=\"true\"><path d=\"M5 0.6 9.4 5 5 9.4 0.6 5z\" fill=\"currentColor\"/></svg>Attend votre réponse</span></a></div><p class=\"ds-gl\"><span class=\"ds-gold\" style=\"display:inline-flex\"><svg viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 17v5\"/><path d=\"M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z\"/></svg></span>Épinglées</p><a class=\"ds-row\" href=\"#\"><span class=\"ds-t\">Résumé des ventes de la semaine</span><span class=\"ds-s\">13:02</span></a></div>",
-      "css": ".ds-list{font-family:'Source Sans 3 Variable',ui-sans-serif,system-ui,sans-serif;width:320px;padding:4px 8px 12px;background:var(--color-paper,#eef0f2);}.ds-wb{margin:8px 2px 0;padding-bottom:4px;border-radius:4px;border:1px solid var(--color-gold-line,#dcc47c);background:var(--color-gold-soft,#fbf6e6);}.ds-gl{display:flex;align-items:center;gap:8px;margin:0;padding:16px 14px 6px;font-size:14px;font-weight:600;color:var(--color-ink-soft,#4a4f57);}.ds-gold{color:var(--color-gold-ink,#7a5c00);}.ds-row{display:grid;gap:2px;padding:12px 14px;border-radius:4px;text-decoration:none;color:var(--color-ink,#17191c);transition:background-color 150ms;}.ds-row:hover{background:var(--color-raised,#e6e9ec);}.ds-sel,.ds-sel:hover{background:var(--color-sheet,#fff);box-shadow:0 0 0 1px var(--color-line,#d7dbe0);}.ds-t{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}.ds-s{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--color-ink-faint,#555b63);}.ds-row:focus-visible{outline:2px solid var(--color-ink,#17191c);outline-offset:2px;}"
+      "description": "Slate pane: orange \"Vous attend\" block, orange-pinned rows, two-line rows.",
+      "html": "<div class=\"ds-list\"><div class=\"ds-wb\"><p class=\"ds-gl ds-orange\"><svg viewBox=\"0 0 10 10\" width=\"10\" height=\"10\" aria-hidden=\"true\"><path d=\"M5 0.6 9.4 5 5 9.4 0.6 5z\" fill=\"currentColor\"/></svg>Vous attend</p><a class=\"ds-row ds-sel\" href=\"#\"><span class=\"ds-t\">approval : supprime les anciens rapports</span><span class=\"ds-s ds-orange\"><svg viewBox=\"0 0 10 10\" width=\"10\" height=\"10\" aria-hidden=\"true\"><path d=\"M5 0.6 9.4 5 5 9.4 0.6 5z\" fill=\"currentColor\"/></svg>Attend votre réponse</span></a></div><p class=\"ds-gl\"><span class=\"ds-orange\" style=\"display:inline-flex\"><svg viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 17v5\"/><path d=\"M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z\"/></svg></span>Épinglées</p><a class=\"ds-row\" href=\"#\"><span class=\"ds-t\">Résumé des ventes de la semaine</span><span class=\"ds-s\">13:02</span></a></div>",
+      "css": ".ds-list{font-family:'Source Sans 3 Variable',ui-sans-serif,system-ui,sans-serif;width:320px;padding:4px 8px 12px;background:var(--color-paper,#eef0f2);}.ds-wb{margin:8px 2px 0;padding-bottom:4px;border-radius:4px;border:1px solid var(--color-gold-line,#f6bf94);background:var(--color-gold-soft,#fff3ea);}.ds-gl{display:flex;align-items:center;gap:8px;margin:0;padding:16px 14px 6px;font-size:14px;font-weight:600;color:var(--color-ink-soft,#4a4f57);}.ds-gold{color:var(--color-gold-ink,#b4470a);}.ds-row{display:grid;gap:2px;padding:12px 14px;border-radius:4px;text-decoration:none;color:var(--color-ink,#17191c);transition:background-color 150ms;}.ds-row:hover{background:var(--color-raised,#e6e9ec);}.ds-sel,.ds-sel:hover{background:var(--color-sheet,#fff);box-shadow:0 0 0 1px var(--color-line,#d7dbe0);}.ds-t{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}.ds-s{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--color-ink-faint,#555b63);}.ds-row:focus-visible{outline:2px solid var(--color-ink,#17191c);outline-offset:2px;}"
     },
     {
       "name": "Iron Rail",
       "kind": "nav",
       "refersTo": "nav-rail",
-      "description": "76 px iron rail; current page raised iron, never gold.",
+      "description": "76 px iron rail; current page raised iron, never orange.",
       "html": "<nav class=\"ds-rail\"><a class=\"ds-ri ds-ri-on\" href=\"#\"><svg width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"><path d=\"M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z\"/></svg>Sessions</a><a class=\"ds-ri\" href=\"#\"><svg width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M8 7v7M12 7v4M16 7v9\"/></svg>Tâches</a><a class=\"ds-ri\" href=\"#\"><svg width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"><path d=\"M22 12h-4l-3 9L9 3l-3 9H2\"/></svg>Activité</a></nav>",
       "css": ".ds-rail{border-right:1px solid var(--color-iron-line,#d7dbe0);font-family:'Source Sans 3 Variable',ui-sans-serif,system-ui,sans-serif;width:76px;display:flex;flex-direction:column;gap:2px;padding:14px 6px;background:var(--color-iron,#ffffff);}.ds-ri{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 2px 6px;border-radius:4px;font-size:12px;line-height:1;color:var(--color-on-iron-soft,#4a4f57);text-decoration:none;transition:background-color 150ms,color 150ms;}.ds-ri:hover{background:var(--color-iron-raised,#e9ecef);color:var(--color-on-iron,#17191c);}.ds-ri-on{background:var(--color-iron-raised,#e9ecef);color:var(--color-on-iron,#17191c);font-weight:500;box-shadow:inset 0 0 0 1px var(--color-iron-line,#d7dbe0);}.ds-ri:focus-visible{outline:2px solid var(--color-on-iron,#17191c);outline-offset:2px;}"
     },
@@ -466,11 +466,11 @@
     }
   ],
   "narrative": {
-    "northStar": "Fer et or",
-    "overview": "Wrought iron and gold, after Jean Lamour's gates on place Stanislas. Near-black iron carries the structure of the app: the left rail, the primary buttons, the owner's own chat bubble. Gold appears in exactly two places, both of them \"look here\": what waits for the owner (approvals, questions from an agent) and the sessions he pinned. Everything else is ink on white or on cool slate, in three ink tones, so the gold can be found at a glance on any screen.\n\nThe app is a dense work tool used by one person, on the desktop and as much on the phone. Lists are slate panes of two-line rows, the work area is a white sheet, borders are 1 px hairlines, corners are a 4 px wrought-bar edge. Engraved Marcellus capitals name each screen; everything that is read or operated is set in Source Sans 3 at a 16 px body. Motion is limited to one short entrance and the agent's thinking dots.\n\nThe world explicitly refuses the category default it replaced: a pastel SaaS sidebar with one orange accent sprinkled on every selected thing.",
+    "northStar": "Fer et orange",
+    "overview": "Wrought iron and orange, after Jean Lamour's gates on place Stanislas. Near-black iron carries the structure of the app: the left rail, the primary buttons, the owner's own chat bubble. Orange appears in exactly two places, both of them \"look here\": what waits for the owner (approvals, questions from an agent) and the sessions he pinned. Everything else is ink on white or on cool slate, in three ink tones, so the orange can be found at a glance on any screen.\n\nThe app is a dense work tool used by one person, on the desktop and as much on the phone. Lists are slate panes of two-line rows, the work area is a white sheet, borders are 1 px hairlines, corners are a 4 px wrought-bar edge. Engraved Marcellus capitals name each screen; everything that is read or operated is set in Source Sans 3 at a 16 px body. Motion is limited to one short entrance and the agent's thinking dots.\n\nThe world explicitly refuses the category default it replaced: a pastel SaaS sidebar with one orange accent sprinkled on every selected thing.",
     "keyCharacteristics": [
       "Iron rail and iron primary actions; slate list pane; white sheet.",
-      "Gold only for \"Vous attend\" and pinned sessions, always drawn (SVG lozenge, filled pin), never a glyph.",
+      "Orange only for \"Vous attend\" and pinned sessions, always drawn (SVG lozenge, filled pin), never a glyph.",
       "Three ink tones, monochrome agent avatars, no other hue except status.",
       "Marcellus engraved capitals for screen titles only; Source Sans 3 for everything else; Source Code Pro for code.",
       "4 px radius, hairline borders, flat surfaces; shadows only on floating layers.",
@@ -478,18 +478,18 @@
     ],
     "rules": [
       {
-        "name": "The Gold Means Look Rule",
-        "body": "Gold is used only for what waits for the owner (approvals, questions, an agent waiting for an answer) and for pinned sessions. A selected nav item, a selected row, a primary button or a filter is never gold. If a screen has nothing waiting and nothing pinned, it has no gold.",
+        "name": "The Orange Means Look Rule",
+        "body": "Orange is used only for what waits for the owner (approvals, questions, an agent waiting for an answer) and for pinned sessions. A selected nav item, a selected row, a primary button or a filter is never orange. If a screen has nothing waiting and nothing pinned, it has no orange.",
         "section": "colors"
       },
       {
         "name": "The Three Inks Rule",
-        "body": "Text uses `ink`, `ink-soft` or `ink-faint`, nothing else; status colours speak only for status, and gold text is always `gold-ink` on light grounds (`gold` only on iron).",
+        "body": "Text uses `ink`, `ink-soft` or `ink-faint`, nothing else; status colours speak only for status, and orange text is always `gold-ink` on light grounds (`gold` only on iron).",
         "section": "colors"
       },
       {
         "name": "The Monochrome Agents Rule",
-        "body": "Agents are not told apart by colour. Their avatar is the initials in ink, in a 1.5 px ink ring, on white; gold stays the only colour signal in a list.",
+        "body": "Agents are not told apart by colour. Their avatar is the initials in ink, in a 1.5 px ink ring, on white; orange stays the only colour signal in a list.",
         "section": "colors"
       },
       {
@@ -519,13 +519,13 @@
       },
       {
         "name": "The Flat Sheet Rule",
-        "body": "Cards, panels, list panes, inputs and the approval/question cards have no shadow; they are bordered by a hairline (gold for the waiting cards).",
+        "body": "Cards, panels, list panes, inputs and the approval/question cards have no shadow; they are bordered by a hairline (orange for the waiting cards).",
         "section": "elevation"
       }
     ],
     "dos": [
-      "**Do** keep gold for what waits for the owner and for pinned sessions, drawn as the SVG `Lozenge` (`components/marks.tsx`) or a filled pin.",
-      "**Do** write gold text and marks on light grounds in `gold-ink` (#7a5c00 light, #e3c463 dark); `gold` only on iron or as a border.",
+      "**Do** keep orange for what waits for the owner and for pinned sessions, drawn as the SVG `Lozenge` (`components/marks.tsx`) or a filled pin.",
+      "**Do** write orange text and marks on light grounds in `gold-ink` (#b4470a light, #f7a46b dark); `gold` only on iron or as a border.",
       "**Do** use iron (`accent`) for the one primary action of a view, and ink for selected filters.",
       "**Do** set screen and pane titles in the engraved style (Marcellus, uppercase, 0.04em) and everything else in Source Sans 3.",
       "**Do** set ids, paths, commands, tool and model names and keys in Source Code Pro; times, counts, costs and durations in the 12px `meta` style.",
@@ -538,9 +538,9 @@
       "**Do** pair every status colour with its soft ground and a shape or word, never colour alone."
     ],
     "donts": [
-      "**Don't** use gold for selection, navigation, primary buttons, filters or decoration.",
+      "**Don't** use orange for selection, navigation, primary buttons, filters or decoration.",
       "**Don't** colour agents: no coloured avatars or per-agent hues; the avatar is ink on white in an ink ring.",
-      "**Don't** add a hue beyond iron, slate, ink, gold and the status colours; no gradients on surfaces, no coloured headings.",
+      "**Don't** add a hue beyond iron, slate, ink, orange and the status colours; no gradients on surfaces, no coloured headings.",
       "**Don't** use Marcellus for body text, buttons, labels or numbers, and don't use bold (700+) or light weights.",
       "**Don't** round controls into pills: chips and tags are 4 px rectangles; circles are for avatars, dots and badges.",
       "**Don't** put shadows on cards, panels, list panes, rows or inputs.",

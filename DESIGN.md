@@ -1,6 +1,6 @@
 ---
 name: Intendia
-description: Wrought iron and gold for Hermes Agent; iron carries the structure, gold marks only what waits for the owner.
+description: Wrought iron and orange for Hermes Agent; iron carries the structure, orange marks only what waits for the owner.
 colors:
   paper: "#eef0f2"
   sheet: "#ffffff"
@@ -19,10 +19,10 @@ colors:
   on-iron: "#17191c"
   on-iron-soft: "#4a4f57"
   bubble: "#e3e6ea"
-  gold: "#c8a032"
-  gold-ink: "#7a5c00"
-  gold-soft: "#fbf6e6"
-  gold-line: "#dcc47c"
+  gold: "#f2711c"
+  gold-ink: "#b4470a"
+  gold-soft: "#fff3ea"
+  gold-line: "#f6bf94"
   ok: "#2b5a0c"
   ok-soft: "#e9f5e4"
   dot-ok: "#3b7a16"
@@ -47,10 +47,10 @@ colors:
   dark-on-iron: "#f1efe8"
   dark-on-iron-soft: "#b8b5ab"
   dark-bubble: "#30353b"
-  dark-gold: "#d4b04a"
-  dark-gold-ink: "#e3c463"
-  dark-gold-soft: "#33291a"
-  dark-gold-line: "#6b5a26"
+  dark-gold: "#f2853a"
+  dark-gold-ink: "#f7a46b"
+  dark-gold-soft: "#36220f"
+  dark-gold-line: "#7d4a22"
   dark-ok: "#8fd16a"
   dark-ok-soft: "#1b2a14"
   dark-dot-ok: "#6bbf3a"
@@ -232,9 +232,9 @@ components:
 
 ## Overview
 
-**Creative North Star: "Fer et or"**
+**Creative North Star: "Fer et orange"**
 
-Wrought iron and gold, after Jean Lamour's gates on place Stanislas. The app is light by default (2026-12-02, Michael: « c'est sombre »): white rail with a hairline, slate list, white sheet, the owner's bubble in pale slate. Near-black iron is kept for the primary buttons, the selected filter and the logo. Gold appears in exactly two places, both of them "look here": what waits for the owner (approvals, questions from an agent) and the sessions he pinned. Everything else is ink on white or on cool slate, in three ink tones, so the gold can be found at a glance on any screen.
+Wrought iron after Jean Lamour's gates on place Stanislas, with one orange signal (gold until 2026-12-02, Michael: « je n'aime pas le côté doré, plutôt le orange »; the tokens keep their `gold-*` names). The app is light by default (2026-12-02, Michael: « c'est sombre »): white rail with a hairline, slate list, white sheet, the owner's bubble in pale slate. Near-black iron is kept for the primary buttons, the selected filter and the logo. Orange appears in exactly two places, both of them "look here": what waits for the owner (approvals, questions from an agent) and the sessions he pinned. Everything else is ink on white or on cool slate, in three ink tones, so the orange can be found at a glance on any screen.
 
 The app is a dense work tool used by one person, on the desktop and as much on the phone. Lists are slate panes of two-line rows, the work area is a white sheet, borders are 1 px hairlines, corners are a 4 px wrought-bar edge. Engraved Marcellus capitals name each screen; everything that is read or operated is set in Source Sans 3 at a 16 px body. Motion is limited to one short entrance and the agent's thinking dots.
 
@@ -242,7 +242,7 @@ The world explicitly refuses the category default it replaced: a pastel SaaS sid
 
 **Key Characteristics:**
 - White rail with a hairline, iron primary actions; slate list pane; white sheet; light theme unless the owner picks « Sombre » or « Système ».
-- Gold only for "Vous attend" and pinned sessions, always drawn (SVG lozenge, filled pin), never a glyph.
+- Orange only for "Vous attend" and pinned sessions, always drawn (SVG lozenge, filled pin), never a glyph.
 - Three ink tones, monochrome agent avatars, no other hue except status.
 - Marcellus engraved capitals for screen titles only; Source Sans 3 for everything else; Source Code Pro for code.
 - 4 px radius, hairline borders, flat surfaces; shadows only on floating layers.
@@ -250,7 +250,7 @@ The world explicitly refuses the category default it replaced: a pastel SaaS sid
 
 ## Colors
 
-A cold iron-and-slate neutral range with a single warm metal, gold, reserved for attention.
+A cold iron-and-slate neutral range with a single warm colour, orange, reserved for attention.
 
 ### Primary
 - **Wrought Iron** (`accent`): the primary button, the rail's « new session » square, the selected filter chip, the thinking dots. `accent` is kept as the name of the action colour so every control follows it; in light mode it is iron, in dark mode it flips to ivory (`dark-accent`) so the action stays the highest-contrast thing on the dark sheet.
@@ -259,9 +259,9 @@ A cold iron-and-slate neutral range with a single warm metal, gold, reserved for
 - **On Rail** (`on-iron`, `on-iron-soft`): the rail's selected and resting icons and labels: ink in light mode, ivory (`dark-on-iron`) in dark mode. **Ivory on Iron** (`on-accent`): text on the primary button, a warm off-white.
 
 ### Secondary
-- **Stanislas Gold** (`gold`): the gold of the mark: fill of the lozenge and pin when drawn on iron, the 1 px border of the approval and question cards.
-- **Gold Ink** (`gold-ink`): gold text and gold marks on white or slate (the only gold that passes AA on a light ground): "Vous attend" labels, the lozenge, the pinned pin.
-- **Gilt Wash** (`gold-soft`) with **Gilt Hairline** (`gold-line`): the ground and border of the gilded blocks: the "Vous attend" group of the session list, the pinned state of the header pin toggle, the phone's "Vous attend" line. Also the text selection colour.
+- **Signal Orange** (`gold`): the orange of the mark: fill of the lozenge and pin when drawn on iron, the 1 px border of the approval and question cards.
+- **Orange Ink** (`gold-ink`): orange text and orange marks on white or slate (the only orange that passes AA on a light ground): "Vous attend" labels, the lozenge, the pinned pin.
+- **Orange Wash** (`gold-soft`) with **Orange Hairline** (`gold-line`): the ground and border of the orange blocks: the "Vous attend" group of the session list, the pinned state of the header pin toggle, the phone's "Vous attend" line. Also the text selection colour.
 
 ### Neutral
 - **Slate Paper** (`paper`): the list pane and the app background.
@@ -275,11 +275,11 @@ A cold iron-and-slate neutral range with a single warm metal, gold, reserved for
 - **Ok / Warn / Bad** (`ok`, `warn`, `bad`, each with a `-soft` ground; `dot-ok` for the small dot): health, failures and destructive actions only. Rail badges are `bad` with sheet text and mean something failed.
 
 ### Named Rules
-**The Gold Means Look Rule.** Gold is used only for what waits for the owner (approvals, questions, an agent waiting for an answer) and for pinned sessions. A selected nav item, a selected row, a primary button or a filter is never gold. If a screen has nothing waiting and nothing pinned, it has no gold.
+**The Orange Means Look Rule.** Orange is used only for what waits for the owner (approvals, questions, an agent waiting for an answer) and for pinned sessions. A selected nav item, a selected row, a primary button or a filter is never orange. If a screen has nothing waiting and nothing pinned, it has no orange.
 
-**The Three Inks Rule.** Text uses `ink`, `ink-soft` or `ink-faint`, nothing else; status colours speak only for status, and gold text is always `gold-ink` on light grounds (`gold` only on iron).
+**The Three Inks Rule.** Text uses `ink`, `ink-soft` or `ink-faint`, nothing else; status colours speak only for status, and orange text is always `gold-ink` on light grounds (`gold` only on iron).
 
-**The Monochrome Agents Rule.** Agents are not told apart by colour. Their avatar is the initials in ink, in a 1.5 px ink ring, on white; gold stays the only colour signal in a list.
+**The Monochrome Agents Rule.** Agents are not told apart by colour. Their avatar is the initials in ink, in a 1.5 px ink ring, on white; orange stays the only colour signal in a list.
 
 ## Typography
 
@@ -308,9 +308,9 @@ A cold iron-and-slate neutral range with a single warm metal, gold, reserved for
 
 ## Layout
 
-The shell is a 76 px white rail at the left with a hairline on its right (desktop, from 768 px): the gold-and-iron logo, then nav items as a 19 px icon over a 12 px label, then at the bottom the iron "new session" square, search and « Plus ». The instance is not on the rail: « Plus » opens on an « Instance » group (the instance and its state; with several, the list to change it and « Gérer les instances »). One `main` on `sheet` is the only element that scrolls. Below 768 px the rail becomes a bottom tab bar on `sheet` with a hairline top (plus safe-area inset): the rail's first four entries in the same order (Sessions, Activité, Tâches, Planning), then « Plus », a sheet with « Nouvelle session » and « Rechercher » on top and the rest of the navigation in three named groups (Travail, Administration, Compte), the same groups as the rail's « Plus » menu. The Sessions tab opens on the session list (with a « Nouvelle session » button in its header), never on the empty chat; the page to write a first message is `/?nouvelle=1`. A pending approval adds a lozenge to the Sessions tab and, on the other pages, a gilded "Vous attend" line floating above the tab bar that names what is asked (the question, the command), not the session.
+The shell is a 76 px white rail at the left with a hairline on its right (desktop, from 768 px): the orange-and-iron logo, then nav items as a 19 px icon over a 12 px label, then at the bottom the iron "new session" square, search and « Plus ». The instance is not on the rail: « Plus » opens on an « Instance » group (the instance and its state; with several, the list to change it and « Gérer les instances »). One `main` on `sheet` is the only element that scrolls. Below 768 px the rail becomes a bottom tab bar on `sheet` with a hairline top (plus safe-area inset): the rail's first four entries in the same order (Sessions, Activité, Tâches, Planning), then « Plus », a sheet with « Nouvelle session » and « Rechercher » on top and the rest of the navigation in three named groups (Travail, Administration, Compte), the same groups as the rail's « Plus » menu. The Sessions tab opens on the session list (with a « Nouvelle session » button in its header), never on the empty chat; the page to write a first message is `/?nouvelle=1`. A pending approval adds a lozenge to the Sessions tab and, on the other pages, an orange "Vous attend" line floating above the tab bar that names what is asked (the question, the command), not the session.
 
-Most pages are a list/detail split: a slate list column `clamp(300px, 28vw, 400px)` wide, sticky at full height, hairline on its right, then the white detail pane. On a phone only one of the two shows, with a back arrow in the detail header. In the session list the order is fixed: the gilded "Vous attend" block first (each line says what is asked, then « Dossier · agent · Répondre »), then "Épinglées", the channels, then one group per folder (folder icon, name, count; folds; « + » starts a session there) whose rows are the title over « agent · time », and last « Sans dossier » (Telegram, terminal, crons…), folded. A session shows once. Filters are « Toutes / En cours / Non lues »; there is no source menu (an address with `?source=` shows a removable chip). Detail content sits in a column of at most 860 px with 24 px vertical and 16–24 px horizontal padding, blocks 20 px apart. Settings sections are a one-third / two-thirds grid from 768 px, separated by hairlines.
+Most pages are a list/detail split: a slate list column `clamp(300px, 28vw, 400px)` wide, sticky at full height, hairline on its right, then the white detail pane. On a phone only one of the two shows, with a back arrow in the detail header. In the session list the order is fixed: the orange "Vous attend" block first (each line says what is asked, then « Dossier · agent · Répondre »), then "Épinglées", the channels, then one group per folder (folder icon, name, count; folds; « + » starts a session there) whose rows are the title over « agent · time », and last « Sans dossier » (Telegram, terminal, crons…), folded. A session shows once. Filters are « Toutes / En cours / Non lues »; there is no source menu (an address with `?source=` shows a removable chip). Detail content sits in a column of at most 860 px with 24 px vertical and 16–24 px horizontal padding, blocks 20 px apart. Settings sections are a one-third / two-thirds grid from 768 px, separated by hairlines.
 
 Spacing follows the 4 px grid; the observed rhythm is 4/6/8/10/12/14/16/20/24 px: 8 px between controls, 12–14 px row padding, 16 px card padding. `md` (768 px) is the one breakpoint that changes the structure.
 
@@ -328,11 +328,11 @@ Flat by default. Depth comes from tone (iron rail, slate list pane, white sheet)
 - **Hairline ring** (`0 0 0 1px var(--color-line)`): the selected list row; `inset 0 0 0 1px var(--color-iron-line)` for the selected rail item.
 
 ### Named Rules
-**The Flat Sheet Rule.** Cards, panels, list panes, inputs and the approval/question cards have no shadow; they are bordered by a hairline (gold for the waiting cards).
+**The Flat Sheet Rule.** Cards, panels, list panes, inputs and the approval/question cards have no shadow; they are bordered by a hairline (orange for the waiting cards).
 
 ## Shapes
 
-One radius: 4 px, the edge of a wrought bar, on buttons, inputs, chips, tags, cards, list rows, the chat bubble, rail items and code blocks. 6–8 px only for sheets and dialogs; 3 px for the smallest marks. Circles are reserved for agent avatars, status dots and rail badges. The two gold marks are drawn geometry: a lozenge (a square on its point, SVG) and a filled pin. Borders are always 1 px; the agent avatar ring is 1.5 px.
+One radius: 4 px, the edge of a wrought bar, on buttons, inputs, chips, tags, cards, list rows, the chat bubble, rail items and code blocks. 6–8 px only for sheets and dialogs; 3 px for the smallest marks. Circles are reserved for agent avatars, status dots and rail badges. The two orange marks are drawn geometry: a lozenge (a square on its point, SVG) and a filled pin. Borders are always 1 px; the agent avatar ring is 1.5 px.
 
 ## Components
 
@@ -350,7 +350,7 @@ The session header's visible pin button (icon only on the phone, "Épingler" on 
 
 ### Chips
 - **Style:** 28 px high, 4 px corners, hairline border, sheet ground, `ink-soft` text, optional count in mono at 70% opacity.
-- **State:** selected is solid ink with sheet text (never gold); hover unselected to `paper` and `ink`.
+- **State:** selected is solid ink with sheet text (never orange); hover unselected to `paper` and `ink`.
 
 ### Tags
 Small rectangular labels (12px medium, `raised` ground, `ink-soft`, 4 px corners). Never pill-shaped.
@@ -363,7 +363,7 @@ Small rectangular labels (12px medium, `raised` ground, `ink-soft`, 4 px corners
 - **Internal Padding:** 16 px; header 12 × 16 px, min 48 px.
 
 ### Waiting cards (signature)
-The approval and question cards in the thread: `gold-soft` ground, 1 px `gold` border, 4 px corners, 16 px padding, a heading in 14px semibold `gold-ink` led by the gold lozenge ("Approbation demandée"), then standard buttons (primary first, danger last). The same gilded vocabulary forms the "Vous attend" block at the top of the session list (`gold-line` border) and the phone's floating "Vous attend" line.
+The approval and question cards in the thread: `gold-soft` ground, 1 px `gold` border, 4 px corners, 16 px padding, a heading in 14px semibold `gold-ink` led by the orange lozenge ("Approbation demandée"), then standard buttons (primary first, danger last). The same orange vocabulary forms the "Vous attend" block at the top of the session list (`gold-line` border) and the phone's floating "Vous attend" line.
 
 ### Inputs / Fields
 - **Style:** 36 px high, sheet ground, hairline border, 4 px corners, 14px text, `ink-faint` placeholder.
@@ -375,19 +375,19 @@ The approval and question cards in the thread: `gold-soft` ground, 1 px `gold` b
 - **Phone:** bottom tab bar on sheet, hairline top, 20 px icons; « Plus » opens a sheet panel above it, grouped (Travail, Administration, Compte) with a 12 px semibold `ink-soft` heading over each group.
 
 ### List rows
-Two lines: the title (16px medium, truncated) with its meta at the right, then where it stands or its time in 14px `ink-soft`. 12 × 14 px padding, 4 px corners; hover `raised`; selected is a sheet row with a hairline ring. A waiting row carries the gold lozenge and "Attend votre réponse"; a pinned row carries the gold pin before its title. Group labels are 14px semibold `ink-soft`, with the lozenge or pin as their icon.
+Two lines: the title (16px medium, truncated) with its meta at the right, then where it stands or its time in 14px `ink-soft`. 12 × 14 px padding, 4 px corners; hover `raised`; selected is a sheet row with a hairline ring. A waiting row carries the orange lozenge and "Attend votre réponse"; a pinned row carries the orange pin before its title. Group labels are 14px semibold `ink-soft`, with the lozenge or pin as their icon.
 
 ### Chat
 The owner's message is a right-aligned iron bubble (`bubble`, ivory text, 4 px corners, 10 × 16 px). Agent answers are unboxed markdown at 16px/1.6 beside a 28 px monochrome avatar. Code blocks sit on sheet with a hairline; inline code on `raised`. The composer is a bordered sheet block at the bottom of the session, the primary place of action.
 
 ### Logo
-A 32 px iron square (6 px corners) bearing a gold wrought-iron flourish under a gold lozenge, at 40 px on the rail; the wordmark pairs it with "INTENDIA" in engraved capitals.
+A 32 px iron square (6 px corners) bearing an orange wrought-iron flourish under an orange lozenge, at 40 px on the rail; the wordmark pairs it with "INTENDIA" in engraved capitals.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** keep gold for what waits for the owner and for pinned sessions, drawn as the SVG `Lozenge` (`components/marks.tsx`) or a filled pin.
-- **Do** write gold text and marks on light grounds in `gold-ink` (#7a5c00 light, #e3c463 dark); `gold` only on iron or as a border.
+- **Do** keep orange for what waits for the owner and for pinned sessions, drawn as the SVG `Lozenge` (`components/marks.tsx`) or a filled pin.
+- **Do** write orange text and marks on light grounds in `gold-ink` (#b4470a light, #f7a46b dark); `gold` only on iron or as a border.
 - **Do** use iron (`accent`) for the one primary action of a view, and ink for selected filters.
 - **Do** set screen and pane titles in the engraved style (Marcellus, uppercase, 0.04em) and everything else in Source Sans 3.
 - **Do** set ids, paths, commands, tool and model names and keys in Source Code Pro; times, counts, costs and durations in the 12px `meta` style.
@@ -400,9 +400,9 @@ A 32 px iron square (6 px corners) bearing a gold wrought-iron flourish under a 
 - **Do** pair every status colour with its soft ground and a shape or word, never colour alone.
 
 ### Don't:
-- **Don't** use gold for selection, navigation, primary buttons, filters or decoration.
+- **Don't** use orange for selection, navigation, primary buttons, filters or decoration.
 - **Don't** colour agents: no coloured avatars or per-agent hues; the avatar is ink on white in an ink ring.
-- **Don't** add a hue beyond iron, slate, ink, gold and the status colours; no gradients on surfaces, no coloured headings.
+- **Don't** add a hue beyond iron, slate, ink, orange and the status colours; no gradients on surfaces, no coloured headings.
 - **Don't** use Marcellus for body text, buttons, labels or numbers, and don't use bold (700+) or light weights.
 - **Don't** round controls into pills: chips and tags are 4 px rectangles; circles are for avatars, dots and badges.
 - **Don't** put shadows on cards, panels, list panes, rows or inputs.

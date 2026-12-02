@@ -258,13 +258,13 @@ export function LogoMark({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 32 32" aria-hidden className={className}>
       <rect width="32" height="32" rx="6" fill="#17191c" />
-      <g fill="none" stroke="#c8a032" strokeWidth="1.6" strokeLinecap="round">
+      <g fill="none" stroke="#f2711c" strokeWidth="1.6" strokeLinecap="round">
         <path d="M16 18.5v6.2" />
         <path d="M10 25.5h12" />
         <path d="M15.2 21.6c-2.6.2-5-1-5.4-3.2-.3-1.6.8-2.8 2.2-2.8 1.1 0 1.9.8 1.8 1.8" />
         <path d="M16.8 21.6c2.6.2 5-1 5.4-3.2.3-1.6-.8-2.8-2.2-2.8-1.1 0-1.9.8-1.8 1.8" />
       </g>
-      <path d="M16 4.6l4.6 6.4-4.6 6.4-4.6-6.4z" fill="#c8a032" />
+      <path d="M16 4.6l4.6 6.4-4.6 6.4-4.6-6.4z" fill="#f2711c" />
     </svg>
   );
 }
