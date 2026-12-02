@@ -1,4 +1,4 @@
-import { Columns2, Pin, Trash2 } from 'lucide-react';
+import { Columns2, Trash2 } from 'lucide-react';
 import { Lozenge } from '../components/marks';
 import type { RecentSession } from '../api';
 import type { RunState } from './running';
@@ -42,12 +42,16 @@ function RunBadge({ run, subagents }: { run: RunState; subagents?: number }) {
  * One session of the inbox column: title, time, workspace or search hit, source tag; highlighted when open, tinted
  * with the agent's state while it works (`run`).
  */
-export function SessionRow({ s, open, onBeside, run, subagents, onRemove, busy, unread, compact }: {
+export function SessionRow({ s, open, onBeside, run, subagents, onRemove, busy, unread, compact, agent, asks }: {
   s: RecentSession; open: boolean; onBeside?: (slug: string, id: string) => void; run?: RunState;
   /** moved since it was last open in this browser (sessions/unread.ts) */
   unread?: boolean;
-  /** one line, inside an agent's folder (AgentsPane) */
+  /** title over a small line, in the sessions column (AgentsPane) */
   compact?: boolean;
+  /** compact: the agent before the time (« magasins · 14:05 ») */
+  agent?: string;
+  /** compact, « Vous attend »: what the agent asks in place of the title, and where (« Dossier · agent ») */
+  asks?: { what: string; where: string };
   /** run `subagents`: how many work */
   subagents?: number;
   /** the trash shown on hover (disabled while the agent works or the deletion runs: `busy`) */
@@ -67,15 +71,16 @@ export function SessionRow({ s, open, onBeside, run, subagents, onRemove, busy, 
         {compact ? (
           <>
             <span aria-hidden className={cx('mt-[9px] size-1.5 shrink-0 rounded-full', unread ? 'bg-accent' : 'bg-transparent')} />
-            {/* two lines: the title, then where it stands (or its time) in secondary ink; the gold pin when pinned */}
+            {/* two lines: the title, then where it stands (or its time) in secondary ink; pinned ones sit under « Épinglées » */}
             <span className="min-w-0 flex-1">
               <span className="flex items-center gap-1.5">
-                {s.pinned && <Pin className="size-3.5 shrink-0 fill-current text-gold-ink" strokeWidth={1.75} role="img" aria-label={t('Épinglée')} />}
-                <span className={cx('min-w-0 flex-1 truncate text-sm leading-6', unread ? 'font-semibold text-ink' : 'text-ink')}>{s.title}</span>
+                <span className={cx('min-w-0 flex-1 truncate text-sm leading-6', unread || asks ? 'font-semibold text-ink' : 'text-ink')} title={asks ? asks.what : undefined}>{asks ? asks.what : s.title}</span>
               </span>
               {unread && <span className="sr-only">{t('non lu')}</span>}
-              <span className={cx('block meta', onRemove && 'md:group-hover:invisible md:group-focus-within:invisible')}>
-                {run ? <RunBadge run={run} subagents={subagents} /> : when(s.at)}
+              <span className={cx('block truncate meta', onRemove && 'md:group-hover:invisible md:group-focus-within:invisible')}>
+                {asks ? (
+                  <>{asks.where} · <span className="font-medium text-gold-ink">{t('Répondre')}</span></>
+                ) : run ? <RunBadge run={run} subagents={subagents} /> : agent ? `${agent} · ${when(s.at)}` : when(s.at)}
               </span>
             </span>
           </>

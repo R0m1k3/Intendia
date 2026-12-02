@@ -4,9 +4,10 @@
 @custom-variant touch (@media (pointer: coarse));
 
 /*
- * Intendia, "Fer et or": wrought iron and gold, after Jean Lamour's gates. Iron (near-black) carries the structure:
- * rail, primary buttons, the user's bubble. Gold appears only where the owner must look: what waits for him
- * (approvals, questions) and the pinned sessions. Everything else is ink on white or on slate; three ink tones.
+ * Intendia, "Fer et orange": wrought iron after Jean Lamour's gates, one orange signal. Light by default: white rail
+ * and sheet, slate list, pale slate bubble; iron (near-black) is kept for the primary buttons and the logo. Orange (the
+ * `gold-*` tokens, gold until 2026-12-02) appears only where the owner must look: what waits for him (approvals,
+ * questions) and the pinned sessions. Everything else is ink on white or on slate; three ink tones.
  * `accent` is the action colour (iron), kept under that name so every control follows.
  */
 @theme {
@@ -26,16 +27,17 @@
   --color-accent-soft: #e3e6ea;
   --color-on-accent: #f1efe8;
   --color-accent-ink: #17191c;
-  --color-iron: #17191c;
-  --color-iron-raised: #26292d;
-  --color-iron-line: #363a40;
-  --color-on-iron: #f1efe8;
-  --color-on-iron-soft: #b8b5ab;
-  --color-bubble: #17191c;
-  --color-gold: #c8a032;
-  --color-gold-ink: #7a5c00;
-  --color-gold-soft: #fbf6e6;
-  --color-gold-line: #dcc47c;
+  /* light theme: the rail is a white sheet with a hairline, the owner's bubble pale slate (Michael 2026-12-02: « c'est sombre ») */
+  --color-iron: #ffffff;
+  --color-iron-raised: #e9ecef;
+  --color-iron-line: #d7dbe0;
+  --color-on-iron: #17191c;
+  --color-on-iron-soft: #4a4f57;
+  --color-bubble: #e3e6ea;
+  --color-gold: #f2711c;
+  --color-gold-ink: #b4470a;
+  --color-gold-soft: #fff3ea;
+  --color-gold-line: #f6bf94;
   --color-ok: #2b5a0c;
   --color-ok-soft: #e9f5e4;
   --color-dot-ok: #3b7a16;
@@ -103,10 +105,12 @@
     --color-iron-raised: #1e2125;
     --color-bubble: #30353b;
     --color-iron-line: #2a2e33;
-    --color-gold: #d4b04a;
-    --color-gold-ink: #e3c463;
-    --color-gold-soft: #33291a;
-    --color-gold-line: #6b5a26;
+    --color-on-iron: #f1efe8;
+    --color-on-iron-soft: #b8b5ab;
+    --color-gold: #f2853a;
+    --color-gold-ink: #f7a46b;
+    --color-gold-soft: #36220f;
+    --color-gold-line: #7d4a22;
     --color-ok: #8fd16a;
     --color-ok-soft: #1b2a14;
     --color-dot-ok: #6bbf3a;
@@ -133,12 +137,14 @@
       --color-accent-ink: #ecebe6;
       --color-iron: #0a0b0d;
       --color-iron-raised: #1e2125;
-    --color-bubble: #30353b;
+      --color-bubble: #30353b;
       --color-iron-line: #2a2e33;
-      --color-gold: #d4b04a;
-      --color-gold-ink: #e3c463;
-      --color-gold-soft: #33291a;
-      --color-gold-line: #6b5a26;
+      --color-on-iron: #f1efe8;
+      --color-on-iron-soft: #b8b5ab;
+      --color-gold: #f2853a;
+      --color-gold-ink: #f7a46b;
+      --color-gold-soft: #36220f;
+      --color-gold-line: #7d4a22;
       --color-ok: #8fd16a;
       --color-ok-soft: #1b2a14;
       --color-dot-ok: #6bbf3a;

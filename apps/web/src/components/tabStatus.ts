@@ -17,7 +17,7 @@ export type BadgeKind = 'waiting' | 'running';
  * favicon sits on the browser's tab bar, not on the page.
  */
 export const BADGES: Record<BadgeKind, { color: string; x: number; y: number; ring: number; dot: number }> = {
-  waiting: { color: '#c8a032', x: 44, y: 20, ring: 20, dot: 15 },
+  waiting: { color: '#f2711c', x: 44, y: 20, ring: 20, dot: 15 },
   running: { color: '#17191c', x: 48, y: 48, ring: 15, dot: 11 },
 };
 const APP = 'Intendia';

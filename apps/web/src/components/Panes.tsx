@@ -26,12 +26,13 @@ export function SplitView({ list, children, selected, listHidden = false, label,
           selected && !phoneBoth && 'max-md:hidden',
           listHidden === true && 'md:hidden',
           listHidden === 'narrow' && 'md:max-xl:hidden',
-          phoneBoth && 'max-md:border-t',
+          // phones: the list takes the room left (a short list must not leave the empty home stretched above it)
+          phoneBoth && 'max-md:flex-1 max-md:border-t',
         )}
       >
         {list}
       </aside>
-      <div data-detail-pane="" className={cx('min-w-0 flex-1', !selected && !phoneBoth && 'max-md:hidden')}>{children}</div>
+      <div data-detail-pane="" className={cx('min-w-0 flex-1', !selected && !phoneBoth && 'max-md:hidden', phoneBoth && 'max-md:flex-none')}>{children}</div>
     </div>
   );
 }

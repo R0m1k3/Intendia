@@ -236,7 +236,7 @@ export function SettingsPage() {
   const [adding, setAdding] = useState(false);
   /** Instance whose form is open in its row (Modifier). */
   const [editing, setEditing] = useState<string | null>(null);
-  const [theme, setTheme] = useState<Theme>((localStorage.getItem('intendia-theme') as Theme) ?? 'system');
+  const [theme, setTheme] = useState<Theme>((localStorage.getItem('intendia-theme') as Theme) ?? 'light');
   const [lang, setLang] = useState<LangSetting>(langSetting);
   const remove = useMutation({
     meta: { done: t('Retiré') },

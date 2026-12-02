@@ -1,9 +1,9 @@
 // The palette of styles.css, light and dark: every pair used for a text reaches 4.5:1 (WCAG AA). The bright `gold`
-// does not on white: it is a fill (lozenge on iron, frames), never a text colour on white; gold text is `gold-ink`.
+// (orange since 2026-12-02) does not on white: it is a fill (lozenge, frames), never a text colour on white; its text is `gold-ink`.
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { AGENT_COLORS } from '../sessions/agentTree';
+import { AGENT_COLORS } from '../agents/initials';
 
 const SRC = join(import.meta.dirname, '..');
 const css = readFileSync(join(SRC, 'styles.css'), 'utf8');
@@ -51,7 +51,7 @@ describe.each([['light', light], ['dark', dark]] as const)('%s palette', (_name,
   });
 });
 
-it('knows why: the bright gold on white is far from 4.5:1', () => {
+it('knows why: the bright orange on white is far from 4.5:1', () => {
   expect(contrast('#ffffff', '#000000')).toBeCloseTo(21, 5);
   expect(contrast(light.gold!, light.sheet!)).toBeLessThan(3);
 });

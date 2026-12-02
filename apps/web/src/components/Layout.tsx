@@ -9,7 +9,7 @@ import { currentTab, navTarget, setTab, useCurrentInstance, useUrlInstance, type
 import { Approvals } from './Approvals';
 import { CommandPalette, shortcutLabel } from './CommandPalette';
 import type { PaletteMode } from './palette';
-import { InstanceRail, InstanceSwitcher } from './InstanceSwitcher';
+import { InstanceChoices, InstanceSwitcher } from './InstanceSwitcher';
 import { EMBEDDED, isSideChatKey, toggleFromFrame } from '../chat/embed';
 import { flushDrafts } from '../chat/draft';
 import { useChat } from '../chat/columns';
@@ -78,7 +78,7 @@ export function activeKey(pathname: string): string | null {
 
 /** A page of the rail: icon over a short label. */
 const RAIL_ITEM = 'flex w-full flex-col items-center gap-1 rounded-md px-0.5 pb-1.5 pt-2 text-on-iron-soft transition-colors hover:bg-iron-raised hover:text-on-iron';
-/** Selected page: raised iron, ivory text and icon (gold is kept for what waits; the ! classes win over the hover). */
+/** Selected page: raised slate, ink text and icon (gold is kept for what waits; the ! classes win over the hover). */
 const RAIL_ON = '!bg-iron-raised !text-on-iron font-medium shadow-[inset_0_0_0_1px_var(--color-iron-line)]';
 /** A line of the « Plus » menu. */
 const MORE_ITEM = 'flex w-full items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-left text-sm text-ink hover:bg-raised focus:bg-raised focus:outline-none';
@@ -257,16 +257,14 @@ function FullLayout() {
 
   return (
     <div className="flex h-full flex-col md:flex-row">
-      <aside className="hidden w-[76px] shrink-0 flex-col items-center gap-1 bg-iron pb-3 pt-3.5 text-on-iron md:flex [&_:focus-visible]:outline-on-iron" aria-label={t('Barre latérale')}>
+      <aside className="hidden w-[76px] shrink-0 flex-col items-center gap-1 border-r border-iron-line bg-iron pb-3 pt-3.5 text-on-iron md:flex [&_:focus-visible]:outline-on-iron" aria-label={t('Barre latérale')}>
         <Link to="/" title="Intendia" className="mb-1 rounded-md focus-visible:outline-2"><LogoMark className="size-10" /></Link>
-        <InstanceRail />
-        <div className="my-1.5 h-px w-8 shrink-0 bg-iron-line" />
         <nav className="flex min-h-0 w-full flex-1 flex-col items-center gap-0.5 overflow-y-auto px-1.5" aria-label={t('Navigation principale')}>
           {NAV.filter((n) => n.group === 'rail').map(railEntry)}
         </nav>
         <div className="flex w-full flex-col items-center gap-0.5 px-1.5 pt-2">
           <Link to="/chat/nouvelle" preload={false} title={t('Nouvelle session')} aria-label={t('Nouvelle session')}
-            className="mb-1 flex size-10 items-center justify-center rounded-md bg-on-iron text-iron transition-colors hover:bg-sheet">
+            className="mb-1 flex size-10 items-center justify-center rounded-md bg-accent text-on-accent transition-colors hover:bg-accent-strong">
             <PenLine className="size-[18px]" strokeWidth={1.75} />
           </Link>
           <button type="button" onClick={() => openPalette()} aria-haspopup="dialog"
@@ -282,7 +280,10 @@ function FullLayout() {
           >
             {(close) => (
               <>
-                <MoreLabel first>{t('Travail')}</MoreLabel>
+                {/* the instance left the rail (2026-12-02): it is chosen here, as in the phone's « Plus » */}
+                <MoreLabel first>{instances.length > 1 ? t('Instances') : t('Instance')}</MoreLabel>
+                <InstanceChoices close={close} />
+                <MoreLabel>{t('Travail')}</MoreLabel>
                 {NAV.filter((n) => n.group === 'more' && n.section === 'work').map((n) => moreLink(n, close))}
                 {!onSession && inst && (
                   <button type="button" role="menuitem" className={MORE_ITEM} onClick={() => { close(); if (side) closeSide(); else openSide(); }}>
