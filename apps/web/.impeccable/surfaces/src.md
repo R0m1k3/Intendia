@@ -17,7 +17,7 @@ OWN-WORLD: Iron #17191c rail and primary buttons, user bubble iron with #f1efe8 
 
 STORY: The owner opens Intendia and sees, before anything else, what waits for him in gold, then his pinned sessions, then the rest in plain ink. He pins a session with one visible button in its header and finds it at the top of the list.
 
-FIRST VIEWPORT: Desktop: iron rail left (gold lozenge logo, nav icons, active item gold-tinted), slate session list with "Vous attend" then "Épinglées" groups at top, white sheet on the right with the Marcellus screen title and the composer at the bottom as primary action. Phone: list as full-width rows, same group order; session screen header shows the pin button (icon only).
+FIRST VIEWPORT: Desktop (light by default since 2026-12-02, « c'est sombre »): white rail left with a hairline (iron-and-gold logo, nav icons, active item raised slate), slate session list with "Vous attend" then "Épinglées" groups at top, then one group per folder, white sheet on the right with the Marcellus screen title and the composer at the bottom as primary action. Phone: list as full-width rows, same group order; session screen header shows the pin button (icon only).
 
 FORM: Operate standard controls rebuilt in iron-and-gold vocabulary; form 6 on my ordered list; seed:d5306a2ead28e7a3.
 
@@ -27,5 +27,5 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 Gold is scarce: a status that changes (waiting → answered) changes in place, the list does not jump. On phone, lists fold into full-width rows.
 
 ## Open decisions
-- Mono-instance work (other session, 0.2.0) may remove the instance rail; keep the rail light so it can go.
+- Instance rail removed 2026-12-02 (option C): the instance is chosen in « Plus ».
 - PR #180 (Configuration) fate not decided.

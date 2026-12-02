@@ -39,7 +39,8 @@ import '@fontsource-variable/source-code-pro';
 import './styles.css';
 
 const savedTheme = localStorage.getItem('intendia-theme');
-if (savedTheme === 'light' || savedTheme === 'dark') document.documentElement.classList.add(savedTheme);
+// light unless the owner picked « Sombre » or « Système » (2026-12-02: the system's dark mode made the app dark)
+if (savedTheme !== 'system') document.documentElement.classList.add(savedTheme === 'dark' ? 'dark' : 'light');
 document.documentElement.lang = getLang();
 
 declare module '@tanstack/react-query' {

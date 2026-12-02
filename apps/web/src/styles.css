@@ -4,8 +4,8 @@
 @custom-variant touch (@media (pointer: coarse));
 
 /*
- * Intendia, "Fer et or": wrought iron and gold, after Jean Lamour's gates. Iron (near-black) carries the structure:
- * rail, primary buttons, the user's bubble. Gold appears only where the owner must look: what waits for him
+ * Intendia, "Fer et or": wrought iron and gold, after Jean Lamour's gates. Light by default: white rail and sheet,
+ * slate list, pale slate bubble; iron (near-black) is kept for the primary buttons and the logo. Gold appears only where the owner must look: what waits for him
  * (approvals, questions) and the pinned sessions. Everything else is ink on white or on slate; three ink tones.
  * `accent` is the action colour (iron), kept under that name so every control follows.
  */
@@ -26,12 +26,13 @@
   --color-accent-soft: #e3e6ea;
   --color-on-accent: #f1efe8;
   --color-accent-ink: #17191c;
-  --color-iron: #17191c;
-  --color-iron-raised: #26292d;
-  --color-iron-line: #363a40;
-  --color-on-iron: #f1efe8;
-  --color-on-iron-soft: #b8b5ab;
-  --color-bubble: #17191c;
+  /* light theme: the rail is a white sheet with a hairline, the owner's bubble pale slate (Michael 2026-12-02: « c'est sombre ») */
+  --color-iron: #ffffff;
+  --color-iron-raised: #e9ecef;
+  --color-iron-line: #d7dbe0;
+  --color-on-iron: #17191c;
+  --color-on-iron-soft: #4a4f57;
+  --color-bubble: #e3e6ea;
   --color-gold: #c8a032;
   --color-gold-ink: #7a5c00;
   --color-gold-soft: #fbf6e6;
@@ -103,6 +104,8 @@
     --color-iron-raised: #1e2125;
     --color-bubble: #30353b;
     --color-iron-line: #2a2e33;
+    --color-on-iron: #f1efe8;
+    --color-on-iron-soft: #b8b5ab;
     --color-gold: #d4b04a;
     --color-gold-ink: #e3c463;
     --color-gold-soft: #33291a;
@@ -133,8 +136,10 @@
       --color-accent-ink: #ecebe6;
       --color-iron: #0a0b0d;
       --color-iron-raised: #1e2125;
-    --color-bubble: #30353b;
+      --color-bubble: #30353b;
       --color-iron-line: #2a2e33;
+      --color-on-iron: #f1efe8;
+      --color-on-iron-soft: #b8b5ab;
       --color-gold: #d4b04a;
       --color-gold-ink: #e3c463;
       --color-gold-soft: #33291a;

@@ -7,7 +7,7 @@ import { useCallback } from 'react';
 import { api } from '../api';
 import { cx } from '../components/ui';
 import { t } from '../i18n';
-import { AGENT_COLORS, agentColor, agentInitials } from '../sessions/agentTree';
+import { AGENT_COLORS, agentColor, agentInitials } from './initials';
 
 const COLOR_NAMES = [t('Orange'), t('Bleu'), t('Vert'), t('Violet'), t('Framboise'), t('Turquoise'), t('Ocre'), t('Ardoise')];
 

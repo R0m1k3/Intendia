@@ -13,12 +13,12 @@ colors:
   accent-strong: "#33373d"
   accent-soft: "#e3e6ea"
   on-accent: "#f1efe8"
-  iron: "#17191c"
-  iron-raised: "#26292d"
-  iron-line: "#363a40"
-  on-iron: "#f1efe8"
-  on-iron-soft: "#b8b5ab"
-  bubble: "#17191c"
+  iron: "#ffffff"
+  iron-raised: "#e9ecef"
+  iron-line: "#d7dbe0"
+  on-iron: "#17191c"
+  on-iron-soft: "#4a4f57"
+  bubble: "#e3e6ea"
   gold: "#c8a032"
   gold-ink: "#7a5c00"
   gold-soft: "#fbf6e6"
@@ -44,6 +44,8 @@ colors:
   dark-iron: "#0a0b0d"
   dark-iron-raised: "#1e2125"
   dark-iron-line: "#2a2e33"
+  dark-on-iron: "#f1efe8"
+  dark-on-iron-soft: "#b8b5ab"
   dark-bubble: "#30353b"
   dark-gold: "#d4b04a"
   dark-gold-ink: "#e3c463"
@@ -232,14 +234,14 @@ components:
 
 **Creative North Star: "Fer et or"**
 
-Wrought iron and gold, after Jean Lamour's gates on place Stanislas. Near-black iron carries the structure of the app: the left rail, the primary buttons, the owner's own chat bubble. Gold appears in exactly two places, both of them "look here": what waits for the owner (approvals, questions from an agent) and the sessions he pinned. Everything else is ink on white or on cool slate, in three ink tones, so the gold can be found at a glance on any screen.
+Wrought iron and gold, after Jean Lamour's gates on place Stanislas. The app is light by default (2026-12-02, Michael: « c'est sombre »): white rail with a hairline, slate list, white sheet, the owner's bubble in pale slate. Near-black iron is kept for the primary buttons, the selected filter and the logo. Gold appears in exactly two places, both of them "look here": what waits for the owner (approvals, questions from an agent) and the sessions he pinned. Everything else is ink on white or on cool slate, in three ink tones, so the gold can be found at a glance on any screen.
 
 The app is a dense work tool used by one person, on the desktop and as much on the phone. Lists are slate panes of two-line rows, the work area is a white sheet, borders are 1 px hairlines, corners are a 4 px wrought-bar edge. Engraved Marcellus capitals name each screen; everything that is read or operated is set in Source Sans 3 at a 16 px body. Motion is limited to one short entrance and the agent's thinking dots.
 
 The world explicitly refuses the category default it replaced: a pastel SaaS sidebar with one orange accent sprinkled on every selected thing.
 
 **Key Characteristics:**
-- Iron rail and iron primary actions; slate list pane; white sheet.
+- White rail with a hairline, iron primary actions; slate list pane; white sheet; light theme unless the owner picks « Sombre » or « Système ».
 - Gold only for "Vous attend" and pinned sessions, always drawn (SVG lozenge, filled pin), never a glyph.
 - Three ink tones, monochrome agent avatars, no other hue except status.
 - Marcellus engraved capitals for screen titles only; Source Sans 3 for everything else; Source Code Pro for code.
@@ -251,9 +253,10 @@ The world explicitly refuses the category default it replaced: a pastel SaaS sid
 A cold iron-and-slate neutral range with a single warm metal, gold, reserved for attention.
 
 ### Primary
-- **Wrought Iron** (`iron`, `accent`): the rail background, the primary button, the selected filter chip, the thinking dots. `accent` is kept as the name of the action colour so every control follows it; in light mode it is iron, in dark mode it flips to ivory (`dark-accent`) so the action stays the highest-contrast thing on the dark sheet.
-- **Raised Iron** (`iron-raised`): hover and the selected item on the rail; also the primary button's hover (`accent-strong`).
-- **Ivory on Iron** (`on-iron`, `on-accent`): text and icons on iron, a warm off-white rather than pure white. `on-iron-soft` is the rail's resting icon and label colour.
+- **Wrought Iron** (`accent`): the primary button, the rail's « new session » square, the selected filter chip, the thinking dots. `accent` is kept as the name of the action colour so every control follows it; in light mode it is iron, in dark mode it flips to ivory (`dark-accent`) so the action stays the highest-contrast thing on the dark sheet.
+- **Rail** (`iron`, `iron-raised`, `iron-line`): the rail's ground (white in light mode, iron `dark-iron` in dark mode), its hover and selected item (raised slate), its hairline. The token names stay `iron` so the dark theme keeps its iron rail.
+- **Raised Iron** (`accent-strong`): the primary button's hover.
+- **On Rail** (`on-iron`, `on-iron-soft`): the rail's selected and resting icons and labels: ink in light mode, ivory (`dark-on-iron`) in dark mode. **Ivory on Iron** (`on-accent`): text on the primary button, a warm off-white.
 
 ### Secondary
 - **Stanislas Gold** (`gold`): the gold of the mark: fill of the lozenge and pin when drawn on iron, the 1 px border of the approval and question cards.
@@ -266,7 +269,7 @@ A cold iron-and-slate neutral range with a single warm metal, gold, reserved for
 - **Raised Slate** (`raised`): hover of rows and ghost controls, tags, inline code, skeleton bars, disabled primary.
 - **Hairline** (`line`): every border and divider.
 - **Ink / Ink Soft / Ink Faint** (`ink`, `ink-soft`, `ink-faint`): the three text tones: primary text and headings; secondary text, list labels and second lines; meta (times, counts, sizes), placeholders, hints.
-- **Bubble** (`bubble`): the owner's chat bubble; iron in light mode, a lifted slate (`dark-bubble`) in dark mode so it stays distinct from the darker sheet.
+- **Bubble** (`bubble`): the owner's chat bubble, ink text (`on-iron`); pale slate in light mode, a lifted slate (`dark-bubble`) in dark mode so it stays distinct from the darker sheet.
 
 ### Status
 - **Ok / Warn / Bad** (`ok`, `warn`, `bad`, each with a `-soft` ground; `dot-ok` for the small dot): health, failures and destructive actions only. Rail badges are `bad` with sheet text and mean something failed.
@@ -305,9 +308,9 @@ A cold iron-and-slate neutral range with a single warm metal, gold, reserved for
 
 ## Layout
 
-The shell is a 76 px iron rail at the left (desktop, from 768 px): the gold-and-iron logo, the instance tile, then nav items as a 19 px icon over a 12 px label, then at the bottom the ivory "new session" square, search and « Plus ». One `main` on `sheet` is the only element that scrolls. Below 768 px the rail becomes a bottom tab bar on `sheet` with a hairline top (plus safe-area inset): the rail's first four entries in the same order (Sessions, Activité, Tâches, Planning), then « Plus », a sheet with « Nouvelle session » and « Rechercher » on top and the rest of the navigation in three named groups (Travail, Administration, Compte), the same groups as the rail's « Plus » menu. The Sessions tab opens on the session list (with a « Nouvelle session » button in its header), never on the empty chat; the page to write a first message is `/?nouvelle=1`. A pending approval adds a lozenge to the Sessions tab and, on the other pages, a gilded "Vous attend" line floating above the tab bar that names what is asked (the question, the command), not the session.
+The shell is a 76 px white rail at the left with a hairline on its right (desktop, from 768 px): the gold-and-iron logo, then nav items as a 19 px icon over a 12 px label, then at the bottom the iron "new session" square, search and « Plus ». The instance is not on the rail: « Plus » opens on an « Instance » group (the instance and its state; with several, the list to change it and « Gérer les instances »). One `main` on `sheet` is the only element that scrolls. Below 768 px the rail becomes a bottom tab bar on `sheet` with a hairline top (plus safe-area inset): the rail's first four entries in the same order (Sessions, Activité, Tâches, Planning), then « Plus », a sheet with « Nouvelle session » and « Rechercher » on top and the rest of the navigation in three named groups (Travail, Administration, Compte), the same groups as the rail's « Plus » menu. The Sessions tab opens on the session list (with a « Nouvelle session » button in its header), never on the empty chat; the page to write a first message is `/?nouvelle=1`. A pending approval adds a lozenge to the Sessions tab and, on the other pages, a gilded "Vous attend" line floating above the tab bar that names what is asked (the question, the command), not the session.
 
-Most pages are a list/detail split: a slate list column `clamp(300px, 28vw, 400px)` wide, sticky at full height, hairline on its right, then the white detail pane. On a phone only one of the two shows, with a back arrow in the detail header. In the session list the order is fixed: the gilded "Vous attend" block first, then "Épinglées", then agents and their folders in plain ink. Detail content sits in a column of at most 860 px with 24 px vertical and 16–24 px horizontal padding, blocks 20 px apart. Settings sections are a one-third / two-thirds grid from 768 px, separated by hairlines.
+Most pages are a list/detail split: a slate list column `clamp(300px, 28vw, 400px)` wide, sticky at full height, hairline on its right, then the white detail pane. On a phone only one of the two shows, with a back arrow in the detail header. In the session list the order is fixed: the gilded "Vous attend" block first (each line says what is asked, then « Dossier · agent · Répondre »), then "Épinglées", the channels, then one group per folder (folder icon, name, count; folds; « + » starts a session there) whose rows are the title over « agent · time », and last « Sans dossier » (Telegram, terminal, crons…), folded. A session shows once. Filters are « Toutes / En cours / Non lues »; there is no source menu (an address with `?source=` shows a removable chip). Detail content sits in a column of at most 860 px with 24 px vertical and 16–24 px horizontal padding, blocks 20 px apart. Settings sections are a one-third / two-thirds grid from 768 px, separated by hairlines.
 
 Spacing follows the 4 px grid; the observed rhythm is 4/6/8/10/12/14/16/20/24 px: 8 px between controls, 12–14 px row padding, 16 px card padding. `md` (768 px) is the one breakpoint that changes the structure.
 

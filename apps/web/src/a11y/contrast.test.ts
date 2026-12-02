@@ -3,7 +3,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { AGENT_COLORS } from '../sessions/agentTree';
+import { AGENT_COLORS } from '../agents/initials';
 
 const SRC = join(import.meta.dirname, '..');
 const css = readFileSync(join(SRC, 'styles.css'), 'utf8');
