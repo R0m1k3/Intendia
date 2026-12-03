@@ -22,7 +22,7 @@ export function SplitView({ list, children, selected, listHidden = false, label,
         aria-label={label}
         data-list-pane=""
         className={cx(
-          'w-full min-w-0 shrink-0 border-line bg-paper md:sticky md:top-0 md:h-[var(--content-h)] md:w-[clamp(300px,28vw,400px)] md:overflow-y-auto md:border-r',
+          'w-full min-w-0 shrink-0 border-line bg-paper md:sticky md:top-0 md:h-[var(--content-h)] md:w-[clamp(300px,28vw,400px)] md:overflow-y-auto',
           selected && !phoneBoth && 'max-md:hidden',
           listHidden === true && 'md:hidden',
           listHidden === 'narrow' && 'md:max-xl:hidden',
@@ -43,9 +43,9 @@ export function ListPane({ title, action, head, children, footer }: {
 }) {
   return (
     <div className="flex min-h-full flex-col">
-      <div className="flex flex-col gap-2.5 border-b border-line px-4 pb-3 pt-4">
+      <div className="flex flex-col gap-2.5 px-4 pb-2 pt-4">
         <div className="flex min-h-[34px] items-center gap-2">
-          <h1 className="title-engraved min-w-0 flex-1 truncate text-xl leading-tight">{title}</h1>
+          <h1 className="title-screen min-w-0 flex-1 truncate text-[19px] leading-tight">{title}</h1>
           {action}
         </div>
         {head}
@@ -63,8 +63,8 @@ export function ListLabel({ children, icon }: { children: ReactNode; icon?: Reac
 
 export function listItemClass(selected: boolean, className?: string): string {
   return cx(
-    'grid w-full grid-cols-[minmax(0,1fr)_auto] gap-x-3 gap-y-0.5 rounded-md px-3.5 py-3 text-left transition-colors',
-    selected ? 'bg-sheet shadow-[0_0_0_1px_var(--color-line)]' : 'hover:bg-raised',
+    'grid w-full grid-cols-[minmax(0,1fr)_auto] gap-x-3 gap-y-0.5 rounded-lg px-3.5 py-2.5 text-left transition-colors',
+    selected ? 'bg-sheet shadow-[0_1px_2px_rgb(46_52_64/0.08),0_0_0_1px_var(--color-line)]' : 'hover:bg-raised',
     className,
   );
 }
@@ -107,7 +107,7 @@ export function DetailHeader({ title, meta, actions, back, sticky = false, mono 
 }) {
   return (
     <header className={cx(
-      'flex min-h-16 flex-wrap items-center gap-2 border-b border-line/70 bg-sheet px-4 py-3 md:px-6',
+      'flex min-h-16 flex-wrap items-center gap-2 border-b border-line/60 bg-sheet/95 px-4 py-3 backdrop-blur-sm md:px-6',
       sticky && 'sticky top-0 z-20',
     )}>
       {back && (
@@ -116,7 +116,7 @@ export function DetailHeader({ title, meta, actions, back, sticky = false, mono 
         </Link>
       )}
       <div className="min-w-0 flex-[1_1_260px]">
-        <h2 className={cx('truncate text-lg font-semibold leading-snug', mono && 'font-mono text-base')}>{title}</h2>
+        <h2 className={cx('truncate text-[17px] font-semibold leading-snug tracking-[-0.01em]', mono && 'font-mono text-base')}>{title}</h2>
         {meta && <p className="mt-0.5 truncate meta">{meta}</p>}
         {sub && <p className="mt-0.5 text-sm text-ink-faint">{sub}</p>}
       </div>

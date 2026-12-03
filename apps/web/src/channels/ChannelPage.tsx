@@ -96,7 +96,7 @@ export function ChannelPage() {
             return (
               <div key={m.seq} className="flex flex-col items-end" data-channel-user>
                 <p className="mb-1 text-sm font-semibold">{t('Vous')} <span className="meta font-normal">{time(m.at)}</span></p>
-                <div className="max-w-[85%] whitespace-pre-wrap rounded-md bg-bubble px-4 py-2.5 text-base text-on-iron">{m.text}</div>
+                <div className="max-w-[85%] whitespace-pre-wrap rounded-[20px] rounded-tr-md bg-bubble px-4 py-2.5 text-base text-on-iron">{m.text}</div>
               </div>
             );
           }

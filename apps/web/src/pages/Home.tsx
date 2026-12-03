@@ -77,7 +77,7 @@ export function HomePage() {
           </Panel>
         ) : !writing ? null : (
           <div className="flex w-full max-w-[680px] flex-col items-center" data-start>
-            <h1 className="title-engraved text-balance text-[26px] leading-tight max-md:mt-7">{t('Que voulez-vous faire ?')}</h1>
+            <h1 className="title-screen text-balance text-[24px] leading-tight max-md:mt-7">{t('Que voulez-vous faire ?')}</h1>
             <p className="mt-2 text-sm text-ink-soft">
               {instance && list.length > 1 ? t('Nouvelle session sur {label} : écrivez votre demande en bas, ou partez d’un exemple.', { label: instance.label }) : t('Écrivez votre demande en bas, ou partez d’un exemple.')}
             </p>

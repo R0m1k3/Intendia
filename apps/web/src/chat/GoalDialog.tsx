@@ -73,7 +73,7 @@ export function GoalDialog({ initial, editing, autoApprove, onSubmit, onClose }:
             ref={area} value={text} onChange={(e) => setText(e.target.value)} maxLength={2000} rows={3} name="goal-text"
             onKeyDown={(e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); void submit(); } }}
             placeholder={t('Ex. : tous les tests du projet passent')}
-            className="w-full resize-y rounded-lg border border-line bg-sheet px-3 py-2 text-sm outline-none focus:border-ink"
+            className="w-full resize-y rounded-lg border border-line bg-sheet px-3 py-2 text-sm outline-none focus:border-accent"
           />
         </label>
         <div className="mt-3 grid grid-cols-2 gap-3">

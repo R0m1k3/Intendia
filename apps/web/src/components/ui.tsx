@@ -10,7 +10,7 @@ export function cx(...c: (string | false | null | undefined)[]) {
   return c.filter(Boolean).join(' ');
 }
 
-type Variant = 'primary' | 'dark' | 'secondary' | 'ghost' | 'danger';
+type Variant = 'primary' | 'secondary' | 'ghost' | 'danger';
 export function Button({ variant = 'secondary', className, ...p }: ComponentProps<'button'> & { variant?: Variant }) {
   // a px-* given by the caller replaces the default padding (both would be in the class list otherwise)
   const pad = /(^|\s)px-/.test(className ?? '') ? '' : 'px-3.5';
@@ -21,9 +21,8 @@ export function Button({ variant = 'secondary', className, ...p }: ComponentProp
         'inline-flex h-[34px] items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-medium [&>svg]:shrink-0 transition-[background-color,border-color,color,transform] duration-150 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50',
         pad,
         // disabled: grey, not a washed-out orange that still reads as the action to take
-        variant === 'primary' && 'border border-accent-strong bg-accent text-on-accent hover:bg-accent-strong disabled:border-line disabled:bg-raised disabled:text-ink-faint disabled:opacity-100',
-        variant === 'dark' && 'border border-ink bg-ink text-sheet hover:opacity-90',
-        variant === 'secondary' && 'border border-line bg-sheet text-ink hover:bg-paper',
+        variant === 'primary' && 'border border-accent bg-accent text-on-accent hover:border-accent-strong hover:bg-accent-strong disabled:border-line disabled:bg-raised disabled:text-ink-faint disabled:opacity-100',
+        variant === 'secondary' && 'border border-line bg-sheet text-ink hover:border-ink-faint/40 hover:bg-paper',
         variant === 'ghost' && 'text-ink-soft hover:bg-raised hover:text-ink',
         variant === 'danger' && 'border border-line bg-sheet text-bad hover:border-bad/50 hover:bg-bad-soft',
         className,
@@ -83,7 +82,7 @@ export function Input({ className, ...p }: ComponentProps<'input'>) {
     <input
       {...p}
       className={cx(
-        'h-9 w-full rounded-lg border border-line bg-sheet px-3 text-sm transition-colors placeholder:text-ink-faint hover:border-ink-faint/60 focus:border-ink focus:outline-none',
+        'h-9 w-full rounded-lg border border-line bg-sheet px-3 text-sm transition-colors placeholder:text-ink-faint hover:border-ink-faint/60 focus:border-accent focus:outline-none focus:ring-3 focus:ring-accent/15',
         className,
       )}
     />
@@ -251,20 +250,16 @@ export function ErrorState({ error, onRetry }: { error: unknown; onRetry?: () =>
 }
 
 /**
- * The mark: a gilded finial of a wrought-iron gate (lozenge, two scrolls, a bar) on an iron square. Same drawing as
- * `public/favicon.svg`. Gold here is the brand, the one gold outside "waiting for you" and "pinned".
+ * The mark: a white speech bubble holding an « i » on a Frost-blue rounded square (light Nord, 2026-12-03). Same
+ * drawing as `public/favicon.svg`; no status dot of its own, the tab's dots (tabStatus.ts) are the only ones.
  */
 export function LogoMark({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 32 32" aria-hidden className={className}>
-      <rect width="32" height="32" rx="6" fill="#17191c" />
-      <g fill="none" stroke="#f2711c" strokeWidth="1.6" strokeLinecap="round">
-        <path d="M16 18.5v6.2" />
-        <path d="M10 25.5h12" />
-        <path d="M15.2 21.6c-2.6.2-5-1-5.4-3.2-.3-1.6.8-2.8 2.2-2.8 1.1 0 1.9.8 1.8 1.8" />
-        <path d="M16.8 21.6c2.6.2 5-1 5.4-3.2.3-1.6-.8-2.8-2.2-2.8-1.1 0-1.9.8-1.8 1.8" />
-      </g>
-      <path d="M16 4.6l4.6 6.4-4.6 6.4-4.6-6.4z" fill="#f2711c" />
+      <rect width="32" height="32" rx="7.5" fill="#4c6e9e" />
+      <path d="M10.5 8.5h11a4.5 4.5 0 0 1 4.5 4.5v5.5a4.5 4.5 0 0 1-4.5 4.5H15.4l-4.2 3.5c-.6.5-1.5.1-1.5-.7v-2.9A4.5 4.5 0 0 1 6 18.5V13a4.5 4.5 0 0 1 4.5-4.5z" fill="#fff" />
+      <circle cx="16" cy="12.4" r="1.6" fill="#4c6e9e" />
+      <rect x="14.6" y="15" width="2.8" height="5.2" rx="1.4" fill="#4c6e9e" />
     </svg>
   );
 }
@@ -274,7 +269,7 @@ export function Wordmark({ size = 'md' }: { size?: 'md' | 'lg' }) {
   return (
     <span className="flex items-center gap-2.5">
       <LogoMark className={cx('shrink-0', size === 'lg' ? 'size-8' : 'size-6')} />
-      <span className={cx('title-engraved', size === 'lg' ? 'text-xl' : 'text-lg')}>Intendia</span>
+      <span className={cx('title-screen', size === 'lg' ? 'text-xl' : 'text-[17px]')}>Intendia</span>
     </span>
   );
 }
@@ -282,13 +277,13 @@ export function Wordmark({ size = 'md' }: { size?: 'md' | 'lg' }) {
 /** Small label on a grey ground (`cron · H1`, `default`, `ok`): sans-serif, monospace stays for code. */
 export function Tag({ children, className, title }: { children: ReactNode; className?: string; title?: string }) {
   return (
-    <span title={title} className={cx('inline-block whitespace-nowrap rounded px-1.5 py-px text-xs font-medium leading-[18px] text-ink-soft bg-raised', className)}>
+    <span title={title} className={cx('inline-block whitespace-nowrap rounded-md px-1.5 py-px text-xs font-medium leading-[18px] text-ink-soft bg-raised', className)}>
       {children}
     </span>
   );
 }
 
-/** Rounded filter chips; the active one is filled with ink. `role="radiogroup"`, each chip a radio. */
+/** Pill filter chips; the active one is a soft Frost pill. `role="radiogroup"`, each chip a radio. */
 export function Chips<K extends string>({ items, value, onChange, label, className, role = 'radio', disabled }: {
   items: readonly { key: K; label: ReactNode; count?: number; disabled?: boolean; title?: string }[]; value: K | null;
   onChange: (k: K) => void; label: string; className?: string; role?: 'radio' | 'tab'; disabled?: boolean;
@@ -304,7 +299,7 @@ export function Chips<K extends string>({ items, value, onChange, label, classNa
           className={chipClass(value === it.key)}
         >
           {it.label}
-          {it.count !== undefined && <span className="ml-1.5 font-mono text-xs opacity-70">{it.count}</span>}
+          {it.count !== undefined && <span className="ml-1.5 text-xs opacity-75">{it.count}</span>}
         </button>
       ))}
     </div>
@@ -313,8 +308,8 @@ export function Chips<K extends string>({ items, value, onChange, label, classNa
 
 export function chipClass(on: boolean): string {
   return cx(
-    'inline-flex h-7 items-center whitespace-nowrap rounded-md border px-2.5 text-sm transition-colors disabled:cursor-not-allowed disabled:opacity-50',
-    on ? 'border-ink bg-ink text-sheet' : 'border-line bg-sheet text-ink-soft hover:bg-paper hover:text-ink',
+    'inline-flex h-7 items-center whitespace-nowrap rounded-full border px-3 text-[13px] font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50',
+    on ? 'border-transparent bg-accent-soft text-accent-ink' : 'border-transparent bg-transparent text-ink-soft hover:bg-raised hover:text-ink',
   );
 }
 

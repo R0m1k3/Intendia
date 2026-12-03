@@ -71,7 +71,7 @@ function Card({ task, targets, onOpen, onMove, draggable }: {
       </button>
       {targets.length > 0 && (
         <select value="" onChange={(e) => e.target.value && onMove(e.target.value)} aria-label={t('Déplacer « {title} » vers…', { title: task.title })}
-          className="mt-2 h-7 w-full rounded-md border border-line bg-paper px-1.5 text-xs text-ink-soft focus:border-ink focus:outline-none md:opacity-0 md:group-hover:opacity-100 md:focus:opacity-100">
+          className="mt-2 h-7 w-full rounded-md border border-line bg-paper px-1.5 text-xs text-ink-soft focus:border-accent focus:outline-none md:opacity-0 md:group-hover:opacity-100 md:focus:opacity-100">
           <option value="">{t('Déplacer vers…')}</option>
           {targets.map((s) => <option key={s} value={s}>{statusLabel(s)}</option>)}
         </select>
@@ -366,8 +366,8 @@ export function KanbanPage() {
         subtitle={<><T k="Le tableau de tâches de {inst}, commun à tous ses agents." vars={{ inst: current ? <span className="text-ink">{current.label}</span> : t('l’instance') }} />{live.polling ? ` ${t('Mise à jour toutes les 5 s.')}` : ''}</>}
         action={a.available && board ? (
           <div className="flex flex-wrap gap-2">
-            {can('setOrchestration') && <Button onClick={() => setDialog('orchestration')}><Settings2 className={ICON} strokeWidth={1.5} />{t('Orchestration')}</Button>}
-            {can('dispatch') && <Button onClick={() => setDialog('dispatch')}><Play className={ICON} strokeWidth={1.5} />{t('Répartir')}</Button>}
+            {can('setOrchestration') && <Button variant="ghost" onClick={() => setDialog('orchestration')}><Settings2 className={ICON} strokeWidth={1.5} />{t('Orchestration')}</Button>}
+            {can('dispatch') && <Button variant="ghost" onClick={() => setDialog('dispatch')}><Play className={ICON} strokeWidth={1.5} />{t('Répartir')}</Button>}
             {canMission && <Button onClick={() => setMissionId(null)}><Split className={ICON} strokeWidth={1.5} />{t('Nouvelle mission')}</Button>}
             {can('createTask') && <Button variant="primary" onClick={() => setDialog('task')}><Plus className={ICON} strokeWidth={1.5} />{t('Nouvelle tâche')}</Button>}
           </div>

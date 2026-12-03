@@ -35,12 +35,12 @@ export function useAgentLooks(inst: string | null): { color: (name: string) => s
 }
 
 /**
- * The agent's face: its initials in ink inside an ink ring, on white. Monochrome on purpose ("Fer et or": gold is
+ * The agent's face: its initials in Frost ink on a soft Frost disc. One hue for every agent on purpose (orange is
  * the only colour signal); `color` is kept for the callers and ignored.
  */
 export function AgentAvatar({ name, size = 28 }: { name: string; color?: string; size?: number }) {
   return (
-    <span aria-hidden className="flex shrink-0 items-center justify-center rounded-full bg-sheet font-semibold text-ink ring-[1.5px] ring-inset ring-ink"
+    <span aria-hidden className="flex shrink-0 items-center justify-center rounded-full bg-accent-soft font-semibold text-accent-ink"
       style={{ width: size, height: size, fontSize: size <= 22 ? 10 : size >= 40 ? 16 : 12 }}>
       {agentInitials(name)}
     </span>

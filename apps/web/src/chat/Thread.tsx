@@ -245,7 +245,7 @@ export function Avatar({ name, agent }: { name: string; agent: boolean }) {
   return (
     <span aria-hidden className={cx(
       'grid size-7 shrink-0 place-items-center rounded-full text-xs font-semibold uppercase',
-      agent ? 'bg-sheet text-ink ring-[1.5px] ring-inset ring-ink' : 'bg-raised text-ink',
+      agent ? 'bg-accent-soft text-accent-ink' : 'bg-raised text-ink',
     )}>
       {Array.from(name)[0] ?? 'H'}
     </span>
@@ -348,7 +348,7 @@ function EditMessage({ text, onCancel, onSend, busy }: { text: string; onCancel:
           if (e.key === 'Escape') onCancel();
           if (e.key === 'Enter' && !e.shiftKey && ok && !busy) { e.preventDefault(); onSend(value); }
         }}
-        className="w-full resize-y rounded-2xl border border-line bg-sheet px-4 py-2.5 text-sm outline-none focus:border-ink"
+        className="w-full resize-y rounded-2xl border border-line bg-sheet px-4 py-2.5 text-sm outline-none focus:border-accent"
       />
       <p className="mt-1 text-xs text-ink-faint">{t('La suite de la conversation sera retirée (Annuler pendant 10 s ; « Créer une branche » d’abord pour la garder).')}</p>
       <div className="mt-2 flex justify-end gap-2">
@@ -413,7 +413,7 @@ const TurnView = memo(function TurnView({ turn, agent, rights, acts }: TurnProps
             {turn.entry.steer && <span data-steer className="text-xs font-medium text-accent-ink" title={t('Donné à l’agent pendant son travail, après ses outils en cours')}>{t('Réorientation')}</span>}
             <Who name={USER} ts={turn.entry.ts} seconds={Boolean(times)} />
           </div>
-          <div className="mt-1 min-w-0 max-w-full rounded-md bg-bubble px-4 py-2.5 text-on-iron"><UserMessage text={turn.entry.text} /></div>
+          <div className="mt-1 min-w-0 max-w-full rounded-[20px] rounded-tr-md bg-bubble px-4 py-2.5 text-on-iron"><UserMessage text={turn.entry.text} /></div>
           {turn.footers.length > 0 && <div className="mt-1 flex flex-col items-end">{turn.footers.map((r) => <RunFooter key={r.runId} r={r} />)}</div>}
         </div>
       </div>

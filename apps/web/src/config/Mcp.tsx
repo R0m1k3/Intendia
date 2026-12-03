@@ -130,7 +130,7 @@ function AddMcp({ inst, profile, existing, onSaved }: { inst: string; profile: s
       ) : (
         <div className="space-y-2">
           <Input className="font-mono text-sm" placeholder="npx" value={command} onChange={(e) => setCommand(e.target.value)} aria-label={t('Commande')} />
-          <textarea rows={3} className="w-full rounded-lg border border-line bg-sheet px-3 py-2 font-mono text-sm focus:border-ink focus:outline-none"
+          <textarea rows={3} className="w-full rounded-lg border border-line bg-sheet px-3 py-2 font-mono text-sm focus:border-accent focus:outline-none"
             placeholder={t('un argument par ligne')} value={args} onChange={(e) => setArgs(e.target.value)} aria-label={t('Arguments')} />
         </div>
       )}

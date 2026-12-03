@@ -162,7 +162,7 @@ function SharedLinks({ inst }: { inst: string }) {
             title={t('Aucun lien pour l’instant')}
             actions={(
               <>
-                <Button variant="dark" onClick={() => void navigate({ to: '/i/$inst/files', params: { inst } })}>{t('Parcourir les fichiers')}</Button>
+                <Button variant="primary" onClick={() => void navigate({ to: '/i/$inst/files', params: { inst } })}>{t('Parcourir les fichiers')}</Button>
                 <Button onClick={() => void navigate({ to: '/', search: { nouvelle: 1 } })}>{t('Demander à Hermes')}</Button>
               </>
             )}
