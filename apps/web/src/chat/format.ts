@@ -94,10 +94,10 @@ export function costSettling(runs: RunStat[] | undefined, now = Date.now()): boo
 }
 
 /**
- * Name shown above the agent's replies: the agent (Hermes profile) when it is not the default one, else the
- * instance's name; "Hermes" while neither is known.
+ * Name shown above the agent's replies: always the agent (Hermes profile), the default one included, so the owner sees
+ * which agent answers (Michael, 2026-12-03); the instance's name only while the profile is unknown, then "Hermes".
  */
 export function agentName(profile: string | null | undefined, instanceLabel: string | null | undefined): string {
-  if (profile && profile !== 'default') return profile;
+  if (profile?.trim()) return profile.trim();
   return instanceLabel?.trim() || 'Hermes';
 }

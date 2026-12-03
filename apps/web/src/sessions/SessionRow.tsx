@@ -1,4 +1,5 @@
 import { Columns2, Trash2 } from 'lucide-react';
+import { AgentAvatar } from '../agents/look';
 import { Lozenge } from '../components/marks';
 import type { RecentSession } from '../api';
 import type { RunState } from './running';
@@ -48,7 +49,7 @@ export function SessionRow({ s, open, onBeside, run, subagents, onRemove, busy, 
   unread?: boolean;
   /** title over a small line, in the sessions column (AgentsPane) */
   compact?: boolean;
-  /** compact: the agent before the time (« magasins · 14:05 ») */
+  /** compact: the agent before the time (« magasins · 14:05 »); its face is always shown (from `s.profile`) */
   agent?: string;
   /** compact, « Vous attend »: what the agent asks in place of the title, and where (« Dossier · agent ») */
   asks?: { what: string; where: string };
@@ -71,6 +72,8 @@ export function SessionRow({ s, open, onBeside, run, subagents, onRemove, busy, 
         {compact ? (
           <>
             <span aria-hidden className={cx('mt-[9px] size-1.5 shrink-0 rounded-full', unread ? 'bg-accent' : 'bg-transparent')} />
+            {/* the agent of the session, at a glance (Michael, 2026-12-03) */}
+            <span className="mt-0.5" title={t('Agent : {name}', { name: agent ?? s.profile })}><AgentAvatar name={agent ?? s.profile} size={22} /></span>
             {/* two lines: the title, then where it stands (or its time) in secondary ink; pinned ones sit under « Épinglées » */}
             <span className="min-w-0 flex-1">
               <span className="flex items-center gap-1.5">
@@ -80,7 +83,7 @@ export function SessionRow({ s, open, onBeside, run, subagents, onRemove, busy, 
               <span className={cx('block truncate meta', onRemove && 'md:group-hover:invisible md:group-focus-within:invisible')}>
                 {asks ? (
                   <>{asks.where} · <span className="font-medium text-gold-ink">{t('Répondre')}</span></>
-                ) : run ? <RunBadge run={run} subagents={subagents} /> : agent ? `${agent} · ${when(s.at)}` : when(s.at)}
+                ) : run ? <RunBadge run={run} subagents={subagents} /> : <><span className="font-medium text-ink-soft">{agent ?? s.profile}</span> · {when(s.at)}</>}
               </span>
             </span>
           </>

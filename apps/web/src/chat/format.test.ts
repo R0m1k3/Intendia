@@ -81,11 +81,11 @@ describe('costSettling', () => {
 });
 
 describe('agentName', () => {
-  it('names a non-default agent by its profile, else by the instance', () => {
+  it('names the agent by its profile, the default one included; else the instance', () => {
     expect(agentName('redacteur', 'Maison')).toBe('redacteur');
-    expect(agentName('default', 'Maison')).toBe('Maison');
+    expect(agentName('default', 'Maison')).toBe('default');
     expect(agentName(undefined, 'Maison')).toBe('Maison');
-    expect(agentName('default', '  ')).toBe('Hermes');
+    expect(agentName('', '  ')).toBe('Hermes');
     expect(agentName(null, undefined)).toBe('Hermes');
   });
 });
