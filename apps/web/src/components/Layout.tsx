@@ -29,11 +29,11 @@ import { useApprovals } from './useApprovals';
 /** rail: the page rail (OpenBot-like); more and foot: in the « Plus » menu at its bottom (and the palette) */
 type NavGroup = 'rail' | 'foot' | 'more';
 
-interface NavEntry { key: string; to: string; label: string; icon: typeof House; group: NavGroup; page?: InstancePage; short?: string; words?: string; section?: NavSection }
+interface NavEntry { key: string; to: string; label: string; icon: typeof House; group: NavGroup; page?: InstancePage; words?: string; section?: NavSection }
 
 /**
  * In display order, the same on the rail and the phone's bottom bar; `group` places each entry; `section`: its group in
- * « Plus » (phones show every entry not on the bottom bar there); `page`: per instance; `short`: the rail's label under the icon;
+ * « Plus » (phones show every entry not on the bottom bar there); `page`: per instance;
  * `words`: older and technical names the palette also finds the page by (never shown).
  */
 const NAV: readonly NavEntry[] = [
@@ -42,7 +42,7 @@ const NAV: readonly NavEntry[] = [
   { key: 'kanban', to: '/kanban', label: t('Tâches'), icon: KanbanSquare, group: 'rail', page: 'kanban', words: 'kanban missions' },
   { key: 'crons', to: '/crons', label: t('Planning'), icon: CalendarClock, group: 'rail', page: 'crons', words: 'crons cron planifications schedules' },
   { key: 'files', to: '/files', label: t('Fichiers'), icon: Files, group: 'rail', page: 'files', section: 'work' },
-  { key: 'monitor', to: '/suivi', label: t('Coûts et journaux'), icon: LineChart, group: 'rail', page: 'suivi', short: t('Coûts'), words: 'suivi usage monitor logs', section: 'work' },
+  { key: 'monitor', to: '/suivi', label: t('Coûts et journaux'), icon: LineChart, group: 'rail', page: 'suivi', words: 'suivi usage monitor logs', section: 'work' },
   { key: 'workspaces', to: '/w', label: t('Dossiers'), icon: Folder, group: 'more', words: 'workspaces', section: 'work' },
   { key: 'chat', to: '/chat', label: t('Vue en colonnes'), icon: Columns3, group: 'more', words: 'chat', section: 'work' },
   { key: 'agents', to: '/agents', label: t('Agents'), icon: Bot, group: 'more', page: 'agents', words: 'profils profiles', section: 'admin' },
@@ -76,8 +76,8 @@ export function activeKey(pathname: string): string | null {
   return null;
 }
 
-/** A page of the rail: icon over a short label. */
-const RAIL_ITEM = 'flex w-full flex-col items-center gap-1 rounded-lg px-0.5 pb-1.5 pt-2 text-on-iron-soft transition-colors hover:bg-raised hover:text-on-iron';
+/** A page of the rail: the icon alone (name in the tooltip and for assistive tech; Michael, 2026-12-03). */
+const RAIL_ITEM = 'flex size-11 shrink-0 items-center justify-center rounded-xl text-on-iron-soft transition-colors hover:bg-raised hover:text-on-iron';
 /** Selected page: raised slate, ink text and icon (gold is kept for what waits; the ! classes win over the hover). */
 const RAIL_ON = '!bg-iron-raised !text-accent-ink font-medium shadow-[0_1px_2px_rgb(46_52_64/0.08),0_0_0_1px_var(--color-iron-line)]';
 /** A line of the « Plus » menu. */
@@ -226,6 +226,7 @@ function FullLayout() {
         activeOptions={{ exact: true }}
         activeProps={{}}
         title={c.label ? `${n.label} (${c.label})` : n.label}
+        aria-label={c.label ? `${n.label} (${c.label})` : n.label}
         className={cx(RAIL_ITEM, on && RAIL_ON)}
         // same marks as a router-active link, so assistive tech and tests see the entry as current
         {...(on ? { 'aria-current': 'page' as const, 'data-status': 'active' } : { 'aria-current': undefined, 'data-status': undefined })}
@@ -235,7 +236,6 @@ function FullLayout() {
           {/* the rail only counts what needs a look; plain totals stay in « Plus » and on the pages */}
           {c.n && c.bad ? <span className="absolute -right-2.5 -top-1.5 min-w-4 rounded-full bg-bad px-1 text-center text-xs font-medium leading-4 text-sheet ring-2 ring-iron" role="img" aria-label={`(${c.label ?? c.n})`}>{c.n}</span> : null}
         </span>
-        <span className="max-w-full truncate text-xs leading-none">{n.short ?? n.label}</span>
       </Link>
     );
   };
@@ -257,27 +257,26 @@ function FullLayout() {
 
   return (
     <div className="flex h-full flex-col md:flex-row">
-      <aside className="hidden w-[84px] shrink-0 flex-col items-center gap-1 bg-iron pb-3 pt-3.5 text-on-iron md:flex [&_:focus-visible]:outline-on-iron" aria-label={t('Barre latérale')}>
+      <aside className="hidden w-16 shrink-0 flex-col items-center gap-1 bg-iron pb-3 pt-3.5 text-on-iron md:flex [&_:focus-visible]:outline-on-iron" aria-label={t('Barre latérale')}>
         <Link to="/" title="Intendia" className="mb-1 rounded-md focus-visible:outline-2"><LogoMark className="size-10" /></Link>
         {/* new session at the top, under the logo (Michael, 2026-12-03) */}
         <Link to="/chat/nouvelle" preload={false} title={t('Nouvelle session')} aria-label={t('Nouvelle session')}
           className="mb-2 mt-2 flex size-10 items-center justify-center rounded-full bg-accent text-on-accent transition-colors hover:bg-accent-strong">
           <PenLine className="size-5" strokeWidth={2} />
         </Link>
-        <nav className="flex min-h-0 w-full flex-1 flex-col items-center gap-0.5 overflow-y-auto px-1.5" aria-label={t('Navigation principale')}>
+        <nav className="flex min-h-0 w-full flex-1 flex-col items-center justify-center gap-1.5 overflow-y-auto px-1.5" aria-label={t('Navigation principale')}>
           {NAV.filter((n) => n.group === 'rail').map(railEntry)}
         </nav>
-        <div className="flex w-full flex-col items-center gap-0.5 px-1.5 pt-2">
+        <div className="flex w-full flex-col items-center gap-1.5 px-1.5 pt-2">
           <button type="button" onClick={() => openPalette()} aria-haspopup="dialog"
             title={t('Rechercher ({key}) ; un fichier : {fileKey}', { key: shortcutLabel(), fileKey: shortcutLabel().replace('K', 'P') })}
-            className={RAIL_ITEM}>
+            aria-label={t('Rechercher')} className={RAIL_ITEM}>
             <Search className="size-[23px]" strokeWidth={1.75} />
-            <span className="max-w-full truncate text-xs leading-none">{t('Rechercher')}</span>
           </button>
           <Popover
             title={t('Plus')} placement="above" align="start" width={248}
             triggerClass={cx(RAIL_ITEM, inMore && RAIL_ON)}
-            trigger={<><Ellipsis className="size-[23px]" strokeWidth={1.75} /><span className="max-w-full truncate text-xs leading-none">{t('Plus')}</span></>}
+            trigger={<Ellipsis className="size-[23px]" strokeWidth={1.75} />}
           >
             {(close) => (
               <>

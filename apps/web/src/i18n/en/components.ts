@@ -4,7 +4,6 @@ export default {
   'Sessions': 'Sessions',
   'Chat': 'Chat',
   'Vue en colonnes': 'Column view',
-  'Coûts': 'Costs',
   'Fichiers': 'Files',
   'Planification': 'Schedule',
   'Planifications': 'Schedules',

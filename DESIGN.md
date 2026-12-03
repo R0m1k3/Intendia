@@ -97,7 +97,7 @@ spacing:
   row-y: "10px"
   pane: "16px"
   detail: "24px"
-  rail: "84px"
+  rail: "64px"
   list: "clamp(300px, 28vw, 400px)"
   content-max: "860px"
   touch: "44px"
@@ -266,7 +266,7 @@ A cool, low-chroma Nord palette: grey-blue grounds, blue-black ink, one muted Fr
 - **Control** (500, 14px): buttons, row titles' sub-lines at 14px regular, field labels.
 - **Chip** (500, 13px): filter pills.
 - **Meta** (400, 12.5px, 1.4, `ink-faint`): times, counts, costs, sizes, places beside a title or under a row.
-- **Label** (400, 12px): rail labels under icons (« Rechercher » must fit in 84px), tags, hints.
+- **Label** (400, 12px): tags, hints (the rail has no labels: icons only, name in the tooltip).
 - **Code** (400, 13.5px Source Code Pro): inline code, blocks, file chips (12.5px), paths, commands, model and tool ids.
 
 ### Named Rules
@@ -276,7 +276,7 @@ A cool, low-chroma Nord palette: grey-blue grounds, blue-black ink, one muted Fr
 
 ## Layout
 
-Desktop (from 768px) is three columns: an 84px rail, a session list of clamp(300px, 28vw, 400px), and the work sheet taking the rest. Rail and list sit on the same Snow Storm ground with no divider; the sheet is inset 8px from the top, right and bottom edges (height `calc(100dvh - 16px)`), and only `main` scrolls; list columns are sticky at that height. Detail content is capped at 860px with 24px horizontal padding and 20px gaps; list panes use 16px padding, rows 10px by 14px with 2px between rows.
+Desktop (from 768px) is three columns: a 64px rail of icons alone (44px targets, centred in height), a session list of clamp(300px, 28vw, 400px), and the work sheet taking the rest. Rail and list sit on the same Snow Storm ground with no divider; the sheet is inset 8px from the top, right and bottom edges (height `calc(100dvh - 16px)`), and only `main` scrolls; list columns are sticky at that height. Detail content is capped at 860px with 24px horizontal padding and 20px gaps; list panes use 16px padding, rows 10px by 14px with 2px between rows.
 
 Phone (below 768px): no rail; the list fills the width as full-width rows on Snow Storm, a session opens on white with a back arrow, and a fixed bottom bar (white, top hairline, safe-area padding) carries the main destinations, with the rest in « Plus » as a sheet of 3-column tiles. A floating approval bar sits above the bottom bar.
 
