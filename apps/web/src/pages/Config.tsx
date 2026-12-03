@@ -111,7 +111,7 @@ function ConfigView({ inst, profile, search }: { inst: string; profile: string; 
         title={t('Configuration')}
         subtitle={<T k="Agent {profile} sur {instance}" vars={{ profile: <span className="font-mono text-ink-soft">{profile}</span>, instance: current ? current.label : t('l’instance') }} />}
         action={(
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2 touch:gap-3">
             <ProfileSelect inst={inst} value={profile}
               onChange={(p) => void navigate({ to: '/i/$inst/config', params: { inst }, search: { profile: p === 'default' ? undefined : p, tab } })} />
             {a.available && can('restartGateway') && (
