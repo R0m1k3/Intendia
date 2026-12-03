@@ -126,7 +126,7 @@ function CronDetail({ cron, all, instanceLabel, can, follow, result, onFollow, o
               </Button>
             )}
             {can('trigger') && (
-              <Button variant="dark" onClick={() => trigger.mutate()} disabled={trigger.isPending || running}>
+              <Button variant="primary" onClick={() => trigger.mutate()} disabled={trigger.isPending || running}>
                 {running ? t('En cours…') : t('Lancer maintenant')}
               </Button>
             )}
@@ -240,7 +240,7 @@ export function CronsPage() {
         </span>
       ) : undefined}
       head={items.length > 0 ? (
-        <label className="flex h-9 items-center gap-2 rounded-lg border border-line px-2.5 text-ink-faint focus-within:border-ink">
+        <label className="flex h-9 items-center gap-2 rounded-lg border border-line px-2.5 text-ink-faint focus-within:border-accent">
           <Search className="size-4 shrink-0" strokeWidth={1.5} aria-hidden />
           <span className="sr-only">{t('Rechercher une planification')}</span>
           <input type="search" value={text} onChange={(e) => setText(e.target.value)} placeholder={t('Rechercher')}

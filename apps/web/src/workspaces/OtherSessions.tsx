@@ -26,7 +26,7 @@ export function OtherSessions({ inst }: { inst: PublicInstance }) {
         </div>
         {inst.profiles.length > 0 && (
           <select value={profile} onChange={(e) => setProfile(e.target.value)} aria-label={t('Agent')}
-            className="h-8 rounded-lg border border-line bg-sheet px-2 font-mono text-xs focus:border-ink focus:outline-none">
+            className="h-8 rounded-lg border border-line bg-sheet px-2 font-mono text-xs focus:border-accent focus:outline-none">
             <option value="default">default</option>
             {inst.profiles.map((p) => <option key={p} value={p}>{p}</option>)}
           </select>

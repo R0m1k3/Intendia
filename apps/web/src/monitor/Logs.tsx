@@ -16,7 +16,7 @@ const LEVEL_LABEL: Record<string, string> = { ALL: t('Tous les niveaux'), DEBUG:
 const COMPONENTS = ['', 'gateway', 'agent', 'tools', 'cli', 'cron', 'gui'] as const;
 const LINES = [100, 200, 500] as const;
 const FOLLOW_MS = 5000;
-const SELECT = 'h-[34px] rounded-lg border border-line bg-sheet px-2.5 text-sm transition-colors hover:border-ink-faint/60 focus:border-ink focus:outline-none';
+const SELECT = 'h-[34px] rounded-lg border border-line bg-sheet px-2.5 text-sm transition-colors hover:border-ink-faint/60 focus:border-accent focus:outline-none';
 
 /** Page visibility, to stop following while the tab is hidden. */
 function useVisible(): boolean {

@@ -1,385 +1,607 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-01T12:26:42+00:00",
+  "generatedAt": "2026-12-03T07:15:07+00:00",
   "title": "Design System: Intendia",
   "extensions": {
     "colorMeta": {
-      "iron": {
-        "role": "primary",
-        "displayName": "Rail",
-        "canonical": "#ffffff",
-        "tonalRamp": [
-          "#4c4c4c",
-          "#808080",
-          "#b2b2b2",
-          "#d9d9d9",
-          "#ffffff",
-          "#ffffff",
-          "#ffffff",
-          "#ffffff"
-        ]
-      },
-      "accent": {
-        "role": "primary",
-        "displayName": "Action (Iron; Ivory in dark)",
-        "canonical": "#17191c",
-        "tonalRamp": [
-          "#070808",
-          "#0c0c0e",
-          "#101214",
-          "#141619",
-          "#3a3c3e",
-          "#7f8082",
-          "#b9babb",
-          "#e8e8e8"
-        ]
-      },
-      "iron-raised": {
-        "role": "primary",
-        "displayName": "Raised Rail",
-        "canonical": "#e9ecef",
-        "tonalRamp": [
-          "#464748",
-          "#747678",
-          "#a3a5a7",
-          "#c6c9cb",
-          "#edf0f2",
-          "#f4f6f7",
-          "#fafafb",
-          "#fdfdfe"
-        ]
-      },
-      "on-iron": {
-        "role": "primary",
-        "displayName": "On Rail",
-        "canonical": "#17191c",
-        "tonalRamp": [
-          "#070808",
-          "#0c0c0e",
-          "#101214",
-          "#141518",
-          "#454749",
-          "#8b8c8e",
-          "#c5c6c6",
-          "#eceded"
-        ]
-      },
-      "gold": {
-        "role": "secondary",
-        "displayName": "Signal Orange",
-        "canonical": "#f2711c",
-        "tonalRamp": [
-          "#3c300f",
-          "#645019",
-          "#8c7023",
-          "#b08d2c",
-          "#d0ae51",
-          "#e1cb8e",
-          "#eee2c2",
-          "#faf6ea"
-        ]
-      },
-      "gold-ink": {
-        "role": "secondary",
-        "displayName": "Orange Ink",
-        "canonical": "#b4470a",
-        "tonalRamp": [
-          "#251c00",
-          "#3d2e00",
-          "#554000",
-          "#6b5100",
-          "#8e7426",
-          "#b6a573",
-          "#d7ceb2",
-          "#f2efe6"
-        ]
-      },
-      "gold-soft": {
-        "role": "secondary",
-        "displayName": "Orange Wash",
-        "canonical": "#fff3ea",
-        "tonalRamp": [
-          "#4b4a45",
-          "#7e7b73",
-          "#b0aca1",
-          "#ddd8ca",
-          "#fcf7ea",
-          "#fdfaf1",
-          "#fefcf8",
-          "#fffefc"
-        ]
-      },
-      "gold-line": {
-        "role": "secondary",
-        "displayName": "Orange Hairline",
-        "canonical": "#f6bf94",
-        "tonalRamp": [
-          "#423b25",
-          "#6e623e",
-          "#9a8957",
-          "#c2ac6d",
-          "#e1cd90",
-          "#ecdfb7",
-          "#f4edd8",
-          "#fcf9f2"
-        ]
-      },
       "paper": {
         "role": "neutral",
-        "displayName": "Slate Paper",
-        "canonical": "#eef0f2",
+        "displayName": "Snow Storm Ground",
+        "canonical": "#eceff4",
+        "oklch": "oklch(95.1% 0.007 261)",
+        "dark": "#2e3440",
         "tonalRamp": [
-          "#474849",
-          "#777879",
-          "#a7a8a9",
-          "#d1d3d5",
-          "#f1f2f4",
-          "#f6f7f8",
-          "#fafafb",
-          "#fdfefe"
+          "#111213",
+          "#2a2b2e",
+          "#46484b",
+          "#64666a",
+          "#84868a",
+          "#a6a8ab",
+          "#c9cace",
+          "#edeef1"
         ]
       },
       "sheet": {
         "role": "neutral",
-        "displayName": "Sheet",
+        "displayName": "White Sheet",
         "canonical": "#ffffff",
+        "oklch": "oklch(100.0% 0.000 90)",
+        "dark": "#242933",
         "tonalRamp": [
-          "#4c4c4c",
-          "#808080",
-          "#b2b2b2",
-          "#e0e0e0",
-          "#ffffff",
-          "#ffffff",
-          "#ffffff",
-          "#ffffff"
+          "#121212",
+          "#2b2b2b",
+          "#484848",
+          "#666666",
+          "#868686",
+          "#a8a8a8",
+          "#cacaca",
+          "#eeeeee"
         ]
       },
       "raised": {
         "role": "neutral",
-        "displayName": "Raised Slate",
-        "canonical": "#e6e9ec",
+        "displayName": "Raised Snow",
+        "canonical": "#e5e9f0",
+        "oklch": "oklch(93.3% 0.010 262)",
+        "dark": "#3b4252",
         "tonalRamp": [
-          "#454647",
-          "#737476",
-          "#a1a3a5",
-          "#cacdd0",
-          "#eaecef",
-          "#f1f3f5",
-          "#f8f8f9",
-          "#fcfdfd"
+          "#101214",
+          "#292b2f",
+          "#45484c",
+          "#63666c",
+          "#83868c",
+          "#a5a8ad",
+          "#c8cbcf",
+          "#eceef2"
         ]
       },
       "line": {
         "role": "neutral",
         "displayName": "Hairline",
-        "canonical": "#d7dbe0",
+        "canonical": "#dbe0e8",
+        "oklch": "oklch(90.5% 0.012 260)",
+        "dark": "#434c5e",
         "tonalRamp": [
-          "#404243",
-          "#6c6e70",
-          "#96999d",
-          "#bdc1c5",
-          "#dde0e5",
-          "#e9ebee",
-          "#f3f4f6",
-          "#fbfbfc"
+          "#101214",
+          "#292b2f",
+          "#45484d",
+          "#62666d",
+          "#82868d",
+          "#a4a8ae",
+          "#c8cbd0",
+          "#eceff3"
         ]
       },
       "ink": {
         "role": "neutral",
-        "displayName": "Ink",
-        "canonical": "#17191c",
+        "displayName": "Polar Night Ink",
+        "canonical": "#2e3440",
+        "oklch": "oklch(32.4% 0.023 264)",
+        "dark": "#eceff4",
         "tonalRamp": [
-          "#070808",
-          "#0c0c0e",
-          "#101214",
-          "#141619",
-          "#3a3c3e",
-          "#7f8082",
-          "#b9babb",
-          "#e8e8e8"
+          "#0f1217",
+          "#272b33",
+          "#434852",
+          "#606673",
+          "#808693",
+          "#a2a8b3",
+          "#c6cbd4",
+          "#ebeff6"
         ]
       },
       "ink-soft": {
         "role": "neutral",
-        "displayName": "Ink Soft",
-        "canonical": "#4a4f57",
+        "displayName": "Slate Ink",
+        "canonical": "#4c566a",
+        "oklch": "oklch(45.2% 0.035 264)",
+        "dark": "#d8dee9",
         "tonalRamp": [
-          "#16181a",
-          "#25282c",
-          "#34373d",
-          "#41464d",
-          "#656970",
-          "#9b9ea3",
-          "#c9cacd",
-          "#ededee"
+          "#0d121a",
+          "#252b37",
+          "#404857",
+          "#5c667a",
+          "#7c869a",
+          "#9fa8b9",
+          "#c3cbda",
+          "#e9effb"
         ]
       },
       "ink-faint": {
         "role": "neutral",
-        "displayName": "Ink Faint",
-        "canonical": "#555b63",
+        "displayName": "Faint Ink",
+        "canonical": "#586379",
+        "oklch": "oklch(49.9% 0.038 264)",
+        "dark": "#a9b3c4",
         "tonalRamp": [
-          "#1a1b1e",
-          "#2a2e32",
-          "#3c4045",
-          "#4b5057",
-          "#6e747a",
-          "#a2a5a9",
-          "#ccced0",
-          "#eeefef"
+          "#0d121b",
+          "#252b38",
+          "#3f4859",
+          "#5c667b",
+          "#7c869c",
+          "#9ea8bb",
+          "#c3cbdb",
+          "#e8effb"
+        ]
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "Frost Action Blue",
+        "canonical": "#4c6e9e",
+        "oklch": "oklch(53.3% 0.086 257)",
+        "dark": "#88c0d0",
+        "tonalRamp": [
+          "#041125",
+          "#182c47",
+          "#2f486d",
+          "#476794",
+          "#6888b5",
+          "#8eaad1",
+          "#b5ccee",
+          "#ddf0ff"
+        ]
+      },
+      "accent-strong": {
+        "role": "primary",
+        "displayName": "Deep Frost",
+        "canonical": "#3f5f8c",
+        "oklch": "oklch(48.1% 0.082 257)",
+        "dark": "#a3d0dc",
+        "tonalRamp": [
+          "#051124",
+          "#192c46",
+          "#30486b",
+          "#496793",
+          "#6988b3",
+          "#8faad0",
+          "#b5cced",
+          "#def0ff"
+        ]
+      },
+      "accent-soft": {
+        "role": "primary",
+        "displayName": "Soft Frost",
+        "canonical": "#dfe7f1",
+        "oklch": "oklch(92.5% 0.016 254)",
+        "dark": "#3b4a5c",
+        "tonalRamp": [
+          "#0f1215",
+          "#282c31",
+          "#43484f",
+          "#60676f",
+          "#80878f",
+          "#a2a8b0",
+          "#c6cbd1",
+          "#ebeff4"
+        ]
+      },
+      "accent-ink": {
+        "role": "primary",
+        "displayName": "Frost Ink",
+        "canonical": "#3f5f8c",
+        "oklch": "oklch(48.1% 0.082 257)",
+        "dark": "#8fc5d4",
+        "tonalRamp": [
+          "#051124",
+          "#192c46",
+          "#30486b",
+          "#496793",
+          "#6988b3",
+          "#8faad0",
+          "#b5cced",
+          "#def0ff"
+        ]
+      },
+      "on-accent": {
+        "role": "primary",
+        "displayName": "On Frost White",
+        "canonical": "#ffffff",
+        "oklch": "oklch(100.0% 0.000 90)",
+        "dark": "#2e3440",
+        "tonalRamp": [
+          "#121212",
+          "#2b2b2b",
+          "#484848",
+          "#666666",
+          "#868686",
+          "#a8a8a8",
+          "#cacaca",
+          "#eeeeee"
+        ]
+      },
+      "iron": {
+        "role": "neutral",
+        "displayName": "Rail Ground (Snow Storm)",
+        "canonical": "#eceff4",
+        "oklch": "oklch(95.1% 0.007 261)",
+        "dark": "#2e3440",
+        "tonalRamp": [
+          "#111213",
+          "#2a2b2e",
+          "#46484b",
+          "#64666a",
+          "#84868a",
+          "#a6a8ab",
+          "#c9cace",
+          "#edeef1"
+        ]
+      },
+      "iron-raised": {
+        "role": "neutral",
+        "displayName": "Rail Active Pill (White)",
+        "canonical": "#ffffff",
+        "oklch": "oklch(100.0% 0.000 90)",
+        "dark": "#3b4252",
+        "tonalRamp": [
+          "#121212",
+          "#2b2b2b",
+          "#484848",
+          "#666666",
+          "#868686",
+          "#a8a8a8",
+          "#cacaca",
+          "#eeeeee"
+        ]
+      },
+      "iron-line": {
+        "role": "neutral",
+        "displayName": "Rail Hairline",
+        "canonical": "#dbe0e8",
+        "oklch": "oklch(90.5% 0.012 260)",
+        "dark": "#3b4252",
+        "tonalRamp": [
+          "#101214",
+          "#292b2f",
+          "#45484d",
+          "#62666d",
+          "#82868d",
+          "#a4a8ae",
+          "#c8cbd0",
+          "#eceff3"
+        ]
+      },
+      "on-iron": {
+        "role": "neutral",
+        "displayName": "Rail Ink",
+        "canonical": "#2e3440",
+        "oklch": "oklch(32.4% 0.023 264)",
+        "dark": "#eceff4",
+        "tonalRamp": [
+          "#0f1217",
+          "#272b33",
+          "#434852",
+          "#606673",
+          "#808693",
+          "#a2a8b3",
+          "#c6cbd4",
+          "#ebeff6"
+        ]
+      },
+      "on-iron-soft": {
+        "role": "neutral",
+        "displayName": "Rail Slate Ink",
+        "canonical": "#4c566a",
+        "oklch": "oklch(45.2% 0.035 264)",
+        "dark": "#d8dee9",
+        "tonalRamp": [
+          "#0d121a",
+          "#252b37",
+          "#404857",
+          "#5c667a",
+          "#7c869a",
+          "#9fa8b9",
+          "#c3cbda",
+          "#e9effb"
         ]
       },
       "bubble": {
         "role": "neutral",
-        "displayName": "Bubble",
-        "canonical": "#e3e6ea",
+        "displayName": "Frost Bubble",
+        "canonical": "#e3eaf3",
+        "oklch": "oklch(93.4% 0.014 255)",
+        "dark": "#3b4a5c",
         "tonalRamp": [
-          "#444546",
-          "#727375",
-          "#9fa1a4",
-          "#c1c4c7",
-          "#e9ebee",
-          "#f1f2f4",
-          "#f8f9fa",
-          "#fdfdfd"
+          "#0f1215",
+          "#282c30",
+          "#44484e",
+          "#61676e",
+          "#81878e",
+          "#a3a8af",
+          "#c7cbd0",
+          "#ebeff3"
+        ]
+      },
+      "gold": {
+        "role": "secondary",
+        "displayName": "Aurora Waiting Orange",
+        "canonical": "#c0643f",
+        "oklch": "oklch(60.4% 0.129 42)",
+        "dark": "#d08770",
+        "tonalRamp": [
+          "#280300",
+          "#4d1801",
+          "#743013",
+          "#9e4a27",
+          "#c06c4b",
+          "#dd9376",
+          "#f9baa1",
+          "#ffe1ce"
+        ]
+      },
+      "gold-ink": {
+        "role": "secondary",
+        "displayName": "Aurora Ink",
+        "canonical": "#a4512f",
+        "oklch": "oklch(53.1% 0.120 42)",
+        "dark": "#e8a58b",
+        "tonalRamp": [
+          "#270500",
+          "#4b1a05",
+          "#713318",
+          "#9b4d2d",
+          "#bd6f50",
+          "#da947a",
+          "#f6bba4",
+          "#ffe2d0"
+        ]
+      },
+      "gold-soft": {
+        "role": "secondary",
+        "displayName": "Aurora Soft Ground",
+        "canonical": "#fbefe9",
+        "oklch": "oklch(96.0% 0.015 49)",
+        "dark": "#45362f",
+        "tonalRamp": [
+          "#15110e",
+          "#302a27",
+          "#4e4642",
+          "#6d645f",
+          "#8e847f",
+          "#aea6a1",
+          "#d0c9c5",
+          "#f3edea"
+        ]
+      },
+      "gold-line": {
+        "role": "secondary",
+        "displayName": "Aurora Hairline",
+        "canonical": "#ecc4b4",
+        "oklch": "oklch(85.1% 0.051 43)",
+        "dark": "#7a5244",
+        "tonalRamp": [
+          "#1c0d08",
+          "#3a261e",
+          "#5b4136",
+          "#7e5d50",
+          "#9f7e70",
+          "#bea094",
+          "#dec4ba",
+          "#feeae1"
         ]
       },
       "ok": {
         "role": "status",
-        "displayName": "Ok",
-        "canonical": "#2b5a0c",
+        "displayName": "Moss",
+        "canonical": "#3d6b2a",
+        "oklch": "oklch(47.9% 0.108 138)",
+        "dark": "#b5cfa0",
         "tonalRamp": [
-          "#0d1b04",
-          "#162d06",
-          "#1e3f08",
-          "#264f0b",
-          "#4b7330",
-          "#8aa479",
-          "#bfceb6",
-          "#eaeee7"
+          "#041700",
+          "#18330c",
+          "#2f5220",
+          "#487436",
+          "#699458",
+          "#8fb481",
+          "#b6d6aa",
+          "#def8d5"
+        ]
+      },
+      "ok-soft": {
+        "role": "status",
+        "displayName": "Moss Soft",
+        "canonical": "#edf4e6",
+        "oklch": "oklch(95.8% 0.020 129)",
+        "dark": "#313d33",
+        "tonalRamp": [
+          "#10130e",
+          "#292d26",
+          "#454940",
+          "#63685d",
+          "#83887d",
+          "#a5aaa0",
+          "#c8ccc4",
+          "#ecf0e9"
+        ]
+      },
+      "dot-ok": {
+        "role": "status",
+        "displayName": "Moss Dot",
+        "canonical": "#7fa35f",
+        "oklch": "oklch(67.2% 0.102 131)",
+        "dark": "#a3be8c",
+        "tonalRamp": [
+          "#081600",
+          "#1e3209",
+          "#37511d",
+          "#527133",
+          "#729255",
+          "#96b27e",
+          "#bcd4a8",
+          "#e3f6d3"
         ]
       },
       "warn": {
         "role": "status",
-        "displayName": "Warn",
-        "canonical": "#8a3a0a",
+        "displayName": "Ochre",
+        "canonical": "#875c0e",
+        "oklch": "oklch(50.9% 0.102 75)",
+        "dark": "#ebcb8b",
         "tonalRamp": [
-          "#291103",
-          "#451d05",
-          "#612907",
-          "#793309",
-          "#9c582f",
-          "#bf9378",
-          "#dcc4b6",
-          "#f3ebe6"
+          "#1f0d00",
+          "#3e2500",
+          "#614003",
+          "#865d19",
+          "#a77e41",
+          "#c5a16f",
+          "#e3c59c",
+          "#ffebca"
+        ]
+      },
+      "warn-soft": {
+        "role": "status",
+        "displayName": "Ochre Soft",
+        "canonical": "#fbf5e6",
+        "oklch": "oklch(97.1% 0.021 89)",
+        "dark": "#423c30",
+        "tonalRamp": [
+          "#14110c",
+          "#2e2b24",
+          "#4b473e",
+          "#6b6659",
+          "#8b867a",
+          "#aca79d",
+          "#cecac1",
+          "#f1eee7"
         ]
       },
       "bad": {
         "role": "status",
-        "displayName": "Bad",
-        "canonical": "#b42318",
+        "displayName": "Berry",
+        "canonical": "#a63a46",
+        "oklch": "oklch(50.5% 0.142 17)",
+        "dark": "#e8949c",
         "tonalRamp": [
-          "#360a07",
-          "#5a120c",
-          "#7e1811",
-          "#9e1f15",
-          "#bf443b",
-          "#d68680",
-          "#e8bdba",
-          "#f8e9e8"
+          "#2b0005",
+          "#500f19",
+          "#792730",
+          "#a53f49",
+          "#c86269",
+          "#e48b8e",
+          "#ffb3b5",
+          "#ffdcdd"
+        ]
+      },
+      "bad-soft": {
+        "role": "status",
+        "displayName": "Berry Soft",
+        "canonical": "#f9ebec",
+        "oklch": "oklch(95.1% 0.015 12)",
+        "dark": "#46333a",
+        "tonalRamp": [
+          "#151011",
+          "#30292a",
+          "#4e4546",
+          "#6e6364",
+          "#8e8384",
+          "#afa5a6",
+          "#d1c8c9",
+          "#f3eced"
         ]
       }
     },
     "typographyMeta": {
-      "display": {
-        "displayName": "Display",
-        "purpose": "Engraved page title of full pages."
-      },
       "headline": {
         "displayName": "Headline",
-        "purpose": "Engraved list-pane title; wordmark."
+        "purpose": "List-pane and screen titles, sentence case."
       },
       "title": {
         "displayName": "Title",
-        "purpose": "Detail pane and session header title."
+        "purpose": "Detail header of a session or item."
       },
-      "title-sm": {
-        "displayName": "Title small",
-        "purpose": "Panel, section and empty-state titles."
+      "section": {
+        "displayName": "Section",
+        "purpose": "Panel, settings-section and empty-state titles."
       },
       "body": {
         "displayName": "Body",
-        "purpose": "Chat answers and list row titles."
+        "purpose": "Thread and running text; answers at 1.65 line height."
       },
-      "body-sm": {
-        "displayName": "Body small",
-        "purpose": "Second lines, hints, inputs, chips."
+      "control": {
+        "displayName": "Control",
+        "purpose": "Buttons, field labels; 14px regular for row sub-lines."
       },
-      "label": {
-        "displayName": "Label",
-        "purpose": "Buttons and controls."
+      "chip": {
+        "displayName": "Chip",
+        "purpose": "Filter pills."
       },
       "meta": {
         "displayName": "Meta",
-        "purpose": "Times, counts, sizes, costs next to a title."
+        "purpose": "Times, counts, costs, sizes beside a title (utility `meta`)."
       },
-      "mono": {
-        "displayName": "Mono",
-        "purpose": "Ids, paths, commands, tool and model names, keys."
+      "label": {
+        "displayName": "Label",
+        "purpose": "Rail labels under icons, tags, hints."
+      },
+      "code": {
+        "displayName": "Code",
+        "purpose": "Inline code, blocks, paths, commands, ids; file chips at 12.5px."
       }
     },
     "shadows": [
       {
+        "name": "sheet-ring",
+        "value": "0 1px 3px rgb(46 52 64 / 0.06), 0 0 0 1px var(--color-line)",
+        "purpose": "The inset white work sheet on desktop."
+      },
+      {
+        "name": "selection-lift",
+        "value": "0 1px 2px rgb(46 52 64 / 0.08), 0 0 0 1px var(--color-line)",
+        "purpose": "Selected list row and active rail item."
+      },
+      {
         "name": "shadow-card",
-        "value": "0 12px 28px -12px rgb(23 25 28 / 0.28), 0 2px 6px -2px rgb(23 25 28 / 0.1)",
-        "purpose": "Floating layers only: popovers, menus, pickers, toasts, the phone \"Vous attend\" line."
+        "value": "0 12px 32px -12px rgb(46 52 64 / 0.22), 0 2px 6px -2px rgb(46 52 64 / 0.08)",
+        "purpose": "Floating layers: popovers, menus, dialogs, toasts, floating approval card.",
+        "dark": "0 12px 32px -12px rgb(0 0 0 / 0.5), 0 0 0 1px var(--color-line)"
       },
       {
-        "name": "shadow-card-dark",
-        "value": "0 12px 32px -12px rgb(0 0 0 / 0.6), 0 0 0 1px var(--color-line)",
-        "purpose": "Same role in dark mode."
-      },
-      {
-        "name": "ring-selected",
-        "value": "0 0 0 1px var(--color-line)",
-        "purpose": "Selected list row lifted from the slate pane."
-      },
-      {
-        "name": "ring-rail-on",
-        "value": "inset 0 0 0 1px var(--color-iron-line)",
-        "purpose": "Current page on the iron rail."
+        "name": "shadow-composer",
+        "value": "0 6px 20px -8px rgb(46 52 64 / 0.18), 0 0 0 1px var(--color-line)",
+        "purpose": "The composer card; focus adds 0 0 0 3px Frost at 18%.",
+        "dark": "0 6px 20px -8px rgb(0 0 0 / 0.5), 0 0 0 1px var(--color-line)"
       }
     ],
     "motion": [
       {
         "name": "ease-out",
         "value": "cubic-bezier(0.2, 0.7, 0.2, 1)",
-        "purpose": "Page entrance."
+        "purpose": "The one entrance easing."
       },
       {
         "name": "enter",
-        "value": "240ms ease-out, opacity 0 and translateY(4px) to rest",
-        "purpose": "The one entrance of page content; none under reduced motion."
+        "value": "240ms fade + translateY(4px)",
+        "purpose": "Page content entrance; none under reduced motion."
       },
       {
-        "name": "control-transition",
-        "value": "150ms on colours and transform; press scale 0.98",
-        "purpose": "Buttons, chips, rows."
+        "name": "state",
+        "value": "150ms",
+        "purpose": "Colour and border transitions; buttons scale to 0.98 when pressed."
       },
       {
-        "name": "thinking-dots",
-        "value": "1.2s ease-in-out infinite, staggered 0.15s",
-        "purpose": "The agent is working; static under reduced motion."
+        "name": "skeleton",
+        "value": "1.4s ease-in-out opacity pulse",
+        "purpose": "Loading placeholders; none under reduced motion."
+      },
+      {
+        "name": "thinking",
+        "value": "1.2s staggered dots, 2.4s label breath",
+        "purpose": "Agent working indicator; static under reduced motion."
       }
     ],
     "breakpoints": [
       {
         "name": "md",
-        "value": "768px"
+        "value": "768px",
+        "purpose": "Rail + list + inset sheet from here; phone list/bottom bar below."
       },
       {
         "name": "xl",
-        "value": "1280px"
+        "value": "1280px",
+        "purpose": "Lists that hide when narrow reappear."
+      },
+      {
+        "name": "touch",
+        "value": "(pointer: coarse)",
+        "purpose": "44px minimum targets, `touch:` variant."
       }
     ]
   },
@@ -388,162 +610,157 @@
       "name": "Primary Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "The one main action of a view: iron with ivory text.",
-      "html": "<button class=\"ds-btn-primary\">Autoriser une fois</button>",
-      "css": ".ds-btn-primary{font-family:'Source Sans 3 Variable',ui-sans-serif,system-ui,sans-serif;display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 14px;border-radius:4px;font-size:14px;font-weight:500;cursor:pointer;transition:background-color 150ms,border-color 150ms,color 150ms,transform 150ms;background:var(--color-accent,#17191c);color:var(--color-on-accent,#f1efe8);border:1px solid var(--color-accent-strong,#33373d);}.ds-btn-primary:hover{background:var(--color-accent-strong,#33373d);}.ds-btn-primary:active{transform:scale(0.98);}.ds-btn-primary:focus-visible{outline:2px solid var(--color-ink,#17191c);outline-offset:2px;}.ds-btn-primary:disabled{background:var(--color-raised,#e6e9ec);color:var(--color-ink-faint,#555b63);border-color:var(--color-line,#d7dbe0);cursor:default;}"
+      "description": "The one main action of a view: Frost blue, white label.",
+      "html": "<button class=\"ds-btn-primary\">Enregistrer</button>",
+      "css": ".ds-btn-primary{font-family:var(--font-sans,\"Inter Variable\",ui-sans-serif,system-ui,sans-serif);display:inline-flex;align-items:center;height:34px;padding:0 14px;border-radius:10px;border:1px solid var(--color-accent,#4c6e9e);background:var(--color-accent,#4c6e9e);color:var(--color-on-accent,#fff);font-size:14px;font-weight:500;cursor:pointer;transition:background-color 150ms,border-color 150ms,transform 150ms}.ds-btn-primary:hover{background:var(--color-accent-strong,#3f5f8c);border-color:var(--color-accent-strong,#3f5f8c)}.ds-btn-primary:active{transform:scale(.98)}.ds-btn-primary:focus-visible{outline:2px solid var(--color-accent,#4c6e9e);outline-offset:2px}.ds-btn-primary:disabled{background:var(--color-raised,#e5e9f0);border-color:var(--color-line,#dbe0e8);color:var(--color-ink-faint,#586379)}"
     },
     {
       "name": "Secondary Button",
       "kind": "button",
       "refersTo": "button-secondary",
-      "description": "Every other action: sheet, hairline, ink.",
-      "html": "<button class=\"ds-btn-secondary\">Pour cette session</button>",
-      "css": ".ds-btn-secondary{font-family:'Source Sans 3 Variable',ui-sans-serif,system-ui,sans-serif;display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 14px;border-radius:4px;font-size:14px;font-weight:500;cursor:pointer;transition:background-color 150ms,border-color 150ms,color 150ms,transform 150ms;background:var(--color-sheet,#fff);color:var(--color-ink,#17191c);border:1px solid var(--color-line,#d7dbe0);}.ds-btn-secondary:hover{background:var(--color-paper,#eef0f2);}.ds-btn-secondary:active{transform:scale(0.98);}.ds-btn-secondary:focus-visible{outline:2px solid var(--color-ink,#17191c);outline-offset:2px;}"
+      "description": "Default button: white with a hairline.",
+      "html": "<button class=\"ds-btn-secondary\">Annuler</button>",
+      "css": ".ds-btn-secondary{font-family:var(--font-sans,\"Inter Variable\",ui-sans-serif,system-ui,sans-serif);display:inline-flex;align-items:center;height:34px;padding:0 14px;border-radius:10px;border:1px solid var(--color-line,#dbe0e8);background:var(--color-sheet,#fff);color:var(--color-ink,#2e3440);font-size:14px;font-weight:500;cursor:pointer;transition:background-color 150ms,border-color 150ms,transform 150ms}.ds-btn-secondary:hover{background:var(--color-paper,#eceff4);border-color:rgb(88 99 121/.4)}.ds-btn-secondary:active{transform:scale(.98)}.ds-btn-secondary:focus-visible{outline:2px solid var(--color-accent,#4c6e9e);outline-offset:2px}"
     },
     {
-      "name": "Danger Button",
+      "name": "Ghost Button",
       "kind": "button",
-      "refersTo": "button-danger",
-      "description": "Refuse or delete: red text on sheet, red wash on hover.",
-      "html": "<button class=\"ds-btn-danger\">Refuser</button>",
-      "css": ".ds-btn-danger{font-family:'Source Sans 3 Variable',ui-sans-serif,system-ui,sans-serif;display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 14px;border-radius:4px;font-size:14px;font-weight:500;cursor:pointer;transition:background-color 150ms,border-color 150ms,color 150ms,transform 150ms;background:var(--color-sheet,#fff);color:var(--color-bad,#b42318);border:1px solid var(--color-line,#d7dbe0);}.ds-btn-danger:hover{background:var(--color-bad-soft,#feeceb);border-color:rgb(180 35 24 / 0.5);}.ds-btn-danger:focus-visible{outline:2px solid var(--color-ink,#17191c);outline-offset:2px;}"
+      "refersTo": "button-ghost",
+      "description": "Toolbar and quiet actions: no ground until hover.",
+      "html": "<button class=\"ds-btn-ghost\">Réessayer</button>",
+      "css": ".ds-btn-ghost{font-family:var(--font-sans,\"Inter Variable\",ui-sans-serif,system-ui,sans-serif);display:inline-flex;align-items:center;height:34px;padding:0 14px;border-radius:10px;border:0;background:transparent;color:var(--color-ink-soft,#4c566a);font-size:14px;font-weight:500;cursor:pointer;transition:background-color 150ms,color 150ms}.ds-btn-ghost:hover{background:var(--color-raised,#e5e9f0);color:var(--color-ink,#2e3440)}.ds-btn-ghost:focus-visible{outline:2px solid var(--color-accent,#4c6e9e);outline-offset:2px}"
     },
     {
-      "name": "Pin Toggle",
-      "kind": "button",
-      "refersTo": "pin-toggle-on",
-      "description": "Visible pin button in the session header; orange when pinned.",
-      "html": "<div style=\"display:flex;gap:8px\"><button class=\"ds-pin\"><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 17v5\"/><path d=\"M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z\"/></svg>Épingler</button><button class=\"ds-pin ds-pin-on\" aria-pressed=\"true\"><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 17v5\"/><path d=\"M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z\"/></svg>Épinglée</button></div>",
-      "css": ".ds-pin{font-family:'Source Sans 3 Variable',ui-sans-serif,system-ui,sans-serif;display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 14px;border-radius:4px;font-size:14px;font-weight:500;cursor:pointer;transition:background-color 150ms,border-color 150ms,color 150ms,transform 150ms;background:transparent;color:var(--color-ink-soft,#4a4f57);border:1px solid var(--color-line,#d7dbe0);}.ds-pin:hover{background:var(--color-raised,#e6e9ec);color:var(--color-ink,#17191c);}.ds-pin-on{background:var(--color-gold-soft,#fff3ea);color:var(--color-gold-ink,#b4470a);border-color:var(--color-gold-line,#f6bf94);}.ds-pin-on:hover{background:var(--color-gold-soft,#fff3ea);color:var(--color-gold-ink,#b4470a);border-color:var(--color-gold-ink,#b4470a);}.ds-pin:focus-visible{outline:2px solid var(--color-ink,#17191c);outline-offset:2px;}"
-    },
-    {
-      "name": "Text Input",
+      "name": "Input",
       "kind": "input",
       "refersTo": "input",
-      "description": "36 px field, hairline, ink border on focus.",
+      "description": "Text field: hairline, Frost border and ring on focus.",
       "html": "<input class=\"ds-input\" placeholder=\"Rechercher un titre ou un mot\">",
-      "css": ".ds-input{font-family:'Source Sans 3 Variable',ui-sans-serif,system-ui,sans-serif;height:36px;width:280px;padding:0 12px;border-radius:4px;border:1px solid var(--color-line,#d7dbe0);background:var(--color-sheet,#fff);color:var(--color-ink,#17191c);font-size:14px;transition:border-color 150ms;}.ds-input::placeholder{color:var(--color-ink-faint,#555b63);}.ds-input:hover{border-color:rgb(85 91 99 / 0.6);}.ds-input:focus{outline:none;border-color:var(--color-ink,#17191c);}"
+      "css": ".ds-input{font-family:var(--font-sans,\"Inter Variable\",ui-sans-serif,system-ui,sans-serif);height:36px;width:280px;padding:0 12px;border-radius:10px;border:1px solid var(--color-line,#dbe0e8);background:var(--color-sheet,#fff);color:var(--color-ink,#2e3440);font-size:14px;transition:border-color 150ms,box-shadow 150ms}.ds-input::placeholder{color:var(--color-ink-faint,#586379)}.ds-input:hover{border-color:rgb(88 99 121/.6)}.ds-input:focus{outline:none;border-color:var(--color-accent,#4c6e9e);box-shadow:0 0 0 3px rgb(76 110 158/.15)}"
     },
     {
       "name": "Filter Chips",
       "kind": "chip",
       "refersTo": "chip",
-      "description": "Rectangular filters; the selected one is solid ink, never orange.",
-      "html": "<div class=\"ds-chips\"><button class=\"ds-chip ds-chip-on\">Tout</button><button class=\"ds-chip\">En cours</button><button class=\"ds-chip\">Non lus</button></div>",
-      "css": ".ds-chips{display:flex;gap:6px;}.ds-chip{font-family:'Source Sans 3 Variable',ui-sans-serif,system-ui,sans-serif;height:28px;padding:0 10px;border-radius:4px;border:1px solid var(--color-line,#d7dbe0);background:var(--color-sheet,#fff);color:var(--color-ink-soft,#4a4f57);font-size:14px;cursor:pointer;transition:background-color 150ms,color 150ms;}.ds-chip:hover{background:var(--color-paper,#eef0f2);color:var(--color-ink,#17191c);}.ds-chip-on,.ds-chip-on:hover{background:var(--color-ink,#17191c);border-color:var(--color-ink,#17191c);color:var(--color-sheet,#fff);}.ds-chip:focus-visible{outline:2px solid var(--color-ink,#17191c);outline-offset:2px;}"
+      "description": "Pill filters; the selected one is Soft Frost with Frost Ink.",
+      "html": "<div class=\"ds-chips\" role=\"radiogroup\"><button class=\"ds-chip\" aria-checked=\"true\">Toutes</button><button class=\"ds-chip\">En cours</button><button class=\"ds-chip\">Non lues</button></div>",
+      "css": ".ds-chips{display:flex;gap:6px}.ds-chip{font-family:var(--font-sans,\"Inter Variable\",ui-sans-serif,system-ui,sans-serif);height:28px;padding:0 12px;border-radius:9999px;border:1px solid transparent;background:transparent;color:var(--color-ink-soft,#4c566a);font-size:13px;font-weight:500;cursor:pointer;transition:background-color 150ms,color 150ms}.ds-chip:hover{background:var(--color-raised,#e5e9f0);color:var(--color-ink,#2e3440)}.ds-chip[aria-checked=true]{background:var(--color-accent-soft,#dfe7f1);color:var(--color-accent-ink,#3f5f8c)}.ds-chip:focus-visible{outline:2px solid var(--color-accent,#4c6e9e);outline-offset:2px}"
     },
     {
-      "name": "Waiting Card",
+      "name": "Rail",
+      "kind": "nav",
+      "refersTo": "rail-item",
+      "description": "84px rail on Snow Storm; active item is a lifted white pill with Frost Ink.",
+      "html": "<nav class=\"ds-rail\"><span class=\"ds-rail-logo\"><svg viewBox=\"0 0 32 32\" width=\"40\" height=\"40\"><rect width=\"32\" height=\"32\" rx=\"7.5\" fill=\"#4c6e9e\"/><path d=\"M10.5 8.5h11a4.5 4.5 0 0 1 4.5 4.5v5.5a4.5 4.5 0 0 1-4.5 4.5H15.4l-4.2 3.5c-.6.5-1.5.1-1.5-.7v-2.9A4.5 4.5 0 0 1 6 18.5V13a4.5 4.5 0 0 1 4.5-4.5z\" fill=\"#fff\"/><circle cx=\"16\" cy=\"12.4\" r=\"1.6\" fill=\"#4c6e9e\"/><rect x=\"14.6\" y=\"15\" width=\"2.8\" height=\"5.2\" rx=\"1.4\" fill=\"#4c6e9e\"/></svg></span><a class=\"ds-rail-item ds-on\" href=\"#\"><svg width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"><path d=\"M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z\"/></svg><span>Sessions</span></a><a class=\"ds-rail-item\" href=\"#\"><svg width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"><path d=\"M22 12h-4l-3 9L9 3l-3 9H2\"/></svg><span>Activité</span></a><a class=\"ds-rail-item\" href=\"#\"><svg width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"><circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"m21 21-4.3-4.3\"/></svg><span>Rechercher</span></a></nav>",
+      "css": ".ds-rail{font-family:var(--font-sans,\"Inter Variable\",ui-sans-serif,system-ui,sans-serif);display:flex;flex-direction:column;align-items:center;gap:2px;width:84px;padding:14px 6px 12px;background:var(--color-iron,#eceff4)}.ds-rail-logo{margin-bottom:4px}.ds-rail-item{display:flex;flex-direction:column;align-items:center;gap:4px;width:100%;padding:8px 2px 6px;border-radius:10px;color:var(--color-on-iron-soft,#4c566a);font-size:12px;line-height:1;text-decoration:none;transition:background-color 150ms,color 150ms}.ds-rail-item:hover{background:var(--color-raised,#e5e9f0);color:var(--color-on-iron,#2e3440)}.ds-rail-item.ds-on{background:var(--color-iron-raised,#fff);color:var(--color-accent-ink,#3f5f8c);font-weight:500;box-shadow:0 1px 2px rgb(46 52 64/.08),0 0 0 1px var(--color-iron-line,#dbe0e8)}.ds-rail-item:focus-visible{outline:2px solid var(--color-accent,#4c6e9e);outline-offset:2px}"
+    },
+    {
+      "name": "Session Row",
+      "kind": "custom",
+      "refersTo": "list-row",
+      "description": "Two-line list row on Snow Storm; selected = lifted white.",
+      "html": "<div class=\"ds-list\"><a class=\"ds-row\" href=\"#\"><span class=\"ds-row-t\">Résume les ventes de la semaine</span><span class=\"ds-row-m\">1 déc.</span><span class=\"ds-row-s\">default · Magasins</span></a><a class=\"ds-row ds-sel\" href=\"#\"><span class=\"ds-row-t\">Peux-tu regarder ce qu’il y a dans le dossier ?</span><span class=\"ds-row-m\">13:02</span><span class=\"ds-row-s\">default · Magasins</span></a></div>",
+      "css": ".ds-list{font-family:var(--font-sans,\"Inter Variable\",ui-sans-serif,system-ui,sans-serif);display:flex;flex-direction:column;gap:2px;width:320px;padding:8px;background:var(--color-paper,#eceff4)}.ds-row{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;row-gap:2px;padding:10px 14px;border-radius:10px;color:var(--color-ink,#2e3440);text-decoration:none;transition:background-color 150ms}.ds-row:hover{background:var(--color-raised,#e5e9f0)}.ds-row.ds-sel{background:var(--color-sheet,#fff);box-shadow:0 1px 2px rgb(46 52 64/.08),0 0 0 1px var(--color-line,#dbe0e8)}.ds-row-t{font-size:15px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ds-row-m{font-size:12.5px;line-height:1.4;color:var(--color-ink-faint,#586379)}.ds-row-s{grid-column:span 2;font-size:14px;color:var(--color-ink-soft,#4c566a)}.ds-row:focus-visible{outline:2px solid var(--color-accent,#4c6e9e);outline-offset:2px}"
+    },
+    {
+      "name": "Owner Bubble",
+      "kind": "custom",
+      "refersTo": "owner-bubble",
+      "description": "The owner’s message: Frost Bubble, 20px radius with an 8px tail corner.",
+      "html": "<div class=\"ds-bubble-wrap\"><span class=\"ds-bubble-meta\">Vous · 13:02</span><div class=\"ds-bubble\">fichier : écris un rapport des ventes</div></div>",
+      "css": ".ds-bubble-wrap{font-family:var(--font-sans,\"Inter Variable\",ui-sans-serif,system-ui,sans-serif);display:flex;flex-direction:column;align-items:flex-end;gap:4px;width:420px}.ds-bubble-meta{font-size:12.5px;color:var(--color-ink-faint,#586379)}.ds-bubble{padding:10px 16px;border-radius:20px 8px 20px 20px;background:var(--color-bubble,#e3eaf3);color:var(--color-on-iron,#2e3440);font-size:15px;line-height:1.55}"
+    },
+    {
+      "name": "Composer",
+      "kind": "input",
+      "refersTo": "composer",
+      "description": "White 20px card with a soft shadow and a Frost send button.",
+      "html": "<div class=\"ds-composer\"><textarea class=\"ds-composer-f\" rows=\"1\" placeholder=\"Message à Hermes…\"></textarea><button class=\"ds-send\" aria-label=\"Envoyer\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\"><path d=\"m5 12 7-7 7 7M12 19V5\"/></svg></button></div>",
+      "css": ".ds-composer{font-family:var(--font-sans,\"Inter Variable\",ui-sans-serif,system-ui,sans-serif);display:flex;align-items:flex-end;gap:8px;width:520px;padding:8px 8px 8px 12px;border-radius:20px;background:var(--color-sheet,#fff);box-shadow:0 6px 20px -8px rgb(46 52 64/.18),0 0 0 1px var(--color-line,#dbe0e8);transition:box-shadow 150ms}.ds-composer:focus-within{box-shadow:0 6px 20px -8px rgb(46 52 64/.18),0 0 0 1px var(--color-line,#dbe0e8),0 0 0 3px rgb(76 110 158/.18)}.ds-composer-f{flex:1;border:0;resize:none;background:transparent;color:var(--color-ink,#2e3440);font:inherit;font-size:15px;padding:7px 0;outline:none}.ds-composer-f::placeholder{color:var(--color-ink-faint,#586379)}.ds-send{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;border:1px solid var(--color-accent-strong,#3f5f8c);background:var(--color-accent,#4c6e9e);color:var(--color-on-accent,#fff);cursor:pointer}.ds-send:hover{background:var(--color-accent-strong,#3f5f8c)}.ds-send:focus-visible{outline:2px solid var(--color-accent,#4c6e9e);outline-offset:2px}"
+    },
+    {
+      "name": "Approval Card",
       "kind": "card",
       "refersTo": "waiting-card",
-      "description": "Approval or question from an agent: orange frame, lozenge heading.",
-      "html": "<div class=\"ds-wait\"><div class=\"ds-wait-h\"><svg viewBox=\"0 0 10 10\" width=\"10\" height=\"10\" aria-hidden=\"true\"><path d=\"M5 0.6 9.4 5 5 9.4 0.6 5z\" fill=\"currentColor\"/></svg>Approbation demandée</div><p class=\"ds-wait-p\">Supprimer le dossier build</p><code class=\"ds-wait-c\">rm -rf build/</code></div>",
-      "css": ".ds-wait{font-family:'Source Sans 3 Variable',ui-sans-serif,system-ui,sans-serif;max-width:480px;padding:16px;border-radius:4px;border:1px solid var(--color-gold,#f2711c);background:var(--color-gold-soft,#fff3ea);color:var(--color-ink,#17191c);}.ds-wait-h{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--color-gold-ink,#b4470a);}.ds-wait-p{margin:8px 0;font-size:14px;}.ds-wait-c{display:block;padding:8px 12px;border-radius:4px;border:1px solid var(--color-line,#d7dbe0);background:var(--color-sheet,#fff);font-family:'Source Code Pro Variable',ui-monospace,monospace;font-size:14px;}"
-    },
-    {
-      "name": "Session List",
-      "kind": "custom",
-      "refersTo": "list-item",
-      "description": "Slate pane: orange \"Vous attend\" block, orange-pinned rows, two-line rows.",
-      "html": "<div class=\"ds-list\"><div class=\"ds-wb\"><p class=\"ds-gl ds-orange\"><svg viewBox=\"0 0 10 10\" width=\"10\" height=\"10\" aria-hidden=\"true\"><path d=\"M5 0.6 9.4 5 5 9.4 0.6 5z\" fill=\"currentColor\"/></svg>Vous attend</p><a class=\"ds-row ds-sel\" href=\"#\"><span class=\"ds-t\">approval : supprime les anciens rapports</span><span class=\"ds-s ds-orange\"><svg viewBox=\"0 0 10 10\" width=\"10\" height=\"10\" aria-hidden=\"true\"><path d=\"M5 0.6 9.4 5 5 9.4 0.6 5z\" fill=\"currentColor\"/></svg>Attend votre réponse</span></a></div><p class=\"ds-gl\"><span class=\"ds-orange\" style=\"display:inline-flex\"><svg viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 17v5\"/><path d=\"M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z\"/></svg></span>Épinglées</p><a class=\"ds-row\" href=\"#\"><span class=\"ds-t\">Résumé des ventes de la semaine</span><span class=\"ds-s\">13:02</span></a></div>",
-      "css": ".ds-list{font-family:'Source Sans 3 Variable',ui-sans-serif,system-ui,sans-serif;width:320px;padding:4px 8px 12px;background:var(--color-paper,#eef0f2);}.ds-wb{margin:8px 2px 0;padding-bottom:4px;border-radius:4px;border:1px solid var(--color-gold-line,#f6bf94);background:var(--color-gold-soft,#fff3ea);}.ds-gl{display:flex;align-items:center;gap:8px;margin:0;padding:16px 14px 6px;font-size:14px;font-weight:600;color:var(--color-ink-soft,#4a4f57);}.ds-gold{color:var(--color-gold-ink,#b4470a);}.ds-row{display:grid;gap:2px;padding:12px 14px;border-radius:4px;text-decoration:none;color:var(--color-ink,#17191c);transition:background-color 150ms;}.ds-row:hover{background:var(--color-raised,#e6e9ec);}.ds-sel,.ds-sel:hover{background:var(--color-sheet,#fff);box-shadow:0 0 0 1px var(--color-line,#d7dbe0);}.ds-t{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}.ds-s{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--color-ink-faint,#555b63);}.ds-row:focus-visible{outline:2px solid var(--color-ink,#17191c);outline-offset:2px;}"
-    },
-    {
-      "name": "Iron Rail",
-      "kind": "nav",
-      "refersTo": "nav-rail",
-      "description": "76 px iron rail; current page raised iron, never orange.",
-      "html": "<nav class=\"ds-rail\"><a class=\"ds-ri ds-ri-on\" href=\"#\"><svg width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"><path d=\"M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z\"/></svg>Sessions</a><a class=\"ds-ri\" href=\"#\"><svg width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M8 7v7M12 7v4M16 7v9\"/></svg>Tâches</a><a class=\"ds-ri\" href=\"#\"><svg width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"><path d=\"M22 12h-4l-3 9L9 3l-3 9H2\"/></svg>Activité</a></nav>",
-      "css": ".ds-rail{border-right:1px solid var(--color-iron-line,#d7dbe0);font-family:'Source Sans 3 Variable',ui-sans-serif,system-ui,sans-serif;width:76px;display:flex;flex-direction:column;gap:2px;padding:14px 6px;background:var(--color-iron,#ffffff);}.ds-ri{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 2px 6px;border-radius:4px;font-size:12px;line-height:1;color:var(--color-on-iron-soft,#4a4f57);text-decoration:none;transition:background-color 150ms,color 150ms;}.ds-ri:hover{background:var(--color-iron-raised,#e9ecef);color:var(--color-on-iron,#17191c);}.ds-ri-on{background:var(--color-iron-raised,#e9ecef);color:var(--color-on-iron,#17191c);font-weight:500;box-shadow:inset 0 0 0 1px var(--color-iron-line,#d7dbe0);}.ds-ri:focus-visible{outline:2px solid var(--color-on-iron,#17191c);outline-offset:2px;}"
-    },
-    {
-      "name": "Chat Turn",
-      "kind": "custom",
-      "refersTo": "user-bubble",
-      "description": "Owner bubble in iron; agent answer unboxed beside a monochrome avatar.",
-      "html": "<div class=\"ds-chat\"><div class=\"ds-bubble\">compare les prix des deux magasins</div><div class=\"ds-ans\"><span class=\"ds-av\">D</span><p>Les deux sous-agents ont fini : 1 240 € de ventes à Frouard.</p></div></div>",
-      "css": ".ds-chat{font-family:'Source Sans 3 Variable',ui-sans-serif,system-ui,sans-serif;width:420px;display:flex;flex-direction:column;gap:20px;color:var(--color-ink,#17191c);}.ds-bubble{align-self:flex-end;max-width:80%;padding:10px 16px;border-radius:4px;background:var(--color-bubble,#e3e6ea);color:var(--color-on-iron,#17191c);font-size:16px;line-height:1.5;}.ds-ans{display:flex;gap:12px;align-items:flex-start;}.ds-ans p{margin:2px 0 0;font-size:16px;line-height:1.6;}.ds-av{flex:none;width:28px;height:28px;display:flex;align-items:center;justify-content:center;border-radius:9999px;background:var(--color-sheet,#fff);box-shadow:inset 0 0 0 1.5px var(--color-ink,#17191c);font-size:12px;font-weight:600;}"
+      "description": "What waits for the owner: the one warm block, led by the drawn lozenge.",
+      "html": "<div class=\"ds-wait\"><p class=\"ds-wait-t\"><svg viewBox=\"0 0 10 10\" width=\"10\" height=\"10\"><path d=\"M5 .6 9.4 5 5 9.4.6 5z\" fill=\"currentColor\"/></svg>Approbation demandée</p><p class=\"ds-wait-b\">Supprimer le dossier build</p><code class=\"ds-wait-c\">rm -rf build/</code><a class=\"ds-wait-l\" href=\"#\">Ouvrir la session</a></div>",
+      "css": ".ds-wait{font-family:var(--font-sans,\"Inter Variable\",ui-sans-serif,system-ui,sans-serif);width:300px;padding:16px;border-radius:8px;border:1px solid var(--color-gold,#c0643f);background:var(--color-gold-soft,#fbefe9);color:var(--color-ink-soft,#4c566a);font-size:14px}.ds-wait-t{display:flex;align-items:center;gap:8px;margin:0;font-weight:600;color:var(--color-gold-ink,#a4512f)}.ds-wait-b{margin:6px 0 10px}.ds-wait-c{display:block;padding:8px 10px;border-radius:8px;border:1px solid var(--color-line,#dbe0e8);background:var(--color-sheet,#fff);color:var(--color-ink,#2e3440);font-family:var(--font-mono,\"Source Code Pro Variable\",ui-monospace,monospace);font-size:13px}.ds-wait-l{display:inline-block;margin-top:10px;font-weight:500;color:var(--color-accent-ink,#3f5f8c);text-decoration:none}.ds-wait-l:hover{text-decoration:underline}"
     }
   ],
   "narrative": {
-    "northStar": "Fer et orange",
-    "overview": "Wrought iron and orange, after Jean Lamour's gates on place Stanislas. Near-black iron carries the structure of the app: the left rail, the primary buttons, the owner's own chat bubble. Orange appears in exactly two places, both of them \"look here\": what waits for the owner (approvals, questions from an agent) and the sessions he pinned. Everything else is ink on white or on cool slate, in three ink tones, so the orange can be found at a glance on any screen.\n\nThe app is a dense work tool used by one person, on the desktop and as much on the phone. Lists are slate panes of two-line rows, the work area is a white sheet, borders are 1 px hairlines, corners are a 4 px wrought-bar edge. Engraved Marcellus capitals name each screen; everything that is read or operated is set in Source Sans 3 at a 16 px body. Motion is limited to one short entrance and the agent's thinking dots.\n\nThe world explicitly refuses the category default it replaced: a pastel SaaS sidebar with one orange accent sprinkled on every selected thing.",
+    "northStar": "OpenBot clair, Nord",
+    "overview": "**Creative North Star: \"OpenBot clair, Nord\"**\n\nIntendia reads like a calm native chat client, the way OpenBot does, painted in the light half of the Nord palette. The screen is two materials: a cool Snow Storm ground that carries the rail and the session list as one continuous surface, and a white sheet, inset 8 px and softly rounded, that holds the work (the session header, the thread, the composer). Polar Night ink in three tones does all the reading; Frost blue does all the acting (primary buttons, the send button, selection, focus, links). One warm Aurora orange exists, and it is spent only on what waits for the owner and on pinned sessions, so a glance at the list answers « does anything need me? ».\n\nReadability outranks ornament. One humanist workhorse face (Inter) sets everything from screen titles to rail labels, in sentence case, with code alone in Source Code Pro. Density is comfortable rather than tight: 15 px body, 34 px controls on a mouse and 44 px on a finger, rows that breathe. The world deliberately replaced the engraved, ornamental « Fer et or » look (Marcellus capitals, black iron, 4 px corners) and refuses the generic bordered admin table: lists are rows on a ground, selection is a lifted white pill, not a coloured bar.\n\nA dark theme exists as the Polar Night counterpart of the same roles (grounds #2e3440 / #242933, Frost #88c0d0 for action, Aurora #d08770 for waiting); every token keeps its role across themes, and `:root.dark` and the `prefers-color-scheme` block carry identical values.",
     "keyCharacteristics": [
-      "Iron rail and iron primary actions; slate list pane; white sheet.",
-      "Orange only for \"Vous attend\" and pinned sessions, always drawn (SVG lozenge, filled pin), never a glyph.",
-      "Three ink tones, monochrome agent avatars, no other hue except status.",
-      "Marcellus engraved capitals for screen titles only; Source Sans 3 for everything else; Source Code Pro for code.",
-      "4 px radius, hairline borders, flat surfaces; shadows only on floating layers.",
-      "44 px touch floor on every control; light and dark themes from the same token names."
+      "Snow Storm ground shared by rail and list, no hairline between them; the work area is a white sheet inset 8 px with a 14 px radius and a faint ring.",
+      "Frost blue is the only action colour; Aurora orange is the only warm colour and means « waits for you » or « pinned ».",
+      "Inter everywhere, sentence case, weights 400/500/600; mono only for code, paths, commands and ids.",
+      "Soft geometry: 10 px controls, 12 px cards, 14 px sheets and floating panels, 20 px bubbles and composer, full pills for filters.",
+      "Flat at rest; a small lift marks the selected thing, a soft shadow marks what floats.",
+      "Every control reaches 44 px under a finger."
     ],
     "rules": [
       {
-        "name": "The Orange Means Look Rule",
-        "body": "Orange is used only for what waits for the owner (approvals, questions, an agent waiting for an answer) and for pinned sessions. A selected nav item, a selected row, a primary button or a filter is never orange. If a screen has nothing waiting and nothing pinned, it has no orange.",
+        "name": "The One Warm Colour Rule",
+        "body": "Aurora orange appears only for what waits for the owner (approvals, questions, « Vous attend ») and for pinned sessions. Never for selection, navigation, primary buttons, filters or decoration.",
         "section": "colors"
       },
       {
-        "name": "The Three Inks Rule",
-        "body": "Text uses `ink`, `ink-soft` or `ink-faint`, nothing else; status colours speak only for status, and orange text is always `gold-ink` on light grounds (`gold` only on iron).",
+        "name": "The Frost Acts Rule",
+        "body": "Anything the owner can do next in the main path is Frost blue: the primary button, the send button, the focused field, a link. Selection is Soft Frost with Frost Ink text, never a filled blue block.",
         "section": "colors"
       },
       {
-        "name": "The Monochrome Agents Rule",
-        "body": "Agents are not told apart by colour. Their avatar is the initials in ink, in a 1.5 px ink ring, on white; orange stays the only colour signal in a list.",
+        "name": "The Ink-for-Orange-Text Rule",
+        "body": "Orange text and small marks on light grounds use `gold-ink` (AA); `gold` is only a border or a non-text mark. Blue text uses `accent-ink`, never `accent` or white-on-sheet.",
         "section": "colors"
       },
       {
-        "name": "The Engraved Title Rule",
-        "body": "Marcellus appears only in the engraved-title style (uppercase, 0.04em, weight 400) on screen and pane titles and the wordmark. Never on body text, buttons, labels or numbers.",
+        "name": "The One Face Rule",
+        "body": "Inter for everything that is not code; no display face, no uppercase titles or labels, no letter-spaced small caps, no weights outside 400/500/600.",
         "section": "typography"
       },
       {
-        "name": "The Code Is Mono Rule",
-        "body": "Source Code Pro is for what is typed or read as code. Times, counts and costs are the 12px sans meta style, not mono.",
+        "name": "The Tabular-Only-Where-Counted Rule",
+        "body": "Tabular figures go on tables and number columns (`tabular-nums`), never globally: in Inter they widen the hyphen.",
         "section": "typography"
       },
       {
-        "name": "The Three Weights Rule",
-        "body": "Source Sans 3 is used at 400, 500 and 600 only; no bold and no light weights.",
-        "section": "typography"
-      },
-      {
-        "name": "The Waiting First Rule",
-        "body": "In any list of sessions, what waits for the owner comes first, then what he pinned, then the rest. Pinning is a visible button in the session header, never only a menu item.",
+        "name": "The Shared Ground Rule",
+        "body": "Rail and list are one surface; the only edge on screen that separates navigation from work is the white sheet itself.",
         "section": "layout"
       },
       {
-        "name": "The 44 px Finger Rule",
-        "body": "On a coarse pointer every button, link block, tab, select and input is at least 44 px high (buttons and link blocks also 44 px wide), set in the base layer so a utility height cannot shrink it. A control drawn smaller on purpose uses `tap-area` (positioned parent) so its hit area grows to 44 px around its centre, and the caller keeps 44 px free around it (`touch:my-[11px]`). The `touch:` variant carries touch-only adjustments; `apps/e2e/tests/touch.spec.ts` checks it.",
+        "name": "The 44 px Rule",
+        "body": "On `pointer: coarse` every button, link-block, field and select is at least 44px high (buttons and block links 44px wide too), set in the base layer. A control drawn small on purpose uses `tap-area` (positioned `relative` or `absolute`) and keeps 44px free around it (`touch:my-[11px]` on a 22px chip); touch-only spacing goes through the `touch:` variant.",
         "section": "layout"
       },
       {
-        "name": "The Flat Sheet Rule",
-        "body": "Cards, panels, list panes, inputs and the approval/question cards have no shadow; they are bordered by a hairline (orange for the waiting cards).",
+        "name": "The Lift Means Something Rule",
+        "body": "A shadow says « selected » or « floating ». Cards, panels, list panes, inputs and rows at rest stay flat with a hairline at most.",
         "section": "elevation"
       }
     ],
     "dos": [
       "**Do** keep orange for what waits for the owner and for pinned sessions, drawn as the SVG `Lozenge` (`components/marks.tsx`) or a filled pin.",
-      "**Do** write orange text and marks on light grounds in `gold-ink` (#b4470a light, #f7a46b dark); `gold` only on iron or as a border.",
-      "**Do** use iron (`accent`) for the one primary action of a view, and ink for selected filters.",
-      "**Do** set screen and pane titles in the engraved style (Marcellus, uppercase, 0.04em) and everything else in Source Sans 3.",
-      "**Do** set ids, paths, commands, tool and model names and keys in Source Code Pro; times, counts, costs and durations in the 12px `meta` style.",
-      "**Do** order session lists \"Vous attend\", then \"Épinglées\", then the rest, and keep pinning a visible header button.",
-      "**Do** use the `Button`, `Input`, `Field`, `Chips`/`chipClass`, `Tag`, `Panel`, `Section`, `Empty`, `Popover`/`Menu`/`Picker` primitives rather than restyling their look inline.",
+      "**Do** write orange text and marks on light grounds in `gold-ink`; `gold` only as a border or a non-text mark.",
+      "**Do** write blue text in `accent-ink`; keep `accent` for grounds, borders, outlines and dots.",
+      "**Do** use Frost blue for the one primary action of a view and Soft Frost for selection.",
+      "**Do** keep the rail and the list on the same Snow Storm ground and the work on the inset white sheet.",
+      "**Do** set every title in Inter semibold, sentence case; code, paths, commands, ids and model names in Source Code Pro; times, counts, costs and durations in the 12.5px `meta` style.",
+      "**Do** order session lists « Vous attend », then « Épinglées », then folders.",
+      "**Do** use the `Button`, `Input`, `Field`, `Chips`/`chipClass`, `Tag`, `Panel`, `Section`, `Empty`, `listItemClass`, `Popover`/`Menu`/`Picker` primitives rather than restyling their look inline.",
       "**Do** give every control a 44 px target on touch screens: rely on the base-layer minimum, use `tap-area` (with `relative`) on a control drawn small on purpose, and the `touch:` variant for touch-only spacing.",
       "**Do** ask and confirm through `ask()` / `askText()` from `components/Dialog.tsx`.",
       "**Do** keep text at AA contrast in both themes (checked by `src/a11y/contrast.test.ts`), add `role=\"img\"` when an `aria-label` sits on a `span`, and label every icon-only control.",
-      "**Do** write UI text in French through `t()` with the French text as the key, addressing the owner as « vous ».",
-      "**Do** pair every status colour with its soft ground and a shape or word, never colour alone."
+      "**Do** pair every status colour with its soft ground and a shape or word, never colour alone.",
+      "**Do** keep `:root.dark` and the `prefers-color-scheme: dark` block identical."
     ],
     "donts": [
       "**Don't** use orange for selection, navigation, primary buttons, filters or decoration.",
-      "**Don't** colour agents: no coloured avatars or per-agent hues; the avatar is ink on white in an ink ring.",
-      "**Don't** add a hue beyond iron, slate, ink, orange and the status colours; no gradients on surfaces, no coloured headings.",
-      "**Don't** use Marcellus for body text, buttons, labels or numbers, and don't use bold (700+) or light weights.",
-      "**Don't** round controls into pills: chips and tags are 4 px rectangles; circles are for avatars, dots and badges.",
-      "**Don't** put shadows on cards, panels, list panes, rows or inputs.",
+      "**Don't** add a hue beyond Snow Storm, Polar Night, Frost, the one Aurora orange and the status colours; no gradients on surfaces, no gradient text, no coloured headings.",
+      "**Don't** bring back a display face, uppercase or letter-spaced labels, or weights outside 400/500/600.",
+      "**Don't** draw a hairline between the rail and the list, or box list rows in a bordered table.",
+      "**Don't** put shadows on cards, panels, list panes, inputs or rows at rest; shadows are for selection lifts and floating layers.",
       "**Don't** call `confirm()`, `prompt()` or `alert()`.",
       "**Don't** draw a control below 44 px on a touch screen without `tap-area` and the free space around it.",
       "**Don't** add count badges on the rail in any colour but `bad`: rail badges mean something failed."

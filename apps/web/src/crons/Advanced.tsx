@@ -6,7 +6,7 @@ import { cx, Field, Input, SkeletonLines } from '../components/ui';
 import { advancedCount, type AdvancedForm } from './advanced';
 import { plural, t } from '../i18n';
 
-const SELECT = 'h-9 rounded-lg border border-line bg-sheet px-2.5 text-sm transition-colors hover:border-ink-faint/60 focus:border-ink focus:outline-none';
+const SELECT = 'h-9 rounded-lg border border-line bg-sheet px-2.5 text-sm transition-colors hover:border-ink-faint/60 focus:border-accent focus:outline-none';
 const CHECK = 'mt-0.5 size-4 shrink-0 accent-[var(--color-ink)]';
 
 function zones(): string[] {

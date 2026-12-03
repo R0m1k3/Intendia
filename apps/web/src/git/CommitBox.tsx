@@ -54,7 +54,7 @@ export function CommitBox({ slug, repo, status, canCommit, canPush, canMessage, 
         <>
           <textarea value={message} onChange={(e) => setMessage(e.target.value)} rows={3} maxLength={5000} aria-label={t('Message de commit')}
             placeholder={staged ? t('Message de commit') : t('Indexez des fichiers pour valider')} disabled={!staged || busy !== null}
-            className="w-full resize-y rounded-md border border-line bg-sheet px-3 py-2.5 font-mono text-sm transition-colors hover:border-ink-faint/60 focus:border-ink focus:outline-none disabled:opacity-60" />
+            className="w-full resize-y rounded-md border border-line bg-sheet px-3 py-2.5 font-mono text-sm transition-colors hover:border-ink-faint/60 focus:border-accent focus:outline-none disabled:opacity-60" />
           <div className="flex flex-wrap items-center gap-2">
             {canMessage && (
               <Button onClick={() => void propose()} disabled={!staged || busy !== null} title={t('Message proposé par le modèle auxiliaire d’Hermes, d’après le diff indexé')}>

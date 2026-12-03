@@ -8,7 +8,7 @@ import { Button, cx, ErrorText, Field, Input } from '../components/ui';
 import { Sheet } from '../kanban/Sheet';
 import { t } from '../i18n';
 
-const TEXTAREA = 'w-full rounded-lg border border-line bg-sheet px-3 py-2 text-sm transition-colors placeholder:text-ink-faint hover:border-ink-faint/60 focus:border-ink focus:outline-none';
+const TEXTAREA = 'w-full rounded-lg border border-line bg-sheet px-3 py-2 text-sm transition-colors placeholder:text-ink-faint hover:border-ink-faint/60 focus:border-accent focus:outline-none';
 const keyOf = (m: { instanceId: string; profile: string }) => `${m.instanceId}\n${m.profile}`;
 
 function Face({ inst, name }: { inst: string; name: string }) {

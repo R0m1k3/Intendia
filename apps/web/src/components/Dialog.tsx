@@ -130,7 +130,7 @@ function DialogView({ req, done }: { req: Request; done: () => void }) {
                 ref={area} value={text} onChange={(e) => setText(e.target.value)} rows={6} maxLength={req.opts.maxLength} placeholder={req.opts.placeholder}
                 aria-label={req.opts.label ?? title}
                 onKeyDown={(e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); e.currentTarget.form?.requestSubmit(); } }}
-                className="block w-full resize-y rounded-lg border border-line bg-sheet px-3 py-2 text-sm placeholder:text-ink-faint focus:border-ink focus:outline-none"
+                className="block w-full resize-y rounded-lg border border-line bg-sheet px-3 py-2 text-sm placeholder:text-ink-faint focus:border-accent focus:outline-none"
               />
             ) : <Input
               ref={input} value={text} readOnly={req.kind === 'copy'} onChange={(e) => setText(e.target.value)}

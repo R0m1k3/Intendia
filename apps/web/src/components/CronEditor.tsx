@@ -13,7 +13,7 @@ import { askReload, isStale } from './staleReload';
 import { t } from '../i18n';
 import { T } from '../i18n/T';
 
-const SELECT = 'h-9 rounded-lg border border-line bg-sheet px-2.5 text-sm transition-colors hover:border-ink-faint/60 focus:border-ink focus:outline-none';
+const SELECT = 'h-9 rounded-lg border border-line bg-sheet px-2.5 text-sm transition-colors hover:border-ink-faint/60 focus:border-accent focus:outline-none';
 
 function ScheduleFields({ form, onChange }: { form: ScheduleForm; onChange: (f: ScheduleForm) => void }) {
   const time = 'time' in form && (
@@ -171,7 +171,7 @@ export function CronEditor({ instanceId, cron, offset, onClose, onSaved }: {
 
           <Field label={t('Prompt')} hint={t('Ce que l’agent doit faire à chaque exécution')}>
             <textarea value={prompt} onChange={(e) => setPrompt(e.target.value)} required maxLength={20_000} rows={6}
-              className="w-full rounded-lg border border-line bg-sheet px-3 py-2 text-sm transition-colors placeholder:text-ink-faint hover:border-ink-faint/60 focus:border-ink focus:outline-none"
+              className="w-full rounded-lg border border-line bg-sheet px-3 py-2 text-sm transition-colors placeholder:text-ink-faint hover:border-ink-faint/60 focus:border-accent focus:outline-none"
               placeholder={t('Fais le point des ventes de la semaine et range le tableau dans le dossier.')} />
           </Field>
 

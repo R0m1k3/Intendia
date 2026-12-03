@@ -7,7 +7,7 @@ import { t } from '../i18n';
 import { Sheet } from '../kanban/Sheet';
 import { AgentModelPicker } from './AgentModel';
 
-const SELECT = 'h-9 w-full rounded-lg border border-line bg-sheet px-2.5 text-sm transition-colors hover:border-ink-faint/60 focus:border-ink focus:outline-none';
+const SELECT = 'h-9 w-full rounded-lg border border-line bg-sheet px-2.5 text-sm transition-colors hover:border-ink-faint/60 focus:border-accent focus:outline-none';
 const NAME_RE = /^[a-z0-9][a-z0-9_-]{0,63}$/;
 
 /** The « Nouvel agent » sheet: opened from the Agents page, the sessions pane and the first launch. */
@@ -51,7 +51,7 @@ export function NewAgent({ inst, agents, onClose, onCreated }: {
           </Field>
           <Field label={t('Description')} hint={t('Ce que fait cet agent ; la page Tâches s’en sert pour lui confier du travail')}>
             <textarea value={description} onChange={(e) => setDescription(e.target.value)} maxLength={1000} rows={4}
-              className="w-full rounded-lg border border-line bg-sheet px-3 py-2 text-sm transition-colors placeholder:text-ink-faint hover:border-ink-faint/60 focus:border-ink focus:outline-none"
+              className="w-full rounded-lg border border-line bg-sheet px-3 py-2 text-sm transition-colors placeholder:text-ink-faint hover:border-ink-faint/60 focus:border-accent focus:outline-none"
               placeholder={t('Cherche et résume les sources sur un sujet.')} />
           </Field>
           <Field label={t('Partir de')} hint={t('Copie la configuration, les skills et le SOUL.md d’un agent existant')}>
@@ -78,7 +78,7 @@ export function NewAgent({ inst, agents, onClose, onCreated }: {
           </Field>
           <Field label="SOUL.md" hint={cloneFrom ? t('Laissé vide : celui de {name}', { name: cloneFrom }) : t('Personnalité de l’agent ; laissé vide : celui d’Hermes')}>
             <textarea value={soul} onChange={(e) => setSoul(e.target.value)} maxLength={65536} rows={5}
-              className="w-full rounded-lg border border-line bg-sheet px-3 py-2 font-mono text-sm transition-colors placeholder:text-ink-faint hover:border-ink-faint/60 focus:border-ink focus:outline-none"
+              className="w-full rounded-lg border border-line bg-sheet px-3 py-2 font-mono text-sm transition-colors placeholder:text-ink-faint hover:border-ink-faint/60 focus:border-accent focus:outline-none"
               placeholder={t('Tu es un assistant de recherche. Réponds brièvement, avec tes sources.')} />
           </Field>
           <ErrorText error={create.error} />

@@ -258,7 +258,7 @@ export function AgentsPane({ openId, onBeside }: {
           </Link>
           <Menu
             title={t('Créer')} align="end"
-            triggerClass="flex size-8 items-center justify-center rounded-lg border border-line text-ink-soft hover:bg-raised hover:text-ink aria-expanded:bg-raised"
+            triggerClass="flex size-8 items-center justify-center rounded-lg border border-transparent text-ink-soft md:border-line hover:bg-raised hover:text-ink aria-expanded:bg-raised"
             trigger={<><Plus className="size-4" strokeWidth={1.75} /><span className="sr-only">{t('Créer')}</span></>}
             items={[
               { label: t('Nouvelle session'), icon: <PenLine className="size-4" strokeWidth={1.5} />, onSelect: () => void navigate({ to: '/chat/nouvelle' }) },
@@ -271,7 +271,7 @@ export function AgentsPane({ openId, onBeside }: {
       )}
       head={(
         <>
-          <label className="flex h-9 items-center gap-2 rounded-lg border border-line px-2.5 text-ink-faint focus-within:border-ink">
+          <label className="flex h-9 items-center gap-2 rounded-lg border border-line px-2.5 text-ink-faint focus-within:border-accent">
             <Search className="size-4 shrink-0" strokeWidth={1.5} aria-hidden />
             <span className="sr-only">{t('Rechercher dans les sessions')}</span>
             <input

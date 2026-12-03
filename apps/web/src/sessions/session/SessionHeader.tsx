@@ -122,7 +122,7 @@ export function SessionHeader({
                 aria-label={t('Épingler')} title={sess.session.pinned ? t('Désépingler') : t('Épingler')}
                 onClick={() => pin.mutate(!sess.session.pinned)}
                 className={cx('flex h-[34px] shrink-0 items-center justify-center gap-1.5 rounded-md px-2 text-sm font-medium transition-colors disabled:opacity-60 max-md:w-[34px] max-md:px-0',
-                  sess.session.pinned ? 'border border-gold-line bg-gold-soft text-gold-ink hover:border-gold-ink' : 'border border-line text-ink-soft hover:bg-raised hover:text-ink')}>
+                  sess.session.pinned ? 'border border-gold-line bg-gold-soft text-gold-ink hover:border-gold-ink' : 'border border-transparent text-ink-soft hover:bg-raised hover:text-ink md:border-line')}>
                 <Pin className={cx('size-4', sess.session.pinned && 'fill-current')} strokeWidth={1.75} />
                 <span className="hidden md:inline">{sess.session.pinned ? t('Épinglée') : t('Épingler')}</span>
               </button>

@@ -7,7 +7,7 @@ import { blueprintDefaults, blueprintValues, controlOf, missingFields, optionLab
 import { describe } from './schedule';
 import { t } from '../i18n';
 
-const SELECT = 'h-9 w-full rounded-lg border border-line bg-sheet px-2.5 text-sm transition-colors hover:border-ink-faint/60 focus:border-ink focus:outline-none';
+const SELECT = 'h-9 w-full rounded-lg border border-line bg-sheet px-2.5 text-sm transition-colors hover:border-ink-faint/60 focus:border-accent focus:outline-none';
 const ICON = 'size-4';
 
 /** A template's schedule: a 5-field cron expression in plain French, else Hermes' text as is. */
@@ -105,7 +105,7 @@ export function Blueprints({ instanceId, onClose, onCreated }: {
         <h2 className="min-w-0 flex-1 truncate text-lg font-semibold">{t('Depuis un modèle')}</h2>
         {names.length > 1 && (
           <select value={profile} onChange={(e) => { setProfile(e.target.value); setPicked(null); }} aria-label={t('Agent')}
-            className="h-[34px] rounded-lg border border-line bg-sheet px-2 font-mono text-sm focus:border-ink focus:outline-none">
+            className="h-[34px] rounded-lg border border-line bg-sheet px-2 font-mono text-sm focus:border-accent focus:outline-none">
             {names.map((p) => <option key={p} value={p}>{p}</option>)}
           </select>
         )}
