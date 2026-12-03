@@ -139,11 +139,11 @@ export function WorkspaceDetail({ slug, instance, back }: { slug: string; instan
               disabled={!agents.isSuccess}
               aria-label={t('Consignes du projet')}
               placeholder={t('Ex. Réponds en français, envoie les fichiers sur Telegram')}
-              className="w-full resize-y rounded-md border border-line bg-sheet p-3 font-mono text-sm leading-relaxed placeholder:font-sans placeholder:text-ink-faint focus:border-ink focus:outline-none"
+              className="w-full resize-y rounded-md border border-line bg-sheet p-3 font-mono text-sm leading-relaxed placeholder:font-sans placeholder:text-ink-faint focus:border-accent focus:outline-none"
             />
             <ErrorText error={agents.error} onRetry={() => void agents.refetch()} />
             <ErrorText error={saveAgents.error} />
-            {text !== null && text !== agents.data?.text && <Button variant="dark" disabled={saveAgents.isPending}>{t('Enregistrer')}</Button>}
+            {text !== null && text !== agents.data?.text && <Button variant="primary" disabled={saveAgents.isPending}>{t('Enregistrer')}</Button>}
           </form>
         </section>
 

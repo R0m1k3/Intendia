@@ -51,9 +51,9 @@ describe.each([['light', light], ['dark', dark]] as const)('%s palette', (_name,
   });
 });
 
-it('knows why: the bright orange on white is far from 4.5:1', () => {
+it('knows why: the orange fill on white stays under 4.5:1 (text uses gold-ink)', () => {
   expect(contrast('#ffffff', '#000000')).toBeCloseTo(21, 5);
-  expect(contrast(light.gold!, light.sheet!)).toBeLessThan(3);
+  expect(contrast(light.gold!, light.sheet!)).toBeLessThan(4.5);
 });
 
 // the initials of an agent on its colour: a drawing beside the agent's name (aria-hidden), held to the 3:1 of graphics

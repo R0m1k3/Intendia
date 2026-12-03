@@ -12,7 +12,7 @@ const CodeView = lazy(() => import('../files/CodeView'));
 /** Hermes' rules for a new skill (`POST /api/skills`), checked again by the server. */
 export const SKILL_NAME_RE = /^[a-z0-9][a-z0-9._-]{0,63}$/;
 export const DESCRIPTION_MAX = 60;
-const AREA = 'w-full rounded-lg border border-line bg-sheet px-3 py-2 font-mono text-sm transition-colors placeholder:text-ink-faint hover:border-ink-faint/60 focus:border-ink focus:outline-none';
+const AREA = 'w-full rounded-lg border border-line bg-sheet px-3 py-2 font-mono text-sm transition-colors placeholder:text-ink-faint hover:border-ink-faint/60 focus:border-accent focus:outline-none';
 
 /** "Nouveau skill": Intendia writes the SKILL.md front matter from the name and the description. */
 export function NewSkill({ inst, profile, onClose, onCreated }: {

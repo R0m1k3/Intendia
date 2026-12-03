@@ -219,7 +219,7 @@ function FieldRow({ path, field, original, value, text, error, disabled, onText,
         )}
         {kind === 'lines' && (
           <textarea id={id} rows={Math.min(6, Math.max(2, (text ?? toText(kind, value)).split('\n').length))} disabled={disabled}
-            className="w-full rounded-lg border border-line bg-sheet px-3 py-2 font-mono text-sm focus:border-ink focus:outline-none"
+            className="w-full rounded-lg border border-line bg-sheet px-3 py-2 font-mono text-sm focus:border-accent focus:outline-none"
             value={text ?? toText(kind, value)} placeholder={t('une valeur par ligne')} onChange={(e) => onText(path, kind, e.target.value, original)} />
         )}
         {kind === 'readonly' && (

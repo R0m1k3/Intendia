@@ -118,7 +118,7 @@ function ShareFileTool({ instanceId, label, many }: { instanceId: string; label:
             <p className="mt-0.5 text-sm text-ink-faint">{st.help}</p>
           </div>
           {canConnect && (
-            <SmallBtn variant={d.state === 'connected' ? 'secondary' : 'dark'} disabled={busy} onClick={() => void start()}>
+            <SmallBtn variant={d.state === 'connected' ? 'secondary' : 'primary'} disabled={busy} onClick={() => void start()}>
               <Plug className="size-3.5" strokeWidth={1.5} />
               {connect.isPending ? t('Test par Hermes…') : d.state === 'connected' ? t('Rebrancher') : t('Brancher Intendia à {label}', { label })}
             </SmallBtn>

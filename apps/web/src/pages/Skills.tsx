@@ -27,7 +27,7 @@ const OPTIONAL: OptionalOp[] = [
 /** Hermes' provenance of the skills written by the user or by the agent: the only ones edited and archived here. */
 const OWN = 'agent';
 const ICON = 'size-4';
-const SELECT = 'h-8 min-w-0 flex-1 rounded-lg border border-line bg-sheet px-2 text-sm transition-colors hover:border-ink-faint/60 focus:border-ink focus:outline-none';
+const SELECT = 'h-8 min-w-0 flex-1 rounded-lg border border-line bg-sheet px-2 text-sm transition-colors hover:border-ink-faint/60 focus:border-accent focus:outline-none';
 
 export interface SkillsSearch { profile?: string; skill?: string }
 

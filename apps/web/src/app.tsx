@@ -33,8 +33,7 @@ import { pickWorkspace } from './chat/newSession';
 import { invalidateSessionLists } from './sessions/UndoBar';
 import { InboxLayout } from './sessions/InboxLayout';
 import { parseCronKey } from './components/selection';
-import '@fontsource-variable/source-sans-3';
-import '@fontsource/marcellus/latin-400.css';
+import '@fontsource-variable/inter';
 import '@fontsource-variable/source-code-pro';
 import './styles.css';
 

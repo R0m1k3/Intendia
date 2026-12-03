@@ -4,79 +4,74 @@
 @custom-variant touch (@media (pointer: coarse));
 
 /*
- * Intendia, "Fer et orange": wrought iron after Jean Lamour's gates, one orange signal. Light by default: white rail
- * and sheet, slate list, pale slate bubble; iron (near-black) is kept for the primary buttons and the logo. Orange (the
- * `gold-*` tokens, gold until 2026-12-02) appears only where the owner must look: what waits for him (approvals,
- * questions) and the pinned sessions. Everything else is ink on white or on slate; three ink tones.
- * `accent` is the action colour (iron), kept under that name so every control follows.
+ * Intendia, OpenBot-style chat client in light Nord (2026-12-03). Snow Storm ground shared by the rail and the session
+ * list, the work area a white rounded sheet; Polar Night ink in three tones; Frost blue for actions and selection;
+ * one Aurora orange (the `gold-*` tokens, kept under that name) only for what waits for the owner and the pinned
+ * sessions. One face, Inter, sentence-case titles. `accent` is the action colour, so every control follows.
  */
 @theme {
-  --font-sans: "Source Sans 3 Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-display: "Marcellus", "Source Sans 3 Variable", serif;
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Source Code Pro Variable", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 
-  --color-paper: #eef0f2;
+  --color-paper: #eceff4;
   --color-sheet: #ffffff;
-  --color-raised: #e6e9ec;
-  --color-line: #d7dbe0;
-  --color-ink: #17191c;
-  --color-ink-soft: #4a4f57;
-  --color-ink-faint: #555b63;
-  --color-accent: #17191c;
-  --color-accent-strong: #33373d;
-  --color-accent-soft: #e3e6ea;
-  --color-on-accent: #f1efe8;
-  --color-accent-ink: #17191c;
-  /* light theme: the rail is a white sheet with a hairline, the owner's bubble pale slate (Michael 2026-12-02: « c'est sombre ») */
-  --color-iron: #ffffff;
-  --color-iron-raised: #e9ecef;
-  --color-iron-line: #d7dbe0;
-  --color-on-iron: #17191c;
-  --color-on-iron-soft: #4a4f57;
-  --color-bubble: #e3e6ea;
-  --color-gold: #f2711c;
-  --color-gold-ink: #b4470a;
-  --color-gold-soft: #fff3ea;
-  --color-gold-line: #f6bf94;
-  --color-ok: #2b5a0c;
-  --color-ok-soft: #e9f5e4;
-  --color-dot-ok: #3b7a16;
-  --color-warn: #8a3a0a;
-  --color-warn-soft: #fdf0e7;
-  --color-bad: #b42318;
-  --color-bad-soft: #feeceb;
+  --color-raised: #e5e9f0;
+  --color-line: #dbe0e8;
+  --color-ink: #2e3440;
+  --color-ink-soft: #4c566a;
+  --color-ink-faint: #586379;
+  --color-accent: #4c6e9e;
+  --color-accent-strong: #3f5f8c;
+  --color-accent-soft: #dfe7f1;
+  --color-on-accent: #ffffff;
+  --color-accent-ink: #3f5f8c;
+  /* the rail shares the list's Snow Storm ground; its active item is a white pill */
+  --color-iron: #eceff4;
+  --color-iron-raised: #ffffff;
+  --color-iron-line: #dbe0e8;
+  --color-on-iron: #2e3440;
+  --color-on-iron-soft: #4c566a;
+  --color-bubble: #e3eaf3;
+  --color-gold: #c0643f;
+  --color-gold-ink: #a4512f;
+  --color-gold-soft: #fbefe9;
+  --color-gold-line: #ecc4b4;
+  --color-ok: #3d6b2a;
+  --color-ok-soft: #edf4e6;
+  --color-dot-ok: #7fa35f;
+  --color-warn: #875c0e;
+  --color-warn-soft: #fbf5e6;
+  --color-bad: #a63a46;
+  --color-bad-soft: #f9ebec;
 
-  /* One radius: 4 px, the edge of a wrought bar. Larger sizes only for sheets and dialogs. */
-  --radius-sm: 3px;
-  --radius-md: 4px;
-  --radius-lg: 4px;
-  --radius-xl: 6px;
-  --radius-2xl: 8px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 14px;
+  --radius-2xl: 20px;
 
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-/* Secondary information next to a title or a line (time, count, size, place): small, secondary ink, sans-serif. The
-   body's tabular figures keep the numbers aligned. Monospace stays for what is typed or read as code: ids, paths,
-   commands, tool and model names, keys. */
+/* Secondary information next to a title or a line (time, count, size, place): small, secondary ink. */
 @utility meta {
-  font-size: 12px;
+  font-size: 12.5px;
   line-height: 1.4;
   color: var(--color-ink-faint);
 }
 
-/* Screen title: engraved capitals, the only place of the display face. */
-@utility title-engraved {
-  font-family: var(--font-display);
-  font-weight: 400;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+/* Screen title: the body face, semibold, sentence case. */
+@utility title-screen {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  letter-spacing: -0.015em;
   text-wrap: balance;
 }
 
-/* Bordered block: hairline, 4 px radius, no shadow. */
+/* Bordered block: hairline, 12 px radius, no shadow. */
 @utility card {
-  border-radius: 4px;
+  border-radius: 12px;
   border: 1px solid var(--color-line);
   background-color: var(--color-sheet);
 }
@@ -86,73 +81,82 @@
   :root {
     --card-h: 100dvh;
     --content-h: 100dvh;
-    --shadow-card: 0 12px 28px -12px rgb(23 25 28 / 0.28), 0 2px 6px -2px rgb(23 25 28 / 0.1);
+  }
+  /* from 768 px the work area is a sheet inset 8 px in the Snow Storm ground */
+  @media (width >= 48rem) {
+    :root { --card-h: calc(100dvh - 16px); --content-h: calc(100dvh - 16px); }
+  }
+  :root {
+    --shadow-card: 0 12px 32px -12px rgb(46 52 64 / 0.22), 0 2px 6px -2px rgb(46 52 64 / 0.08);
+    --shadow-composer: 0 6px 20px -8px rgb(46 52 64 / 0.18), 0 0 0 1px var(--color-line);
   }
   :root.dark {
-    --color-paper: #1f2327;
-    --color-sheet: #16191c;
-    --color-raised: #2b3035;
-    --color-line: #363c43;
-    --color-ink: #ecebe6;
-    --color-ink-soft: #bfc2c7;
-    --color-ink-faint: #a2a7ae;
-    --color-accent: #ecebe6;
-    --color-accent-strong: #ffffff;
-    --color-accent-soft: #2f343a;
-    --color-on-accent: #17191c;
-    --color-accent-ink: #ecebe6;
-    --color-iron: #0a0b0d;
-    --color-iron-raised: #1e2125;
-    --color-bubble: #30353b;
-    --color-iron-line: #2a2e33;
-    --color-on-iron: #f1efe8;
-    --color-on-iron-soft: #b8b5ab;
-    --color-gold: #f2853a;
-    --color-gold-ink: #f7a46b;
-    --color-gold-soft: #36220f;
-    --color-gold-line: #7d4a22;
-    --color-ok: #8fd16a;
-    --color-ok-soft: #1b2a14;
-    --color-dot-ok: #6bbf3a;
-    --color-warn: #f0a46a;
-    --color-warn-soft: #33231a;
-    --color-bad: #f08a80;
-    --color-bad-soft: #3a1f1c;
-    --shadow-card: 0 12px 32px -12px rgb(0 0 0 / 0.6), 0 0 0 1px var(--color-line);
+    --color-paper: #2e3440;
+    --color-sheet: #242933;
+    --color-raised: #3b4252;
+    --color-line: #434c5e;
+    --color-ink: #eceff4;
+    --color-ink-soft: #d8dee9;
+    --color-ink-faint: #a9b3c4;
+    --color-accent: #88c0d0;
+    --color-accent-strong: #a3d0dc;
+    --color-accent-soft: #3b4a5c;
+    --color-on-accent: #2e3440;
+    --color-accent-ink: #8fc5d4;
+    --color-iron: #2e3440;
+    --color-iron-raised: #3b4252;
+    --color-bubble: #3b4a5c;
+    --color-iron-line: #3b4252;
+    --color-on-iron: #eceff4;
+    --color-on-iron-soft: #d8dee9;
+    --color-gold: #d08770;
+    --color-gold-ink: #e8a58b;
+    --color-gold-soft: #45362f;
+    --color-gold-line: #7a5244;
+    --color-ok: #b5cfa0;
+    --color-ok-soft: #313d33;
+    --color-dot-ok: #a3be8c;
+    --color-warn: #ebcb8b;
+    --color-warn-soft: #423c30;
+    --color-bad: #e8949c;
+    --color-bad-soft: #46333a;
+    --shadow-card: 0 12px 32px -12px rgb(0 0 0 / 0.5), 0 0 0 1px var(--color-line);
+    --shadow-composer: 0 6px 20px -8px rgb(0 0 0 / 0.5), 0 0 0 1px var(--color-line);
   }
   /* Same values as :root.dark: keep both blocks identical. */
   @media (prefers-color-scheme: dark) {
     :root:not(.light) {
-      --color-paper: #1f2327;
-      --color-sheet: #16191c;
-      --color-raised: #2b3035;
-      --color-line: #363c43;
-      --color-ink: #ecebe6;
-      --color-ink-soft: #bfc2c7;
-      --color-ink-faint: #a2a7ae;
-      --color-accent: #ecebe6;
-      --color-accent-strong: #ffffff;
-      --color-accent-soft: #2f343a;
-      --color-on-accent: #17191c;
-      --color-accent-ink: #ecebe6;
-      --color-iron: #0a0b0d;
-      --color-iron-raised: #1e2125;
-      --color-bubble: #30353b;
-      --color-iron-line: #2a2e33;
-      --color-on-iron: #f1efe8;
-      --color-on-iron-soft: #b8b5ab;
-      --color-gold: #f2853a;
-      --color-gold-ink: #f7a46b;
-      --color-gold-soft: #36220f;
-      --color-gold-line: #7d4a22;
-      --color-ok: #8fd16a;
-      --color-ok-soft: #1b2a14;
-      --color-dot-ok: #6bbf3a;
-      --color-warn: #f0a46a;
-      --color-warn-soft: #33231a;
-      --color-bad: #f08a80;
-      --color-bad-soft: #3a1f1c;
-      --shadow-card: 0 12px 32px -12px rgb(0 0 0 / 0.6), 0 0 0 1px var(--color-line);
+      --color-paper: #2e3440;
+    --color-sheet: #242933;
+    --color-raised: #3b4252;
+    --color-line: #434c5e;
+    --color-ink: #eceff4;
+    --color-ink-soft: #d8dee9;
+    --color-ink-faint: #a9b3c4;
+    --color-accent: #88c0d0;
+    --color-accent-strong: #a3d0dc;
+    --color-accent-soft: #3b4a5c;
+    --color-on-accent: #2e3440;
+    --color-accent-ink: #8fc5d4;
+    --color-iron: #2e3440;
+    --color-iron-raised: #3b4252;
+    --color-bubble: #3b4a5c;
+    --color-iron-line: #3b4252;
+    --color-on-iron: #eceff4;
+    --color-on-iron-soft: #d8dee9;
+    --color-gold: #d08770;
+    --color-gold-ink: #e8a58b;
+    --color-gold-soft: #45362f;
+    --color-gold-line: #7a5244;
+    --color-ok: #b5cfa0;
+    --color-ok-soft: #313d33;
+    --color-dot-ok: #a3be8c;
+    --color-warn: #ebcb8b;
+    --color-warn-soft: #423c30;
+    --color-bad: #e8949c;
+    --color-bad-soft: #46333a;
+      --shadow-card: 0 12px 32px -12px rgb(0 0 0 / 0.5), 0 0 0 1px var(--color-line);
+    --shadow-composer: 0 6px 20px -8px rgb(0 0 0 / 0.5), 0 0 0 1px var(--color-line);
     }
   }
 
@@ -161,14 +165,16 @@
     background: var(--color-paper);
     color: var(--color-ink);
     font-family: var(--font-sans);
-    font-size: 16px;
-    line-height: 1.5;
-    font-variant-numeric: tabular-nums;
+    font-size: 15px;
+    line-height: 1.55;
+    /* Inter: l with a tail, I with serifs, so Il1 never mix up. No global tabular figures: in Inter they also widen
+       the hyphen (« Peux - tu »); tables and number columns take them (`tabular-nums`). */
+    font-feature-settings: "cv05", "cv08";
     -webkit-font-smoothing: antialiased;
   }
-  :focus-visible { outline: 2px solid var(--color-ink); outline-offset: 2px; border-radius: 4px; }
-  ::selection { background: var(--color-gold-soft); color: var(--color-ink); }
-  :root { accent-color: var(--color-iron); caret-color: var(--color-ink); scrollbar-color: var(--color-line) transparent; }
+  :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; border-radius: 6px; }
+  ::selection { background: var(--color-accent-soft); color: var(--color-ink); }
+  :root { accent-color: var(--color-accent); caret-color: var(--color-ink); scrollbar-color: var(--color-line) transparent; }
 }
 
 /*
@@ -208,7 +214,7 @@
  */
 select:not([multiple]) {
   appearance: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234a4f57' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234c566a' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 0.55rem center;
   background-size: 13px 13px;
@@ -216,11 +222,11 @@ select:not([multiple]) {
   text-overflow: ellipsis;
 }
 :root.dark select:not([multiple]) {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a2a7ae' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a9b3c4' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
 }
 @media (prefers-color-scheme: dark) {
   :root:not(.light) select:not([multiple]) {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a2a7ae' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a9b3c4' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
   }
 }
 select:disabled { cursor: not-allowed; opacity: 0.6; }
@@ -256,18 +262,18 @@ select:disabled { cursor: not-allowed; opacity: 0.6; }
   .turn-far { content-visibility: auto; contain-intrinsic-size: auto 320px; }
 }
 
-.md { font-size: 16px; line-height: 1.6; overflow-wrap: anywhere; }
+.md { font-size: 15px; line-height: 1.65; overflow-wrap: anywhere; }
 .md > * + * { margin-top: 0.75em; }
 .md h1, .md h2, .md h3 { font-weight: 600; line-height: 1.3; margin-top: 1.25em; }
-.md h1 { font-size: 20px; } .md h2 { font-size: 18px; } .md h3 { font-size: 16px; }
+.md h1 { font-size: 19px; } .md h2 { font-size: 17px; } .md h3 { font-size: 15px; }
 .md ul { list-style: disc; padding-left: 1.25em; } .md ol { list-style: decimal; padding-left: 1.25em; }
 .md li + li { margin-top: 0.25em; }
-.md a { color: var(--color-ink); text-decoration: underline; text-underline-offset: 2px; }
-.md code { font-family: var(--font-mono); font-size: 14px; background: var(--color-raised); border-radius: 4px; padding: 1px 4px; }
-.md pre { background: var(--color-sheet); border: 1px solid var(--color-line); border-radius: 4px; padding: 12px; overflow-x: auto; }
+.md a { color: var(--color-accent-ink); text-decoration: underline; text-underline-offset: 2px; }
+.md code { font-family: var(--font-mono); font-size: 13.5px; background: var(--color-raised); border-radius: 5px; padding: 1px 4px; }
+.md pre { background: color-mix(in srgb, var(--color-raised) 45%, var(--color-sheet)); border: 1px solid var(--color-line); border-radius: 10px; padding: 12px; overflow-x: auto; }
 .md pre code { background: none; padding: 0; }
 .md blockquote { border-left: 2px solid var(--color-line); padding-left: 12px; color: var(--color-ink-soft); }
-.md table { border-collapse: collapse; font-size: 14px; }
+.md table { border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
 .md th, .md td { border: 1px solid var(--color-line); padding: 4px 8px; text-align: left; }
 .md th { font-weight: 500; background: var(--color-raised); }
 .md hr { border: 0; border-top: 1px solid var(--color-line); }
@@ -275,8 +281,8 @@ select:disabled { cursor: not-allowed; opacity: 0.6; }
 /* File chip: an existing workspace file cited in the chat; opens the preview. */
 .md .file-chip, .file-chip {
   display: inline-flex; align-items: center; gap: 4px; max-width: 100%; vertical-align: -3px;
-  padding: 1px 7px 1px 5px; border: 1px solid var(--color-line); border-radius: 4px;
-  background: var(--color-sheet); color: var(--color-ink); font-family: var(--font-mono); font-size: 13px; line-height: 1.5;
+  padding: 1px 9px 1px 7px; border: 1px solid var(--color-line); border-radius: 9999px;
+  background: var(--color-sheet); color: var(--color-ink); font-family: var(--font-mono); font-size: 12.5px; line-height: 1.5;
   text-decoration: none; transition: border-color 150ms, background-color 150ms;
 }
 .md :is(a, button).file-chip:hover { border-color: var(--color-ink-faint); background: var(--color-raised); }

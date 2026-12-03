@@ -17,7 +17,7 @@ const CodeView = lazy(() => import('../files/CodeView'));
 const ICON = 'size-4';
 const BTN = 'inline-flex h-[34px] items-center gap-2 whitespace-nowrap rounded-lg border px-3.5 text-sm font-medium transition-colors';
 const LINK = `${BTN} border-line bg-sheet text-ink hover:bg-paper`;
-const DARK = `${BTN} border-ink bg-ink text-sheet hover:opacity-90`;
+const PRIMARY = `${BTN} border-accent bg-accent text-on-accent hover:bg-accent-strong`;
 
 function Description({ inst, name, text, editable, canPropose }: { inst: string; name: string; text: string; editable: boolean; canPropose: boolean }) {
   const qc = useQueryClient();
@@ -67,7 +67,7 @@ function Description({ inst, name, text, editable, canPropose }: { inst: string;
     <form className="space-y-3" onSubmit={(e) => { e.preventDefault(); save.mutate(draft); }}>
         {/* biome-ignore lint/a11y/noAutofocus: the field opens when the user chooses to edit the description */}
       <textarea value={draft} onChange={(e) => setDraft(e.target.value)} maxLength={1000} rows={4} autoFocus aria-label={t('Description')}
-        className="w-full rounded-md border border-line bg-sheet px-3 py-2.5 text-sm transition-colors hover:border-ink-faint/60 focus:border-ink focus:outline-none" />
+        className="w-full rounded-md border border-line bg-sheet px-3 py-2.5 text-sm transition-colors hover:border-ink-faint/60 focus:border-accent focus:outline-none" />
       <ErrorText error={save.error} />
       <div className="flex items-center justify-end gap-2">
         <span className="meta mr-auto">{draft.length} / 1000</span>
@@ -221,7 +221,7 @@ export function AgentDetail({ inst, name, instance, has, available, back }: {
         actions={x ? (
           <>
             <Link to="/i/$inst/skills" params={{ inst }} search={{ profile: name }} className={LINK}><Puzzle className={ICON} strokeWidth={1.5} />{t('Skills de cet agent')}</Link>
-            <Link to="/i/$inst/config" params={{ inst }} search={{ profile: name }} className={DARK}><SlidersHorizontal className={ICON} strokeWidth={1.5} />{t('Ouvrir la configuration')}</Link>
+            <Link to="/i/$inst/config" params={{ inst }} search={{ profile: name }} className={PRIMARY}><SlidersHorizontal className={ICON} strokeWidth={1.5} />{t('Ouvrir la configuration')}</Link>
           </>
         ) : undefined}
       />

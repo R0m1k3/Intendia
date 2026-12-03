@@ -148,7 +148,7 @@ export function EntryDetail({ inst, profile, entry, canEdit, canDelete, onSaved,
         {draft !== null ? (
           <section className="space-y-2" aria-label={t('Modifier l’entrée')}>
             <textarea value={draft} onChange={(e) => setDraft(e.target.value)} rows={Math.min(18, Math.max(6, draft.split('\n').length + 2))} maxLength={20_000}
-              className="w-full rounded-lg border border-line bg-sheet px-3 py-2 font-mono text-sm leading-[1.6] focus:border-ink focus:outline-none" aria-label={t('Texte de l’entrée')} />
+              className="w-full rounded-lg border border-line bg-sheet px-3 py-2 font-mono text-sm leading-[1.6] focus:border-accent focus:outline-none" aria-label={t('Texte de l’entrée')} />
             <p className="text-xs text-ink-faint">{t('Laissez les «secret:…» tels quels : Intendia remet leur valeur à l’enregistrement. Hermes refuse un texte qui dépasse la limite du fichier.')}</p>
             <div className="flex justify-end gap-2">
               <Button onClick={() => { setDraft(null); save.reset(); }}>{t('Annuler')}</Button>
