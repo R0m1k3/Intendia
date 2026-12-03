@@ -146,6 +146,7 @@ export default {
   "{n} session sélectionnée": "{n} session selected",
   "{n} sessions sélectionnées": "{n} sessions selected",
   "{title} : {error}": "{title}: {error}",
+  "Agent : {name}": "Agent: {name}",
   "Attend votre réponse": "Waiting for your answer",
   "En cours": "Running",
   "Ouvrir à côté": "Open beside",
