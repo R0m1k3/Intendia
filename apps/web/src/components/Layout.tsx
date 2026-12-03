@@ -264,8 +264,9 @@ function FullLayout() {
           className="mb-2 mt-2 flex size-10 items-center justify-center rounded-full bg-accent text-on-accent transition-colors hover:bg-accent-strong">
           <PenLine className="size-5" strokeWidth={2} />
         </Link>
-        <nav className="flex min-h-0 w-full flex-1 flex-col items-center justify-center gap-1.5 overflow-y-auto px-1.5" aria-label={t('Navigation principale')}>
-          {NAV.filter((n) => n.group === 'rail').map(railEntry)}
+        <nav className="flex min-h-0 w-full flex-1 flex-col overflow-y-auto px-1.5" aria-label={t('Navigation principale')}>
+          {/* centred by auto margins, not justify-center: on a short window the first entries stay reachable by scrolling */}
+          <div className="my-auto flex flex-col items-center gap-1.5">{NAV.filter((n) => n.group === 'rail').map(railEntry)}</div>
         </nav>
         <div className="flex w-full flex-col items-center gap-1.5 px-1.5 pt-2">
           <button type="button" onClick={() => openPalette()} aria-haspopup="dialog"
