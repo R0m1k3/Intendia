@@ -6,7 +6,7 @@ colors:
   sheet: "#ffffff"
   raised: "#e5e9f0"
   line: "#dbe0e8"
-  ink: "#2e3440"
+  ink: "#242933"
   ink-soft: "#4c566a"
   ink-faint: "#586379"
   accent: "#4c6e9e"
@@ -33,48 +33,48 @@ colors:
   bad-soft: "#f9ebec"
 typography:
   headline:
-    fontFamily: "Inter Variable, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontFamily: "Schibsted Grotesk Variable, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif"
     fontSize: "19px"
     fontWeight: 600
     lineHeight: 1.25
     letterSpacing: "-0.015em"
     fontFeature: "\"cv05\", \"cv08\""
   title:
-    fontFamily: "Inter Variable, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontFamily: "Schibsted Grotesk Variable, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif"
     fontSize: "17px"
     fontWeight: 600
     lineHeight: 1.375
     letterSpacing: "-0.01em"
     fontFeature: "\"cv05\", \"cv08\""
   section:
-    fontFamily: "Inter Variable, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontFamily: "Schibsted Grotesk Variable, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif"
     fontSize: "16px"
     fontWeight: 600
     lineHeight: 1.5
     fontFeature: "\"cv05\", \"cv08\""
   body:
-    fontFamily: "Inter Variable, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontFamily: "Schibsted Grotesk Variable, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif"
     fontSize: "15px"
     fontWeight: 400
     lineHeight: 1.55
     fontFeature: "\"cv05\", \"cv08\""
   control:
-    fontFamily: "Inter Variable, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontFamily: "Schibsted Grotesk Variable, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif"
     fontSize: "14px"
     fontWeight: 500
     lineHeight: 1.43
   chip:
-    fontFamily: "Inter Variable, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontFamily: "Schibsted Grotesk Variable, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif"
     fontSize: "13px"
     fontWeight: 500
     lineHeight: 1.5
   meta:
-    fontFamily: "Inter Variable, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontFamily: "Schibsted Grotesk Variable, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif"
     fontSize: "12.5px"
     fontWeight: 400
     lineHeight: 1.4
   label:
-    fontFamily: "Inter Variable, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontFamily: "Schibsted Grotesk Variable, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif"
     fontSize: "12px"
     fontWeight: 400
     lineHeight: 1
@@ -208,14 +208,14 @@ components:
 
 Intendia reads like a calm native chat client, the way OpenBot does, painted in the light half of the Nord palette. The screen is two materials: a cool Snow Storm ground that carries the rail and the session list as one continuous surface, and a white sheet, inset 8 px and softly rounded, that holds the work (the session header, the thread, the composer). Polar Night ink in three tones does all the reading; Frost blue does all the acting (primary buttons, the send button, selection, focus, links). One warm Aurora orange exists, and it is spent only on what waits for the owner and on pinned sessions, so a glance at the list answers « does anything need me? ».
 
-Readability outranks ornament. One humanist workhorse face (Inter) sets everything from screen titles to rail labels, in sentence case, with code alone in Source Code Pro. Density is comfortable rather than tight: 15 px body, 34 px controls on a mouse and 44 px on a finger, rows that breathe. The world deliberately replaced the engraved, ornamental « Fer et or » look (Marcellus capitals, black iron, 4 px corners) and refuses the generic bordered admin table: lists are rows on a ground, selection is a lifted white pill, not a coloured bar.
+Readability outranks ornament. One humanist workhorse face (Schibsted Grotesk) sets everything from screen titles to rail labels, in sentence case, with code alone in Source Code Pro. Density is comfortable rather than tight: 15 px body, 34 px controls on a mouse and 44 px on a finger, rows that breathe. The world deliberately replaced the engraved, ornamental « Fer et or » look (Marcellus capitals, black iron, 4 px corners) and refuses the generic bordered admin table: lists are rows on a ground, selection is a lifted white pill, not a coloured bar.
 
 A dark theme exists as the Polar Night counterpart of the same roles (grounds #2e3440 / #242933, Frost #88c0d0 for action, Aurora #d08770 for waiting); every token keeps its role across themes, and `:root.dark` and the `prefers-color-scheme` block carry identical values.
 
 **Key Characteristics:**
 - Snow Storm ground shared by rail and list, no hairline between them; the work area is a white sheet inset 8 px with a 14 px radius and a faint ring.
 - Frost blue is the only action colour; Aurora orange is the only warm colour and means « waits for you » or « pinned ».
-- Inter everywhere, sentence case, weights 400/500/600; mono only for code, paths, commands and ids.
+- Schibsted Grotesk everywhere, sentence case, weights 400/500/600; mono only for code, paths, commands and ids.
 - Soft geometry: 10 px controls, 12 px cards, 14 px sheets and floating panels, 20 px bubbles and composer, full pills for filters.
 - Flat at rest; a small lift marks the selected thing, a soft shadow marks what floats.
 - Every control reaches 44 px under a finger.
@@ -253,7 +253,7 @@ A cool, low-chroma Nord palette: grey-blue grounds, blue-black ink, one muted Fr
 ## Typography
 
 **Display Font:** none; titles use the body face.
-**Body Font:** Inter Variable (with ui-sans-serif, system-ui, -apple-system, Segoe UI)
+**Body Font:** Schibsted Grotesk Variable (with ui-sans-serif, system-ui, -apple-system, Segoe UI)
 **Label/Mono Font:** Source Code Pro Variable (with ui-monospace, SFMono-Regular, Menlo, Consolas)
 
 **Character:** one clear humanist sans doing every job, distinguished by size and weight alone, with the `cv05`/`cv08` alternates so l, I and 1 never mix; the mono face only appears where the text is literally code.
@@ -270,9 +270,9 @@ A cool, low-chroma Nord palette: grey-blue grounds, blue-black ink, one muted Fr
 - **Code** (400, 13.5px Source Code Pro): inline code, blocks, file chips (12.5px), paths, commands, model and tool ids.
 
 ### Named Rules
-**The One Face Rule.** Inter for everything that is not code; no display face, no uppercase titles or labels, no letter-spaced small caps, no weights outside 400/500/600.
+**The One Face Rule.** Schibsted Grotesk for everything that is not code; no display face, no uppercase titles or labels, no letter-spaced small caps, no weights outside 400/500/600.
 
-**The Tabular-Only-Where-Counted Rule.** Tabular figures go on tables and number columns (`tabular-nums`), never globally: in Inter they widen the hyphen.
+**The Tabular-Only-Where-Counted Rule.** Tabular figures go on tables and number columns (`tabular-nums`), never globally: in Schibsted Grotesk they widen the hyphen.
 
 ## Layout
 
@@ -369,7 +369,7 @@ One entrance: content fades in and rises 4px over 240ms on `cubic-bezier(0.2, 0.
 - **Do** write blue text in `accent-ink`; keep `accent` for grounds, borders, outlines and dots.
 - **Do** use Frost blue for the one primary action of a view and Soft Frost for selection.
 - **Do** keep the rail and the list on the same Snow Storm ground and the work on the inset white sheet.
-- **Do** set every title in Inter semibold, sentence case; code, paths, commands, ids and model names in Source Code Pro; times, counts, costs and durations in the 12.5px `meta` style.
+- **Do** set every title in Schibsted Grotesk semibold, sentence case; code, paths, commands, ids and model names in Source Code Pro; times, counts, costs and durations in the 12.5px `meta` style.
 - **Do** order session lists « Vous attend », then « Épinglées », then folders.
 - **Do** use the `Button`, `Input`, `Field`, `Chips`/`chipClass`, `Tag`, `Panel`, `Section`, `Empty`, `listItemClass`, `Popover`/`Menu`/`Picker` primitives rather than restyling their look inline.
 - **Do** give every control a 44 px target on touch screens: rely on the base-layer minimum, use `tap-area` (with `relative`) on a control drawn small on purpose, and the `touch:` variant for touch-only spacing.
