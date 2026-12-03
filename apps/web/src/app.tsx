@@ -33,7 +33,7 @@ import { pickWorkspace } from './chat/newSession';
 import { invalidateSessionLists } from './sessions/UndoBar';
 import { InboxLayout } from './sessions/InboxLayout';
 import { parseCronKey } from './components/selection';
-import '@fontsource-variable/inter';
+import '@fontsource-variable/schibsted-grotesk';
 import '@fontsource-variable/source-code-pro';
 import './styles.css';
 

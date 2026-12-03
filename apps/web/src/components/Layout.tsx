@@ -231,7 +231,7 @@ function FullLayout() {
         {...(on ? { 'aria-current': 'page' as const, 'data-status': 'active' } : { 'aria-current': undefined, 'data-status': undefined })}
       >
         <span className="relative">
-          <n.icon className="size-[19px]" strokeWidth={1.5} />
+          <n.icon className="size-[23px]" strokeWidth={1.75} />
           {/* the rail only counts what needs a look; plain totals stay in « Plus » and on the pages */}
           {c.n && c.bad ? <span className="absolute -right-2.5 -top-1.5 min-w-4 rounded-full bg-bad px-1 text-center text-xs font-medium leading-4 text-sheet ring-2 ring-iron" role="img" aria-label={`(${c.label ?? c.n})`}>{c.n}</span> : null}
         </span>
@@ -265,18 +265,18 @@ function FullLayout() {
         <div className="flex w-full flex-col items-center gap-0.5 px-1.5 pt-2">
           <Link to="/chat/nouvelle" preload={false} title={t('Nouvelle session')} aria-label={t('Nouvelle session')}
             className="mb-1 flex size-10 items-center justify-center rounded-xl bg-accent text-on-accent transition-colors hover:bg-accent-strong">
-            <PenLine className="size-[18px]" strokeWidth={1.75} />
+            <PenLine className="size-5" strokeWidth={2} />
           </Link>
           <button type="button" onClick={() => openPalette()} aria-haspopup="dialog"
             title={t('Rechercher ({key}) ; un fichier : {fileKey}', { key: shortcutLabel(), fileKey: shortcutLabel().replace('K', 'P') })}
             className={RAIL_ITEM}>
-            <Search className="size-[19px]" strokeWidth={1.5} />
+            <Search className="size-[23px]" strokeWidth={1.75} />
             <span className="max-w-full truncate text-xs leading-none">{t('Rechercher')}</span>
           </button>
           <Popover
             title={t('Plus')} placement="above" align="start" width={248}
             triggerClass={cx(RAIL_ITEM, inMore && RAIL_ON)}
-            trigger={<><Ellipsis className="size-[19px]" strokeWidth={1.5} /><span className="max-w-full truncate text-xs leading-none">{t('Plus')}</span></>}
+            trigger={<><Ellipsis className="size-[23px]" strokeWidth={1.75} /><span className="max-w-full truncate text-xs leading-none">{t('Plus')}</span></>}
           >
             {(close) => (
               <>
@@ -386,19 +386,19 @@ function MobileNav({ current, onSearch, onChat, onLogout, version, inst }: { cur
                 <div className="grid grid-cols-3 gap-1">
                   {rest.filter((n) => n.section === sec.key).map((n) => (
                     <Link key={n.key} {...(navTarget(n, inst) as { to: string })} className={`${item} rounded-lg text-center ${current === n.key ? 'bg-raised font-medium text-ink' : 'text-ink-soft'}`}>
-                      <n.icon className="size-5" strokeWidth={1.5} />
+                      <n.icon className="size-6" strokeWidth={1.75} />
                       {n.label}
                     </Link>
                   ))}
                   {sec.key === 'work' && onChat && (
                     <button type="button" onClick={() => { setMore(false); onChat(); }} className={`${item} rounded-lg text-center text-ink-soft`}>
-                      <MessageSquareText className="size-5" strokeWidth={1.5} />
+                      <MessageSquareText className="size-6" strokeWidth={1.75} />
                       {t('Chat latéral')}
                     </button>
                   )}
                   {sec.key === 'account' && (
                     <button type="button" onClick={() => { setMore(false); onLogout(); }} className={`${item} rounded-lg text-center text-ink-soft`}>
-                      <LogOut className="size-5" strokeWidth={1.5} />
+                      <LogOut className="size-6" strokeWidth={1.75} />
                       {t('Se déconnecter')}
                     </button>
                   )}
@@ -414,7 +414,7 @@ function MobileNav({ current, onSearch, onChat, onLogout, version, inst }: { cur
         {main.map((n) => (
           <Link key={n.key} {...(navTarget(n, inst) as { to: string })} className={`${item} ${current === n.key ? 'font-medium text-accent-ink' : 'text-ink-faint'}`}>
             <span className="relative">
-              <n.icon className="size-5" strokeWidth={1.5} />
+              <n.icon className="size-6" strokeWidth={1.75} />
               {n.key === 'home' && waiting && <span className="absolute -right-2 -top-1" role="img" aria-label={t('Vous attend')}><Lozenge /></span>}
             </span>
             {n.label}
@@ -422,7 +422,7 @@ function MobileNav({ current, onSearch, onChat, onLogout, version, inst }: { cur
         ))}
         <button type="button" onClick={() => setMore((m) => !m)} aria-expanded={more}
           className={`${item} ${more || rest.some((n) => current === n.key) ? 'font-medium text-accent-ink' : 'text-ink-faint'}`}>
-          <Ellipsis className="size-5" strokeWidth={1.5} />
+          <Ellipsis className="size-6" strokeWidth={1.75} />
           {t('Plus')}
         </button>
       </nav>
