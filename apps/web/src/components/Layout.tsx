@@ -259,14 +259,15 @@ function FullLayout() {
     <div className="flex h-full flex-col md:flex-row">
       <aside className="hidden w-[84px] shrink-0 flex-col items-center gap-1 bg-iron pb-3 pt-3.5 text-on-iron md:flex [&_:focus-visible]:outline-on-iron" aria-label={t('Barre latérale')}>
         <Link to="/" title="Intendia" className="mb-1 rounded-md focus-visible:outline-2"><LogoMark className="size-10" /></Link>
+        {/* new session at the top, under the logo (Michael, 2026-12-03) */}
+        <Link to="/chat/nouvelle" preload={false} title={t('Nouvelle session')} aria-label={t('Nouvelle session')}
+          className="mb-2 mt-2 flex size-10 items-center justify-center rounded-full bg-accent text-on-accent transition-colors hover:bg-accent-strong">
+          <PenLine className="size-5" strokeWidth={2} />
+        </Link>
         <nav className="flex min-h-0 w-full flex-1 flex-col items-center gap-0.5 overflow-y-auto px-1.5" aria-label={t('Navigation principale')}>
           {NAV.filter((n) => n.group === 'rail').map(railEntry)}
         </nav>
         <div className="flex w-full flex-col items-center gap-0.5 px-1.5 pt-2">
-          <Link to="/chat/nouvelle" preload={false} title={t('Nouvelle session')} aria-label={t('Nouvelle session')}
-            className="mb-1 flex size-10 items-center justify-center rounded-xl bg-accent text-on-accent transition-colors hover:bg-accent-strong">
-            <PenLine className="size-5" strokeWidth={2} />
-          </Link>
           <button type="button" onClick={() => openPalette()} aria-haspopup="dialog"
             title={t('Rechercher ({key}) ; un fichier : {fileKey}', { key: shortcutLabel(), fileKey: shortcutLabel().replace('K', 'P') })}
             className={RAIL_ITEM}>
