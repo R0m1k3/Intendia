@@ -98,7 +98,8 @@ export function useTabStatus(navLabel: string | null): void {
   // shared with the session list (5 s there): the shortest interval of the mounted observers wins
   const activity = useQuery({
     queryKey: ['activity', inst], queryFn: () => api.activity(inst!), enabled: inst !== null,
-    refetchInterval: 10_000, refetchIntervalInBackground: true,
+    // hidden tab: only the title and the end-of-run mark depend on it (approvals have their own, faster, reading)
+    refetchInterval: () => (typeof document !== 'undefined' && document.visibilityState === 'hidden' ? 30_000 : 10_000), refetchIntervalInBackground: true,
   });
   const waiting = approvals.data?.approvals.length ?? 0;
   const running = inst !== null && [...runMarks(activity.data?.runs ?? [], [], inst, activity.data?.subagents ?? []).values()]

@@ -2,7 +2,7 @@ import { isExpiredWake } from './goal';
 import { thinkingState } from './thinking';
 import { Link } from '@tanstack/react-router';
 import { Check, ChevronDown, ChevronRight, Copy, FileText, GitBranch, KeyRound, Loader2, Pencil, RotateCcw, X } from 'lucide-react';
-import { createContext, memo, useContext, useMemo, useRef, useState, type ReactNode } from 'react';
+import { createContext, memo, useContext, useDeferredValue, useMemo, useRef, useState, type ReactNode } from 'react';
 import Markdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { rawUrl, type RunStat, type SubagentsSummary } from '../api';
@@ -183,11 +183,19 @@ function PartView({ p }: { p: Part }) {
   return <>{times && <StampLine k={p.key} />}<PartBody p={p} /></>;
 }
 
+/**
+ * The answer being typed: its Markdown is parsed again as it grows, at low priority, so a long answer never holds
+ * back the page (typing in the composer, scrolling) between two tokens.
+ */
+function StreamedMd({ text }: { text: string }) {
+  return <Md text={useDeferredValue(text)} />;
+}
+
 function PartBody({ p }: { p: Exclude<Part, { kind: 'steps' }> }) {
   switch (p.kind) {
     case 'assistant':
       // while it is typed, the path of an artefact line may be incomplete
-      if (p.streaming) return <Md text={p.text} />;
+      if (p.streaming) return <StreamedMd text={p.text} />;
       return <>{splitArtifacts(p.text).map((x, i) => (x.kind === 'md' ? <Md key={i} text={x.text} /> : <Artifact key={i} path={x.path} />))}</>;
     case 'reasoning':
       return (

@@ -1,6 +1,6 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { gzipSync } from 'node:zlib';
+import { gunzipSync, gzipSync } from 'node:zlib';
 import { describe, expect, it } from 'vitest';
 import { tempDir, testApp } from './helpers.js';
 
@@ -54,5 +54,18 @@ describe('the web app files', () => {
       expect(page.headers.get('content-type')).toContain('text/html');
       expect(page.headers.get('cache-control')).toBe('no-cache');
     }
+  });
+
+  it('compresses the JSON answers of the API when the browser accepts it, and only then', async () => {
+    const t = await testApp();
+    const plain = await t.app.request('/x/health');
+    expect(plain.headers.get('content-encoding')).toBeNull();
+    const body = await plain.text();
+
+    const packed = await t.app.request('/x/health', { headers: { 'Accept-Encoding': 'gzip' } });
+    expect(packed.status).toBe(plain.status);
+    expect(packed.headers.get('content-encoding')).toBe('gzip');
+    expect(packed.headers.get('vary')).toContain('Accept-Encoding');
+    expect(gunzipSync(Buffer.from(await packed.arrayBuffer())).toString('utf8')).toBe(body);
   });
 });

@@ -2,6 +2,7 @@ import { goalRoutes } from './routes/goal.js';
 import { channelRoutes } from './routes/channels.js';
 import { msg, translateResponses } from './i18n/index.js';
 import { Hono } from 'hono';
+import { compress } from 'hono/compress';
 import { serveStatic } from '@hono/node-server/serve-static';
 import { existsSync, readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
@@ -92,6 +93,9 @@ export function createApp(deps: AppDeps) {
     c.header('X-Request-Id', requestId() ?? '');
     log.debug(`${c.req.method} ${safePath(c.req.path)} ${c.res.status} ${Date.now() - start} ms`);
   }));
+  // JSON answers of the API leave compressed (a page of 500 messages is mostly repeated keys); registered before the
+  // translation so it sees the translated body. Streams (SSE) and files are left as they are.
+  app.use('/x/*', compress({ contentTypeFilter: /^application\/json/ }));
   // sees the final answer of every route and of onError
   app.use('*', translateResponses());
   app.use('*', async (c, next) => {

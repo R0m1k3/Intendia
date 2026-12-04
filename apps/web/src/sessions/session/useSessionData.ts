@@ -7,7 +7,7 @@ import { useChatAvailability } from '../../components/ChatNotice';
 import { agentName, costSettling, COST_POLL_MS } from '../../chat/format';
 import { pollDelay } from '../../chat/deliveries';
 import { nextCursor, olderOffset } from '../../chat/older-pages';
-import { useVaultAvailable } from '../../pages/Access';
+import { useVaultAvailable } from '../../access/available';
 
 export function useSessionData({ slug, sessionId, running, setError }: {
   slug: string;

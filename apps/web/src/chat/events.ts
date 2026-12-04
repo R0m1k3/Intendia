@@ -337,6 +337,8 @@ export function historyEntries(messages: ChatMessage[]): Entry[] {
   const out: Entry[] = [];
   // tool lines of the last assistant message with tool calls: Hermes writes their results in call order
   let calls: Extract<Entry, { kind: 'tool' }>[] = [];
+  // tool lines that became sub-agent cards: no longer in `out`
+  const replaced = new Set<Entry>();
   for (const m of messages) {
     const k = `h${m.id}`;
     if (m.role === 'delegation') {
@@ -360,7 +362,7 @@ export function historyEntries(messages: ChatMessage[]): Entry[] {
     } else if (m.role === 'tool') {
       const fits = (e: Entry): e is Extract<Entry, { kind: 'tool' }> => e.kind === 'tool' && e.result === null && (!m.toolName || e.tool === m.toolName);
       // first open call of that tool in the last message, else (older shapes) the last open one anywhere
-      const open = calls.find((e) => fits(e) && out.includes(e)) ?? [...out].reverse().find(fits);
+      const open = calls.find((e) => fits(e) && !replaced.has(e)) ?? out.findLast(fits);
       if (!open) {
         out.push({ kind: 'tool', key: k, callId: null, tool: m.toolName ?? 'outil', preview: '', result: m.content, duration: null, state: 'ok', ts: m.timestamp });
         continue;
@@ -369,7 +371,10 @@ export function historyEntries(messages: ChatMessage[]): Entry[] {
       const nodes = open.tool === 'delegate_task'
         ? delegationNodes(open.preview, m.content, open.key, open.ts) ?? dispatchedNodes(open.preview, m.ticket, open.key, m.timestamp ?? open.ts)
         : null;
-      if (nodes) out[out.indexOf(open)] = { kind: 'subagents', key: open.key, nodes, ts: open.ts };
+      if (nodes) {
+        out[out.indexOf(open)] = { kind: 'subagents', key: open.key, nodes, ts: open.ts };
+        replaced.add(open);
+      }
     }
   }
   return out;
@@ -430,12 +435,19 @@ export function dispatchedNodes(argsJson: string, ticket: TicketInfo | undefined
  * (both unknown: history then live, a message of the run may show twice until its end).
  */
 export function mergeHistory(history: ChatMessage[], cut: { createdAt: number | null; afterId: number | null }, live: Entry[]): Entry[] {
+  return [...historyBeforeRun(history, cut, live.some((e) => e.kind === 'user' && !e.steer)), ...live];
+}
+
+/**
+ * The part of mergeHistory that comes from the history alone: it changes with the messages read, not with each
+ * event of the run, so the page keeps it between two events (`liveHasPrompt`: the live entries hold the run's prompt).
+ */
+export function historyBeforeRun(history: ChatMessage[], cut: { createdAt: number | null; afterId: number | null }, liveHasPrompt: boolean): Entry[] {
   const inRun: ((m: ChatMessage) => boolean) | null = cut.afterId !== null ? ((m) => m.id > cut.afterId!)
     : cut.createdAt !== null ? ((m) => (m.timestamp ?? 0) >= cut.createdAt!) : null;
-  if (!inRun) return [...historyEntries(history), ...live];
+  if (!inRun) return historyEntries(history);
   const before = history.filter((m) => !inRun(m));
   // the run's own prompt, never a reorientation (live or written by Hermes during the run)
-  const runUser = live.some((e) => e.kind === 'user' && !e.steer) ? undefined
-    : history.find((m) => m.role === 'user' && !m.steer && inRun(m));
-  return [...historyEntries(runUser ? [...before, runUser] : before), ...live];
+  const runUser = liveHasPrompt ? undefined : history.find((m) => m.role === 'user' && !m.steer && inRun(m));
+  return historyEntries(runUser ? [...before, runUser] : before);
 }
