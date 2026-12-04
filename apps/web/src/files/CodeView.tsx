@@ -1,29 +1,23 @@
 /** CodeMirror 6, loaded on demand (React.lazy): read-only view with highlighting, or editor. */
 import { defaultKeymap, history, historyKeymap } from '@codemirror/commands';
-import { css } from '@codemirror/lang-css';
-import { html } from '@codemirror/lang-html';
-import { javascript } from '@codemirror/lang-javascript';
-import { json } from '@codemirror/lang-json';
-import { markdown } from '@codemirror/lang-markdown';
-import { python } from '@codemirror/lang-python';
-import { yaml } from '@codemirror/lang-yaml';
 import { HighlightStyle, syntaxHighlighting, type LanguageSupport } from '@codemirror/language';
 import { Compartment, EditorState } from '@codemirror/state';
 import { EditorView, keymap, lineNumbers } from '@codemirror/view';
 import { tags as t } from '@lezer/highlight';
 import { useEffect, useRef } from 'react';
 
-function language(name: string): LanguageSupport | null {
+/** The grammar of a file, downloaded when a file of that kind is opened (each is its own chunk). */
+async function language(name: string): Promise<LanguageSupport | null> {
   const ext = name.slice(name.lastIndexOf('.') + 1).toLowerCase();
   switch (ext) {
-    case 'js': case 'mjs': case 'cjs': case 'jsx': return javascript({ jsx: true });
-    case 'ts': case 'tsx': return javascript({ typescript: true, jsx: ext === 'tsx' });
-    case 'py': return python();
-    case 'json': case 'jsonl': return json();
-    case 'md': case 'markdown': return markdown();
-    case 'html': case 'htm': case 'svg': case 'xml': return html();
-    case 'css': return css();
-    case 'yaml': case 'yml': return yaml();
+    case 'js': case 'mjs': case 'cjs': case 'jsx': return (await import('@codemirror/lang-javascript')).javascript({ jsx: true });
+    case 'ts': case 'tsx': return (await import('@codemirror/lang-javascript')).javascript({ typescript: true, jsx: ext === 'tsx' });
+    case 'py': return (await import('@codemirror/lang-python')).python();
+    case 'json': case 'jsonl': return (await import('@codemirror/lang-json')).json();
+    case 'md': case 'markdown': return (await import('@codemirror/lang-markdown')).markdown();
+    case 'html': case 'htm': case 'svg': case 'xml': return (await import('@codemirror/lang-html')).html();
+    case 'css': return (await import('@codemirror/lang-css')).css();
+    case 'yaml': case 'yml': return (await import('@codemirror/lang-yaml')).yaml();
     default: return null;
   }
 }
@@ -55,26 +49,31 @@ export default function CodeView({ name, value, editable, onChange }: {
   const host = useRef<HTMLDivElement>(null);
   const view = useRef<EditorView | null>(null);
   const editableConf = useRef(new Compartment());
+  const langConf = useRef(new Compartment());
   const changed = useRef(onChange);
   changed.current = onChange;
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: dependencies chosen on purpose (see the comment of this hook)
   useEffect(() => {
-    const lang = language(name);
     const v = new EditorView({
       parent: host.current!,
       state: EditorState.create({
         doc: value,
         extensions: [
           lineNumbers(), history(), keymap.of([...defaultKeymap, ...historyKeymap]), EditorView.lineWrapping,
-          syntaxHighlighting(highlight), theme, ...(lang ? [lang] : []),
+          syntaxHighlighting(highlight), theme, langConf.current.of([]),
           editableConf.current.of([EditorView.editable.of(editable), EditorState.readOnly.of(!editable)]),
           EditorView.updateListener.of((u) => { if (u.docChanged) changed.current?.(u.state.doc.toString()); }),
         ],
       }),
     });
     view.current = v;
-    return () => v.destroy();
+    // the text shows at once; its colours come when the grammar is there (a file closed meanwhile is left alone)
+    let gone = false;
+    void language(name).then((lang) => {
+      if (lang && !gone) v.dispatch({ effects: langConf.current.reconfigure(lang) });
+    }, () => {});
+    return () => { gone = true; v.destroy(); };
     // the document is set once per file; edits stay in the editor
   }, [name, value]);
 

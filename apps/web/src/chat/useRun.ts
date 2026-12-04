@@ -35,6 +35,8 @@ const deps = (d: Partial<FollowDeps> = {}): FollowDeps => ({
 });
 
 const CLOSED = 2;
+/** In a hidden tab (no animation frames), the state of a run reaches the page at most this often. */
+const HIDDEN_FLUSH_MS = 250;
 
 /**
  * Follows one run, outside React. A lost stream is never a lost run: the run ends only on a terminal status (a
@@ -267,13 +269,35 @@ export function useRun(
       setLink(LIVE);
       return;
     }
+    // a streamed answer brings one event per token: the page is drawn once per frame with the latest state, not
+    // once per event (a hidden tab has no frames: a slow timer instead, so its title and sounds still follow)
+    let pending: [RunState, RunLink] | null = null;
+    let frame: { raf: number } | { timer: number } | null = null;
+    const cancel = () => {
+      if (frame && 'raf' in frame) cancelAnimationFrame(frame.raf);
+      else if (frame) window.clearTimeout(frame.timer);
+      frame = null;
+    };
+    const flush = () => {
+      cancel();
+      if (!pending) return;
+      const [s, l] = pending;
+      pending = null;
+      setState(s);
+      setLink(l);
+    };
     const f = followRun({
       inst, sessionId, run,
-      onState: (s, l) => { setState(s); setLink(l); },
-      onEnd: (s) => onEndRef.current(s),
+      onState: (s, l) => {
+        pending = [s, l];
+        if (frame) return;
+        frame = document.hidden ? { timer: window.setTimeout(flush, HIDDEN_FLUSH_MS) } : { raf: requestAnimationFrame(flush) };
+      },
+      // the end is never late: the page reads the last state before it handles the end
+      onEnd: (s) => { flush(); onEndRef.current(s); },
     });
     fold.current = f.local;
-    return () => { f.stop(); fold.current = null; };
+    return () => { f.stop(); cancel(); pending = null; fold.current = null; };
   }, [inst, sessionId, run]);
 
   return [state, local, link];

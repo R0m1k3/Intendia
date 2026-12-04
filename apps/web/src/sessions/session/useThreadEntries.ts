@@ -5,7 +5,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useEffect, useMemo, useRef } from 'react';
 import { api, ApiError, type ChatMessage } from '../../api';
 import { applyDeliveries, attachChildren, delegationState, pollDelay } from '../../chat/deliveries';
-import { historyEntries, mergeHistory, withTrees, type Entry, type RunState } from '../../chat/events';
+import { historyBeforeRun, historyEntries, withTrees, type Entry, type RunState } from '../../chat/events';
 import { lastTodos } from '../../chat/todos';
 import { ask } from '../../components/Dialog';
 import { t } from '../../i18n';
@@ -82,9 +82,18 @@ export function useThreadEntries({ inst, sessionId, history, messages, active, l
     enabled: Boolean(inst) && delegations.open.size > 0, retry: false, refetchOnWindowFocus: false,
     refetchInterval: () => pollDelay(subagents, Date.now() / 1000),
   });
-  // computed on each render, not memoized: the page may add to it the message of a run that failed before starting
+  // the history's part is kept between two events of the run (one per token): only the live entries change then
+  const following = Boolean(active && live);
+  const createdAt = active?.createdAt ?? null;
+  const afterId = active?.afterId ?? null;
+  const liveHasPrompt = Boolean(live?.entries.some((e) => e.kind === 'user' && !e.steer));
+  const stored = useMemo(
+    () => (following ? historyBeforeRun(messages, { createdAt, afterId }, liveHasPrompt) : historyEntries(messages)),
+    [messages, following, createdAt, afterId, liveHasPrompt],
+  );
+  // a new array at each render: the page may add to it the message of a run that failed before starting
   const entries: Entry[] = attachChildren(applyDeliveries(
-    withTrees(active && live ? mergeHistory(messages, { createdAt: active.createdAt, afterId: active.afterId }, live.entries) : historyEntries(messages), trees),
+    withTrees(following ? [...stored, ...live!.entries] : stored, trees),
     delegations, Boolean(active),
   ), delegations.open.size > 0 ? children.data?.children ?? [] : []);
   return { todos, subagents, entries, stopWaiting };

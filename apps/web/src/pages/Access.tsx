@@ -5,7 +5,7 @@ import { useState } from 'react';
 import { api, type VaultItem, type VaultKind } from '../api';
 import { AccessForm } from '../access/AccessForm';
 import { KIND_GROUP, KIND_LABEL } from '../access/fields';
-import { compatPoll } from '../components/availability';
+import { useVaultAvailable } from '../access/available';
 import { ask } from '../components/Dialog';
 import { DetailBody, DetailHeader, Empty, Facts, ListItemBody, ListLabel, ListLink, ListPane, SplitView } from '../components/Panes';
 import { ProfileSelect } from '../components/ProfileSelect';
@@ -24,16 +24,6 @@ export function AccessPage() {
   const search = useSearch({ strict: false }) as AccessSearch;
   const profile = search.profile ?? 'default';
   return <AccessView key={`${inst}:${profile}`} inst={inst} profile={profile} search={search} />;
-}
-
-/** `socket.vault` of the instance's compatibility report: true, false, or undefined (not checked yet). */
-export function useVaultAvailable(inst: string): boolean | undefined {
-  const compat = useQuery({
-    queryKey: ['compat'], queryFn: api.compat,
-    refetchInterval: (q) => compatPoll(q.state.data?.reports.find((r) => r.instanceId === inst)),
-  });
-  const report = compat.data?.reports.find((r) => r.instanceId === inst);
-  return report?.socket?.vault;
 }
 
 function AccessView({ inst, profile, search }: { inst: string; profile: string; search: AccessSearch }) {
